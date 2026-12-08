@@ -31,7 +31,7 @@ const guide: Guide = {
             "type": "list",
             "items": [
               "**1 de noviembre de 2026:** empieza la inscripción abierta.",
-              "**15 de diciembre de 2026:** último día para elegir plan si quieres cobertura desde el **1 de enero de 2027**. También hay que pagar la primera prima.",
+              "**15 de diciembre de 2026:** último día para elegir plan si quieres cobertura desde el **1 de enero de 2027**. Si debes pagar una primera prima, págala directamente a tu aseguradora antes de la fecha que ella te indique.",
               "**Del 16 de diciembre de 2026 al 15 de enero de 2027:** si eliges plan en esas fechas, la cobertura empieza el **1 de febrero de 2027**, una vez pagada la primera prima.",
               "**15 de enero de 2027:** cierra la inscripción abierta. Después solo puedes inscribirte si tienes un evento de vida que califique para un período especial."
             ]
@@ -158,8 +158,8 @@ const guide: Guide = {
         "value": "Del 1 de noviembre de 2026 al 15 de enero de 2027"
       },
       {
-        "label": "Fecha límite para cobertura desde el 1 de enero de 2027",
-        "value": "15 de diciembre de 2026, con la primera prima pagada"
+        "label": "Fecha límite para elegir plan con inicio el 1 de enero de 2027",
+        "value": "15 de diciembre de 2026"
       },
       {
         "label": "Planes elegidos del 16 de diciembre al 15 de enero",
@@ -300,7 +300,7 @@ const guide: Guide = {
             "type": "list",
             "items": [
               "**November 1, 2026:** Open enrollment starts.",
-              "**December 15, 2026:** Last day to pick a plan for coverage starting **January 1, 2027**. You must also pay your first premium.",
+              "**December 15, 2026:** Last day to pick a plan for coverage starting **January 1, 2027**. If a first premium is due, pay it directly to your insurer by its deadline.",
               "**December 16, 2026 – January 15, 2027:** Plans picked in this window start **February 1, 2027**, once the first premium is paid.",
               "**January 15, 2027:** Open enrollment ends. After that, you need a qualifying life event for a special enrollment period."
             ]
@@ -427,8 +427,8 @@ const guide: Guide = {
         "value": "November 1, 2026 – January 15, 2027"
       },
       {
-        "label": "Deadline for January 1, 2027 coverage",
-        "value": "December 15, 2026, with the first premium paid"
+        "label": "Deadline to choose a plan for January 1, 2027 coverage",
+        "value": "December 15, 2026"
       },
       {
         "label": "Plans chosen December 16 – January 15",
