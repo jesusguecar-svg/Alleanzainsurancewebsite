@@ -1,24 +1,25 @@
 import type { Guide } from "../types";
 
 /**
- * The December 15 deadline guide (2026-11-20 brief). Dates, checklist items and sources are taken only from the
- * approved Texas guide (texas-marketplace-2027.ts): no new dates, no eligibility or savings promises, no
- * immigration content. Alleanza contact details are the public phone and WhatsApp numbers.
+ * The January 15 final deadline guide (reframed from the December 15 deadline draft on 2026-12-17).
+ * Dates, checklist items and sources are taken only from the approved Texas guide (texas-marketplace-2027.ts):
+ * no new dates, no eligibility or savings promises, no immigration content. Alleanza contact details are
+ * the public phone and WhatsApp numbers.
  * PREVIEW ONLY: reviewedDate and editorialApprovedDate stay unset until Jesús Esteban Guerra approves, so
  * production leaves this guide out (no route, no sitemap entry, no links).
  */
 const guide: Guide = {
-  "id": "december-15-deadline-2027",
+  "id": "january-15-deadline-2027",
   "es": {
-    "slug": "fecha-limite-15-diciembre-2027",
-    "title": "Fecha límite del 15 de diciembre: seguro médico 2027",
-    "description": "Qué hacer antes del 15 de diciembre de 2026 para tener seguro médico del Marketplace desde el 1 de enero de 2027, qué tener a la mano y qué pasa después.",
-    "h1": "Fecha límite del 15 de diciembre para el seguro médico del Marketplace (Obamacare) 2027",
-    "breadcrumbLabel": "15 de diciembre",
-    "summary": "Para tener cobertura del Marketplace (Obamacare) desde el 1 de enero de 2027, elige un plan a más tardar el 15 de diciembre de 2026 y paga la primera prima. Si eliges plan del 16 de diciembre de 2026 al 15 de enero de 2027, la cobertura empieza el 1 de febrero de 2027, una vez pagada la primera prima.",
+    "slug": "fecha-limite-15-enero-2027",
+    "title": "Fecha límite del 15 de enero: seguro médico 2027",
+    "description": "Qué hacer antes del 15 de enero de 2027 para tener seguro médico del Marketplace desde el 1 de febrero de 2027, qué tener a la mano y qué pasa después.",
+    "h1": "Fecha límite del 15 de enero para el seguro médico del Marketplace (Obamacare) 2027",
+    "breadcrumbLabel": "15 de enero",
+    "summary": "Para tener cobertura del Marketplace (Obamacare) desde el 1 de febrero de 2027, elige un plan a más tardar el 15 de enero de 2027 y paga la primera prima. Después del 15 de enero cierra la inscripción abierta y solo podrás inscribirte si tienes un evento de vida que califique para un período especial.",
     "sections": [
       {
-        "heading": "Qué hacer antes del 15 de diciembre",
+        "heading": "Qué hacer antes del 15 de enero",
         "blocks": [
           {
             "type": "list",
@@ -26,8 +27,8 @@ const guide: Guide = {
             "items": [
               "Revisa tus opciones para 2027 en HealthCare.gov, aunque ya tengas un plan del Marketplace.",
               "Revisa que tus médicos, hospitales y medicamentos estén cubiertos por el plan que elijas.",
-              "Elige tu plan a más tardar el **15 de diciembre de 2026** si quieres cobertura desde el **1 de enero de 2027**.",
-              "Paga la primera prima antes de la fecha que fije tu aseguradora. Para tener cobertura desde el 1 de enero hay que elegir el plan a tiempo y también pagar la primera prima."
+              "Elige tu plan a más tardar el **15 de enero de 2027** si quieres cobertura desde el **1 de febrero de 2027**.",
+              "Si debes pagar una primera prima, págala directamente a tu aseguradora antes de la fecha que ella te indique. Para tener cobertura desde el 1 de febrero hay que elegir el plan a tiempo y también pagar la primera prima."
             ]
           },
           {
@@ -65,7 +66,7 @@ const guide: Guide = {
         ]
       },
       {
-        "heading": "Si eliges plan del 16 de diciembre al 15 de enero",
+        "heading": "Fechas clave y qué pasa después del 15 de enero",
         "blocks": [
           {
             "type": "list",
@@ -85,7 +86,7 @@ const guide: Guide = {
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Un agente con licencia de Alleanza puede revisar contigo tus opciones antes del 15 de diciembre y ayudarte a completar tu solicitud en HealthCare.gov. Alleanza es una agencia privada, no el gobierno."
+            "text": "Un agente con licencia de Alleanza puede revisar contigo tus opciones antes del 15 de enero y ayudarte a completar tu solicitud en HealthCare.gov. Alleanza es una agencia privada, no el gobierno."
           },
           {
             "type": "list",
@@ -109,12 +110,12 @@ const guide: Guide = {
         "value": "Del 1 de noviembre de 2026 al 15 de enero de 2027"
       },
       {
-        "label": "Para cobertura desde el 1 de enero",
-        "value": "Elige un plan a más tardar el 15 de diciembre de 2026 y paga la primera prima antes de la fecha que fije tu aseguradora"
+        "label": "Fecha límite final",
+        "value": "Elige un plan a más tardar el 15 de enero de 2027 y paga la primera prima antes de la fecha que fije tu aseguradora"
       },
       {
         "label": "Planes elegidos del 16 de diciembre al 15 de enero",
-        "value": "La cobertura empieza el 1 de febrero de 2027"
+        "value": "La cobertura empieza el 1 de febrero de 2027, una vez pagada la primera prima"
       },
       {
         "label": "Después del 15 de enero",
@@ -145,15 +146,15 @@ const guide: Guide = {
     ]
   },
   "en": {
-    "slug": "december-15-deadline-2027",
-    "title": "December 15 Deadline: Obamacare Coverage for 2027",
-    "description": "What to do before December 15, 2026 for Marketplace coverage that starts January 1, 2027, what to have ready, and what happens if you choose later.",
-    "h1": "The December 15 deadline for 2027 Marketplace (Obamacare) health insurance",
-    "breadcrumbLabel": "December 15 deadline",
-    "summary": "For Marketplace (Obamacare) coverage that starts January 1, 2027, choose a plan by December 15, 2026 and pay your first premium. If you choose a plan between December 16, 2026 and January 15, 2027, coverage starts February 1, 2027, once the first premium is paid.",
+    "slug": "january-15-deadline-2027",
+    "title": "January 15 Deadline: Obamacare Coverage for 2027",
+    "description": "What to do by January 15, 2027 for Marketplace coverage starting February 1, 2027, what to have ready, and what happens after open enrollment ends.",
+    "h1": "The January 15 deadline for 2027 Marketplace (Obamacare) health insurance",
+    "breadcrumbLabel": "January 15 deadline",
+    "summary": "For Marketplace (Obamacare) coverage that starts February 1, 2027, choose a plan by January 15, 2027 and pay your first premium. After January 15, open enrollment ends and you need a qualifying life event for a special enrollment period.",
     "sections": [
       {
-        "heading": "What to do before December 15",
+        "heading": "What to do by January 15",
         "blocks": [
           {
             "type": "list",
@@ -161,8 +162,8 @@ const guide: Guide = {
             "items": [
               "Review your 2027 options on HealthCare.gov, even if you already have a Marketplace plan.",
               "Check that your doctors, hospitals and prescriptions are covered by the plan you choose.",
-              "Pick your plan by **December 15, 2026** for coverage starting **January 1, 2027**.",
-              "Pay your first premium by your insurer’s deadline. Coverage on January 1 requires both choosing a plan in time and paying the first premium."
+              "Pick your plan by **January 15, 2027** for coverage starting **February 1, 2027**.",
+              "If a first premium is due, pay it directly to your insurer by its deadline. Coverage on February 1 requires both choosing a plan in time and paying the first premium."
             ]
           },
           {
@@ -200,7 +201,7 @@ const guide: Guide = {
         ]
       },
       {
-        "heading": "If you choose a plan December 16 – January 15",
+        "heading": "Key dates and what happens after January 15",
         "blocks": [
           {
             "type": "list",
@@ -220,7 +221,7 @@ const guide: Guide = {
         "blocks": [
           {
             "type": "paragraph",
-            "text": "A licensed Alleanza agent can review your options with you before December 15 and help you complete your HealthCare.gov application. Alleanza is a private agency, not the government."
+            "text": "A licensed Alleanza agent can review your options with you before January 15 and help you complete your HealthCare.gov application. Alleanza is a private agency, not the government."
           },
           {
             "type": "list",
@@ -244,12 +245,12 @@ const guide: Guide = {
         "value": "November 1, 2026 – January 15, 2027"
       },
       {
-        "label": "For coverage starting January 1",
-        "value": "Choose a plan by December 15, 2026, and pay the first premium by your insurer’s deadline"
+        "label": "Final deadline",
+        "value": "Choose a plan by January 15, 2027, and pay the first premium by your insurer’s deadline"
       },
       {
         "label": "Plans chosen December 16 – January 15",
-        "value": "Coverage starts February 1, 2027"
+        "value": "Coverage starts February 1, 2027, once the first premium is paid"
       },
       {
         "label": "After January 15",
@@ -281,8 +282,8 @@ const guide: Guide = {
   },
   "author": "Jesús Esteban Guerra",
   "reviewer": "Jesús Esteban Guerra",
-  "updatedDate": "2026-11-19",
-  "updatedAt": "2026-11-19T23:40:00-06:00",
+  "updatedDate": "2026-12-17",
+  "updatedAt": "2026-12-17T14:20:00-06:00",
   "relatedGuides": [
     "texas-marketplace-2027",
     "texas-marketplace-2027-faq"

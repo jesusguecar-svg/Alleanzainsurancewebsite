@@ -562,7 +562,7 @@ const guide: Guide = {
     "fort-worth-2027",
     "grand-prairie-2027",
     "frisco-2027",
-    "december-15-deadline-2027"
+    "january-15-deadline-2027"
   ]
 };
 
