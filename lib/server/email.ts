@@ -31,20 +31,20 @@ export function emailConfigured(form: FormSender) {
   return Boolean(process.env.RESEND_API_KEY && senderFor(form));
 }
 
-type Email = { from: string; to: string[]; replyTo?: string; subject: string; text: string };
+type Email = { from: string; to: string[]; replyTo?: string; subject: string; text: string; idempotencyKey?: string };
 
 /**
  * Sends through the Resend API. Returns true only when Resend accepted the
  * message and returned its id. Errors are logged by status only: the response
  * body can echo the submitted personal details.
  */
-export async function sendEmail({ from, to, replyTo, subject, text }: Email): Promise<boolean> {
+export async function sendEmail({ from, to, replyTo, subject, text, idempotencyKey }: Email): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   if (!key) return false;
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", ...(idempotencyKey && { "Idempotency-Key": idempotencyKey }) },
       body: JSON.stringify({ from, to, reply_to: replyTo || undefined, subject, text }),
       signal: AbortSignal.timeout(10_000),
     });
