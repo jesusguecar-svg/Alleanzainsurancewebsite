@@ -4,8 +4,6 @@ import type { Guide } from "../types";
  * Source draft: alleanza-content-drafts/county-collin-2027.md (2026-11-13), rewritten for the 2026-11-20 brief:
  * no insurer names or prices (they vary by ZIP code and county; readers are sent to the official HealthCare.gov /
  * CuidadoDeSalud.gov preview), no immigration content, open-enrollment dates copied from the approved Texas guide.
- * PREVIEW ONLY: reviewedDate and editorialApprovedDate stay unset until Jesús Esteban Guerra approves, so
- * production leaves this guide out (no route, no sitemap entry, no links).
  */
 const guide: Guide = {
   "id": "collin-county-2027",
@@ -415,8 +413,10 @@ const guide: Guide = {
   },
   "author": "Jesús Esteban Guerra",
   "reviewer": "Jesús Esteban Guerra",
+  "reviewedDate": "2026-12-17",
   "updatedDate": "2026-11-19",
   "updatedAt": "2026-11-19T23:40:00-06:00",
+  "editorialApprovedDate": "2026-12-17",
   "relatedGuides": [
     "texas-marketplace-2027",
     "dallas-county-2027",

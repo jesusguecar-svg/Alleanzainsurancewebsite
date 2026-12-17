@@ -44,37 +44,39 @@ test("each guide has matching EN/ES structure and an official source", () => {
   }
 });
 
-const approvedGuideIds = ["texas-marketplace-2027", "dallas-county-2027", "texas-marketplace-2027-faq", "carrollton-2027"];
-const previewGuideIds = ["tarrant-county-2027", "collin-county-2027", "denton-county-2027", "dallas-2027", "fort-worth-2027", "grand-prairie-2027", "frisco-2027"];
+const approvedNov14GuideIds = ["texas-marketplace-2027", "dallas-county-2027", "texas-marketplace-2027-faq", "carrollton-2027"];
+const approvedDec17GuideIds = ["tarrant-county-2027", "collin-county-2027", "denton-county-2027", "dallas-2027", "fort-worth-2027", "grand-prairie-2027", "frisco-2027"];
 
-test("release: the four guides were approved together on 2026-11-14 and are publishable", () => {
-  // Approved by Jesús Esteban Guerra as reviewer, excluding immigration content (see the next test).
-  for (const id of approvedGuideIds) {
+test("release: approved guides have review and approval dates and are publishable", () => {
+  assert.deepEqual(allGuides.map((guide) => guide.id).sort(), [...approvedNov14GuideIds, ...approvedDec17GuideIds].sort());
+  for (const id of approvedNov14GuideIds) {
     const guide = allGuides.find((candidate) => candidate.id === id)!;
     assert.equal(guide.editorialApprovedDate, "2026-11-14", guide.id);
+    assert.equal(isPublishableGuide(guide), true, guide.id);
+  }
+  for (const id of approvedDec17GuideIds) {
+    const guide = allGuides.find((candidate) => candidate.id === id)!;
+    assert.equal(guide.reviewedDate, "2026-12-17", guide.id);
+    assert.equal(guide.editorialApprovedDate, "2026-12-17", guide.id);
     assert.equal(isPublishableGuide(guide), true, guide.id);
   }
   assert.deepEqual([...guidePublicationBlockers], []);
 });
 
-test("preview only: guides awaiting review have no review or approval date and stay out of production", () => {
-  assert.deepEqual(allGuides.map((guide) => guide.id).sort(), [...approvedGuideIds, ...previewGuideIds].sort());
-  for (const id of previewGuideIds) {
-    const guide = allGuides.find((candidate) => candidate.id === id)!;
-    assert.equal(guide.reviewedDate, undefined, id);
-    assert.equal(guide.editorialApprovedDate, undefined, id);
-    assert.equal(isPublishableGuide(guide), false, id);
-  }
+test("approval gating: unreviewed or unapproved guides stay out of production", () => {
   // Approval without a review date is rejected; a review date alone does not publish.
-  const base = allGuides.find((guide) => guide.id === previewGuideIds[0])!;
-  const approvedOnly = { ...clone(base), editorialApprovedDate: "2026-11-14" };
+  const base = clone(allGuides.find((guide) => guide.id === approvedDec17GuideIds[0])!);
+  delete base.reviewedDate;
+  delete base.editorialApprovedDate;
+  assert.equal(isPublishableGuide(base), false);
+  const approvedOnly = { ...clone(base), editorialApprovedDate: "2026-12-17" };
   assert.ok(validateGuides([approvedOnly]).some((error) => error.includes("reviewedDate is required once the guide is approved")));
-  assert.equal(isPublishableGuide({ ...clone(base), reviewedDate: "2026-11-14" }), false);
+  assert.equal(isPublishableGuide({ ...clone(base), reviewedDate: "2026-12-17" }), false);
 });
 
 test("county and city guides name no insurer and quote no price, and say Alleanza is not the government", () => {
   const insurer = /Oscar|Ambetter|Blue Cross|BCBS|WellPoint|UnitedHealthcare|Molina|Imperial|Harbor Health|Cigna|Baylor Scott|Aetna|Superior HealthPlan/i;
-  for (const id of previewGuideIds) {
+  for (const id of approvedDec17GuideIds) {
     const guide = allGuides.find((candidate) => candidate.id === id)!;
     for (const locale of ["es", "en"] as const) {
       const serialized = JSON.stringify(guide[locale]);
