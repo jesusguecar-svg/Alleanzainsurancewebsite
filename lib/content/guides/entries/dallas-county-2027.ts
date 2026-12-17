@@ -12,7 +12,7 @@ const guide: Guide = {
     "description": "Planes del Marketplace 2027 en el condado de Dallas: 8 marcas y 137 planes según CMS, qué cambió desde 2026 y notas para Irving, Garland y Mesquite.",
     "h1": "Aseguranza del Marketplace (Obamacare) en el condado de Dallas para 2027",
     "breadcrumbLabel": "Condado de Dallas",
-    "summary": "Los archivos de CMS para 2027 muestran 8 marcas de aseguradoras y 137 planes del Marketplace (Obamacare) en el condado de Dallas, la mayor selección de los cuatro condados principales de DFW. Todos los códigos postales del condado tienen la misma lista de aseguradoras. La inscripción abierta va del 1 de noviembre de 2026 al 15 de enero de 2027, y el 15 de diciembre es la fecha límite para tener cobertura desde el 1 de enero.",
+    "summary": "Los archivos de CMS para 2027 muestran 8 marcas de aseguradoras y 137 planes del Marketplace (Obamacare) en el condado de Dallas, la mayor selección de los cuatro condados principales de DFW. Todos los códigos postales del condado tienen la misma lista de aseguradoras. La inscripción abierta va del 1 de noviembre de 2026 al 31 de enero de 2027, y el 22 de diciembre es la fecha límite para tener cobertura desde el 1 de enero.",
     "sections": [
       {
         "heading": "Aseguradoras en el condado de Dallas para 2027",
@@ -84,7 +84,7 @@ const guide: Guide = {
             "items": [
               "**Nueva:** Harbor Health aparece en el condado de Dallas en los archivos de 2027. No estaba en los de 2026.",
               "**No ofrecen planes del Marketplace aquí en 2027:** Cigna Healthcare y Baylor Scott & White Health Plan no ofrecen planes del Marketplace en el condado de Dallas para 2027. CMS asignó a sus afiliados de 2026 a planes de Oscar, Blue Cross and Blue Shield of Texas y Ambetter. [Diccionario de datos de CMS](https://www.cms.gov/files/document/plan-id-crosswalk-datadictionary-py27.pdf)",
-              "**Si tenías uno de esos planes,** no te quedes con la renovación automática. Compara redes y medicamentos antes del 15 de diciembre."
+              "**Si tenías uno de esos planes,** no te quedes con la renovación automática. Compara redes y medicamentos antes del 22 de diciembre."
             ]
           }
         ]
@@ -163,7 +163,7 @@ const guide: Guide = {
           },
           {
             "type": "paragraph",
-            "text": "La inscripción abierta en HealthCare.gov va del 1 de noviembre de 2026 al 15 de enero de 2027, y hay que elegir plan a más tardar el 15 de diciembre para tener cobertura desde el 1 de enero. [Hoja informativa de CMS 2027](https://www.cms.gov/newsroom/fact-sheets/plan-year-2027-marketplace-plans-prices-fact-sheet-0); [fechas en HealthCare.gov](https://www.healthcare.gov/quick-guide/dates-and-deadlines/)"
+            "text": "La inscripción abierta en HealthCare.gov va del 1 de noviembre de 2026 al 31 de enero de 2027, y hay que elegir plan a más tardar el 22 de diciembre para tener cobertura desde el 1 de enero. [Hoja informativa de CMS 2027](https://www.cms.gov/newsroom/fact-sheets/plan-year-2027-marketplace-plans-prices-fact-sheet-0); [fechas en HealthCare.gov](https://www.healthcare.gov/quick-guide/dates-and-deadlines/)"
           },
           {
             "type": "paragraph",
@@ -241,7 +241,12 @@ const guide: Guide = {
       {
         "label": "HealthCare.gov: fechas y plazos (en inglés)",
         "url": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
-        "accessed": "2026-11-12"
+        "accessed": "2026-12-17"
+      },
+      {
+        "label": "HealthCare.gov: solicitar e inscribirse en cobertura médica (en inglés)",
+        "url": "https://www.healthcare.gov/apply-and-enroll/",
+        "accessed": "2026-12-17"
       }
     ]
   },
@@ -251,7 +256,7 @@ const guide: Guide = {
     "description": "2027 Marketplace plans in Dallas County, TX: 8 brands and 137 plans in CMS data, what changed from 2026, and notes for Irving, Garland and Mesquite.",
     "h1": "Dallas County Marketplace (Obamacare) health insurance for 2027",
     "breadcrumbLabel": "Dallas County",
-    "summary": "CMS's 2027 plan files list 8 insurance brands and 137 Marketplace (Obamacare) plans for Dallas County, the most of the four core DFW counties. Every ZIP code in the county has the same insurer list. Open enrollment runs from November 1, 2026 to January 15, 2027, and December 15 is the deadline for coverage that starts January 1.",
+    "summary": "CMS's 2027 plan files list 8 insurance brands and 137 Marketplace (Obamacare) plans for Dallas County, the most of the four core DFW counties. Every ZIP code in the county has the same insurer list. Open enrollment runs from November 1, 2026 to January 31, 2027, and December 22 is the deadline for coverage that starts January 1.",
     "sections": [
       {
         "heading": "Insurers listed for Dallas County in 2027",
@@ -323,7 +328,7 @@ const guide: Guide = {
             "items": [
               "**New:** Harbor Health appears in Dallas County in the 2027 files. It was not in the 2026 files.",
               "**Not offering Marketplace plans here in 2027:** Cigna Healthcare and Baylor Scott & White Health Plan are not offering Marketplace plans in Dallas County for 2027. CMS has assigned their 2026 members to plans from Oscar, Blue Cross and Blue Shield of Texas, and Ambetter. [Crosswalk data dictionary](https://www.cms.gov/files/document/plan-id-crosswalk-datadictionary-py27.pdf)",
-              "**If you had one of those plans,** don't rely on automatic re-enrollment. Compare networks and drug lists before December 15."
+              "**If you had one of those plans,** don't rely on automatic re-enrollment. Compare networks and drug lists before December 22."
             ]
           }
         ]
@@ -402,7 +407,7 @@ const guide: Guide = {
           },
           {
             "type": "paragraph",
-            "text": "Open enrollment on HealthCare.gov runs from November 1, 2026 to January 15, 2027, and you need to pick a plan by December 15 for coverage that starts January 1. [CMS PY2027 fact sheet](https://www.cms.gov/newsroom/fact-sheets/plan-year-2027-marketplace-plans-prices-fact-sheet-0); [HealthCare.gov dates and deadlines](https://www.healthcare.gov/quick-guide/dates-and-deadlines/)"
+            "text": "Open enrollment on HealthCare.gov runs from November 1, 2026 to January 31, 2027, and you need to pick a plan by December 22 for coverage that starts January 1. [CMS PY2027 fact sheet](https://www.cms.gov/newsroom/fact-sheets/plan-year-2027-marketplace-plans-prices-fact-sheet-0); [HealthCare.gov dates and deadlines](https://www.healthcare.gov/quick-guide/dates-and-deadlines/)"
           },
           {
             "type": "paragraph",
@@ -480,15 +485,20 @@ const guide: Guide = {
       {
         "label": "HealthCare.gov: Dates and deadlines",
         "url": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
-        "accessed": "2026-11-12"
+        "accessed": "2026-12-17"
+      },
+      {
+        "label": "HealthCare.gov: Get ready to apply for health coverage",
+        "url": "https://www.healthcare.gov/apply-and-enroll/",
+        "accessed": "2026-12-17"
       }
     ]
   },
   "author": "Jesús Esteban Guerra",
   "reviewer": "Jesús Esteban Guerra",
   "reviewedDate": "2026-11-13",
-  "updatedDate": "2026-11-14",
-  "updatedAt": "2026-11-14T17:33:11-06:00",
+  "updatedDate": "2026-12-17",
+  "updatedAt": "2026-12-17T16:30:00-06:00",
   "editorialApprovedDate": "2026-11-14",
   "relatedGuides": [
     "texas-marketplace-2027",
