@@ -19,7 +19,6 @@ export const allGuides: readonly Guide[] = [
   dallasCounty2027,
   texasMarketplace2027Faq,
   carrollton2027,
-  // Preview only until approved (no reviewedDate / editorialApprovedDate): production leaves them out.
   tarrantCounty2027,
   collinCounty2027,
   dentonCounty2027,
