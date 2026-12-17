@@ -82,14 +82,14 @@ export const academyExternalUrl = academyUrl;
 
 /** Corporate pages that keep the legacy site's Contacto and Nosotros destinations. */
 export const companyRoutes = [
-  { href: "/nosotros", label: "Nosotros", labelEn: "About us" },
-  { href: "/contacto", label: "Contacto", labelEn: "Contact" },
+  { href: "/nosotros", hrefEn: "/en/about", label: "Nosotros", labelEn: "About us" },
+  { href: "/contacto", hrefEn: "/en/contact", label: "Contacto", labelEn: "Contact" },
 ] as const;
 
 export const legalRoutes = [
   { href: "/privacidad", hrefEn: "/en/privacy", label: "Privacidad", labelEn: "Privacy" },
-  { href: "/terminos", hrefEn: "/terminos", label: "Términos", labelEn: "Terms" },
-  { href: "/licencias", hrefEn: "/licencias", label: "Licencias", labelEn: "Licenses" },
+  { href: "/terminos", hrefEn: "/en/terms", label: "Términos", labelEn: "Terms" },
+  { href: "/licencias", hrefEn: "/en/licenses", label: "Licencias", labelEn: "Licenses" },
 ] as const;
 
 /** Lines and destinations that are live today: navigation, footers, sitemap and forms use these. */

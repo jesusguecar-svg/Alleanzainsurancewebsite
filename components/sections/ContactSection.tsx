@@ -4,12 +4,12 @@ import { motion } from "framer-motion";
 import { ArrowRight, Check, Clock, MapPin, Phone } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import { StabilizationSequence } from "../cinematic";
-import { consentText, honeypotFieldName, optionsForLines, productOptions, validateContact, type FieldErrors } from "@/lib/content/contact";
+import { consentText, consentTextEn, honeypotFieldName, optionsForLines, productOptions, productOptionsEn, validateContact, type FieldErrors } from "@/lib/content/contact";
 import { products, type Product } from "@/lib/content/products";
 import { attributionForLead, type ProductLine } from "@/lib/analytics";
 import { useSubmissionId } from "@/lib/forms/useSubmissionId";
 import { useLeadFormTracking } from "@/lib/analytics/useLeadFormTracking";
-import { officeAddressLines, officeHours, publicContactLines } from "@/lib/config/contact";
+import { officeAddressLines, officeHours, officeHoursEn, publicContactLines } from "@/lib/config/contact";
 import { useReveal } from "@/lib/motion";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -18,8 +18,10 @@ const fieldClass =
   "mt-2 w-full rounded-2xl border border-navy/15 bg-white px-4 py-3 text-sm text-navy outline-none transition focus:border-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
 
 /** `productLine` labels this form's leads in analytics when no product is selected (e.g. "work"). */
-export function ContactSection({ lines, productLine }: { lines?: readonly Product["line"][]; productLine?: ProductLine } = {}) {
-  const options = lines ? optionsForLines(lines) : productOptions;
+export function ContactSection({ lines, productLine, locale = "es" }: { lines?: readonly Product["line"][]; productLine?: ProductLine; locale?: "es" | "en" } = {}) {
+  const en = locale === "en";
+  const options = lines ? optionsForLines(lines, locale) : en ? productOptionsEn : productOptions;
+  const hours = en ? officeHoursEn : officeHours;
   // Job applications from /work are reported as their own form type, apart from insurance leads.
   const formType = productLine === "work" ? "work" : "contact";
   const tracking = useLeadFormTracking(formType);
@@ -57,7 +59,7 @@ export function ContactSection({ lines, productLine }: { lines?: readonly Produc
       submission_id: submission.current(),
     };
 
-    const nextErrors = validateContact(payload);
+    const nextErrors = validateContact(payload, locale);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
       tracking.error("validation");
@@ -88,11 +90,11 @@ export function ContactSection({ lines, productLine }: { lines?: readonly Produc
         setStatus("idle");
         return;
       }
-      setFormError(body?.error ?? "No pudimos enviar tu solicitud. Intenta de nuevo.");
+      setFormError(body?.error ?? (en ? "We could not send your request. Please try again." : "No pudimos enviar tu solicitud. Intenta de nuevo."));
       setStatus("error");
     } catch {
       tracking.error("network");
-      setFormError("No pudimos enviar tu solicitud. Revisa tu conexión e intenta de nuevo.");
+      setFormError(en ? "We could not send your request. Check your connection and try again." : "No pudimos enviar tu solicitud. Revisa tu conexión e intenta de nuevo.");
       setStatus("error");
     }
   }
@@ -108,22 +110,22 @@ export function ContactSection({ lines, productLine }: { lines?: readonly Produc
 
       <motion.div {...reveal} className="relative mx-auto grid max-w-6xl gap-12 md:grid-cols-2 md:items-start">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[.24em]">Tu familia. Tu historia. Tu protección.</p>
-          <h2 className="mt-6 text-balance font-display text-5xl leading-none tracking-tight md:text-7xl font-bold">Hoy es un buen día para cuidar el mañana.</h2>
-          <p className="mt-7 max-w-md text-base font-medium text-navy/65">Déjanos tus datos y un agente de seguros con licencia te contactará, en tu idioma y sin compromiso. También puedes llamarnos o visitarnos.</p>
+          <p className="text-xs font-bold uppercase tracking-[.24em]">{en ? "Your family. Your story. Your protection." : "Tu familia. Tu historia. Tu protección."}</p>
+          <h2 className="mt-6 text-balance font-display text-5xl leading-none tracking-tight md:text-7xl font-bold">{en ? "Today is a good day to care for tomorrow." : "Hoy es un buen día para cuidar el mañana."}</h2>
+          <p className="mt-7 max-w-md text-base font-medium text-navy/65">{en ? "Leave your details and a licensed insurance agent will contact you in your language, with no obligation. You can also call or visit us." : "Déjanos tus datos y un agente de seguros con licencia te contactará, en tu idioma y sin compromiso. También puedes llamarnos o visitarnos."}</p>
 
           <div className="mt-10 grid gap-7 sm:grid-cols-2">
             <div>
-              <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.18em]"><MapPin aria-hidden="true" size={15} /> Oficina</h3>
+              <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.18em]"><MapPin aria-hidden="true" size={15} /> {en ? "Office" : "Oficina"}</h3>
               <address className="mt-3 text-sm not-italic leading-relaxed text-navy/70">
                 {officeAddressLines.map((line) => <span key={line} className="block">{line}</span>)}
               </address>
             </div>
 
             <div>
-              <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.18em]"><Clock aria-hidden="true" size={15} /> Horario</h3>
+              <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.18em]"><Clock aria-hidden="true" size={15} /> {en ? "Hours" : "Horario"}</h3>
               <dl className="mt-3 text-sm leading-relaxed text-navy/70">
-                {officeHours.map((entry) => (
+                {hours.map((entry) => (
                   <div key={entry.days} className="flex flex-wrap gap-x-2">
                     <dt className="font-semibold">{entry.days}:</dt>
                     <dd>{entry.hours}</dd>
@@ -133,11 +135,11 @@ export function ContactSection({ lines, productLine }: { lines?: readonly Produc
             </div>
 
             <div className="sm:col-span-2">
-              <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.18em]"><Phone aria-hidden="true" size={15} /> Teléfono y WhatsApp</h3>
+              <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.18em]"><Phone aria-hidden="true" size={15} /> {en ? "Phone & WhatsApp" : "Teléfono y WhatsApp"}</h3>
               <ul className="mt-3 grid gap-x-6 gap-y-1 text-sm text-navy/70 sm:grid-cols-2">
                 {publicContactLines.map((line) => (
                   <li key={line.id}>
-                    {line.label}:{" "}
+                    {en ? line.labelEn : line.label}:{" "}
                     <a href={line.href} {...(line.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="inline-flex min-h-11 items-center font-semibold underline-offset-4 transition hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">{line.display}</a>
                   </li>
                 ))}
@@ -150,8 +152,8 @@ export function ContactSection({ lines, productLine }: { lines?: readonly Produc
           {status === "success" ? (
             <div role="status" className="flex flex-col items-start gap-4 py-6">
               <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan text-navy"><Check size={28} aria-hidden="true" /></div>
-              <h3 className="font-display text-3xl font-semibold">Gracias por escribirnos.</h3>
-              <p className="text-sm leading-relaxed text-navy/60">Recibimos tus datos. Un agente de seguros con licencia se pondrá en contacto contigo.</p>
+              <h3 className="font-display text-3xl font-semibold">{en ? "Thank you for reaching out." : "Gracias por escribirnos."}</h3>
+              <p className="text-sm leading-relaxed text-navy/60">{en ? "We received your details. A licensed insurance agent will contact you." : "Recibimos tus datos. Un agente de seguros con licencia se pondrá en contacto contigo."}</p>
             </div>
           ) : (
             <form ref={formRef} onSubmit={handleSubmit} onChangeCapture={() => tracking.onStart(lineFor())} noValidate>
@@ -161,55 +163,55 @@ export function ContactSection({ lines, productLine }: { lines?: readonly Produc
 
               <div className="grid gap-5">
                 <div>
-                  <label htmlFor={fieldId("name")} className="text-sm font-bold">Nombre completo</label>
+                  <label htmlFor={fieldId("name")} className="text-sm font-bold">{en ? "Full name" : "Nombre completo"}</label>
                   <input id={fieldId("name")} name="name" type="text" autoComplete="name" required aria-required="true" aria-invalid={!!errors.name} aria-describedby={errors.name ? errorId("name") : undefined} className={fieldClass} />
                   {errors.name && <p id={errorId("name")} className="mt-2 text-xs font-semibold text-navy/70">{errors.name}</p>}
                 </div>
 
                 <div>
-                  <label htmlFor={fieldId("phone")} className="text-sm font-bold">Teléfono</label>
+                  <label htmlFor={fieldId("phone")} className="text-sm font-bold">{en ? "Phone" : "Teléfono"}</label>
                   <input id={fieldId("phone")} name="phone" type="tel" autoComplete="tel" required aria-required="true" aria-invalid={!!errors.phone} aria-describedby={errors.phone ? errorId("phone") : undefined} className={fieldClass} />
                   {errors.phone && <p id={errorId("phone")} className="mt-2 text-xs font-semibold text-navy/70">{errors.phone}</p>}
                 </div>
 
                 <div>
-                  <label htmlFor={fieldId("email")} className="text-sm font-bold">Correo electrónico <span className="font-medium text-navy/45">(opcional)</span></label>
+                  <label htmlFor={fieldId("email")} className="text-sm font-bold">{en ? "Email" : "Correo electrónico"} <span className="font-medium text-navy/45">{en ? "(optional)" : "(opcional)"}</span></label>
                   <input id={fieldId("email")} name="email" type="email" autoComplete="email" aria-invalid={!!errors.email} aria-describedby={errors.email ? errorId("email") : undefined} className={fieldClass} />
                   {errors.email && <p id={errorId("email")} className="mt-2 text-xs font-semibold text-navy/70">{errors.email}</p>}
                 </div>
 
                 <div>
-                  <label htmlFor={fieldId("productId")} className="text-sm font-bold">¿Qué te interesa?</label>
+                  <label htmlFor={fieldId("productId")} className="text-sm font-bold">{en ? "What are you interested in?" : "¿Qué te interesa?"}</label>
                   <select id={fieldId("productId")} name="productId" defaultValue="" className={fieldClass}>
                     {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
                   </select>
                 </div>
 
                 <div>
-                  <label htmlFor={fieldId("message")} className="text-sm font-bold">Mensaje <span className="font-medium text-navy/45">(opcional)</span></label>
+                  <label htmlFor={fieldId("message")} className="text-sm font-bold">{en ? "Message" : "Mensaje"} <span className="font-medium text-navy/45">{en ? "(optional)" : "(opcional)"}</span></label>
                   <textarea id={fieldId("message")} name="message" rows={3} aria-invalid={!!errors.message} aria-describedby={errors.message ? errorId("message") : undefined} className={`${fieldClass} resize-y`} />
                   {errors.message && <p id={errorId("message")} className="mt-2 text-xs font-semibold text-navy/70">{errors.message}</p>}
                 </div>
 
                 {/* Honeypot: hidden from people, tempting to bots. */}
                 <div aria-hidden="true" className="absolute left-[-9999px] h-px w-px overflow-hidden">
-                  <label htmlFor={fieldId(honeypotFieldName)}>No completes este campo</label>
+                  <label htmlFor={fieldId(honeypotFieldName)}>{en ? "Leave this field blank" : "No completes este campo"}</label>
                   <input id={fieldId(honeypotFieldName)} name={honeypotFieldName} type="text" tabIndex={-1} autoComplete="nope" />
                 </div>
 
                 <div>
                   <div className="flex items-start gap-3">
                     <input id={fieldId("consent")} name="consent" type="checkbox" required aria-required="true" aria-invalid={!!errors.consent} aria-describedby={errors.consent ? errorId("consent") : undefined} className="mt-0.5 h-6 w-6 shrink-0 accent-navy" />
-                    <label htmlFor={fieldId("consent")} className="text-xs leading-relaxed text-navy/65">{consentText}</label>
+                    <label htmlFor={fieldId("consent")} className="text-xs leading-relaxed text-navy/65">{en ? consentTextEn : consentText}</label>
                   </div>
                   {errors.consent && <p id={errorId("consent")} className="mt-2 text-xs font-semibold text-navy/70">{errors.consent}</p>}
                 </div>
 
                 <button type="submit" disabled={status === "submitting"} className="mt-1 flex w-full items-center justify-center gap-3 rounded-full bg-cyan px-8 py-4 text-sm font-semibold text-navy transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed disabled:opacity-60">
-                  {status === "submitting" ? "Enviando…" : <>Quiero que me contacten <ArrowRight size={17} aria-hidden="true" /></>}
+                  {status === "submitting" ? (en ? "Sending…" : "Enviando…") : <>{en ? "Request a callback" : "Quiero que me contacten"} <ArrowRight size={17} aria-hidden="true" /></>}
                 </button>
 
-                <p className="text-[11px] leading-relaxed text-navy/45">Enviar este formulario no crea una solicitud de seguro ni garantiza cobertura.</p>
+                <p className="text-[11px] leading-relaxed text-navy/45">{en ? "Submitting this form does not create an insurance application or guarantee coverage." : "Enviar este formulario no crea una solicitud de seguro ni garantiza cobertura."}</p>
               </div>
             </form>
           )}

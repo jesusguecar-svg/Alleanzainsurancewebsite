@@ -134,7 +134,7 @@ const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 check(locs.length > 0, `sitemap lists ${locs.length} URLs`);
 check(locs.every((l) => l === CANONICAL || l.startsWith(CANONICAL + "/")), "every sitemap URL uses the canonical host");
 check(!sitemap.includes("vercel.app"), "sitemap has no vercel.app reference");
-for (const required of ["/contacto", "/nosotros", "/health", "/life", "/work"]) {
+for (const required of ["/contacto", "/en/contact", "/nosotros", "/en/about", "/terminos", "/en/terms", "/licencias", "/en/licenses", "/privacidad", "/en/privacy", "/health", "/en/health", "/life", "/work", "/employers"]) {
   check(locs.includes(CANONICAL + required), `sitemap includes ${required}`);
 }
 check(!/<changefreq>|<priority>/.test(sitemap), "sitemap has no changefreq or priority");
@@ -194,13 +194,15 @@ const jsonLd = (html) => [...html.matchAll(/<script type="application\/ld\+json"
   try { return [JSON.parse(m[1])]; } catch { return []; }
 });
 const organizationId = `${CANONICAL}/#organization`;
-const fullOrganizationPages = new Set(["/", "/contacto", "/nosotros"]);
+const fullOrganizationPages = new Set(["/", "/contacto", "/en/contact", "/nosotros", "/en/about"]);
 const fullOrganizations = [];
 
 const noindexPage = await (await get("/property-casualty")).text();
 for (const [path, html] of [...htmlCache, ["/property-casualty", noindexPage]]) {
   const h1s = html.match(/<h1[\s>]/g)?.length ?? 0;
   check(h1s === 1, `${path}: exactly one <h1> (got ${h1s})`);
+  const expectedLang = path === "/employers" || path === "/en" || path.startsWith("/en/") ? "en" : "es";
+  check(new RegExp(`<html[^>]*\\blang="${expectedLang}"`).test(html.split("</head>")[0]), `${path}: <html lang="${expectedLang}">`);
   check(robotsTags(html) === 1, `${path}: one robots meta tag (got ${robotsTags(html)})`);
   const nodes = jsonLd(html);
   const organizations = nodes.filter((node) => node["@type"] === "InsuranceAgency");
@@ -307,7 +309,7 @@ for (const guide of publicGuides) {
     // Inside the article (the shared header and contact components are outside this check).
     const blankLinks = (html.match(/<article[^>]*data-cta-location="guide"[\s\S]*?<\/article>/)?.[0] ?? "").match(/<a [^>]*target="_blank"[^>]*>[\s\S]*?<\/a>/g) ?? [];
     check(blankLinks.length > 0 && blankLinks.every((link) => link.includes(newTabHint)), `${path}: new-tab links say so to screen readers (${blankLinks.length})`);
-    check(!html.split('id="contacto"')[0].includes('href="/contacto"'), `${path}: no link to /contacto before the guide's form`);
+    check(!html.split('id="contacto"')[0].includes('href="/contacto"') && !html.split('id="contacto"')[0].includes('href="/en/contact"'), `${path}: no link to /contacto or /en/contact before the guide's form`);
     // The lead inbox is the form's recipient, not a public contact detail.
     check(!html.includes("info@alleanzainsurance.org"), `${path}: contact block does not display the lead inbox email`);
     check(html.includes('id="contacto"') && html.includes('name="consent"') && /href="#contacto"[^>]*data-cta="guide_agent"/.test(html), `${path}: CTA goes to the health contact form`);

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { LegalDocument } from "@/components/LegalDocument";
 import { ConsentPreferencesButton } from "@/components/analytics/ConsentPreferencesButton";
+import { contentDates, formatContentDate } from "@/lib/config/content-dates";
 import { officeAddressLines, phones } from "@/lib/config/contact";
 
 const title = "Privacy Policy | Alleanza Insurance Corp.";
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <LegalDocument locale="en" title="Privacy Policy" updated="November 1, 2026">
+    <LegalDocument locale="en" title="Privacy Policy" updated={formatContentDate(contentDates["/en/privacy"], "en")}>
       <p>
         <a href="/privacidad" hrefLang="es" lang="es">Leer esta política en español</a>
       </p>
@@ -37,7 +38,7 @@ export default function Page() {
       <p>
         Alleanza Insurance Corp. is an insurance agency with an office at {officeAddressLines.join(", ")}.
         To exercise your rights or ask a question about your information, write to us through the{" "}
-        <a href="/en/health#contacto">contact form</a> or call us at{" "}
+        <a href="/en/contact">contact form</a> or call us at{" "}
         <a href={`tel:${phones[0].href}`}>{phones[0].label}</a>.
       </p>
 

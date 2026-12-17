@@ -96,7 +96,7 @@ export default async function EnglishAgentProfilePage({ params }: Props) {
           <div className={a.credentialHeading}><span><ShieldCheck size={18} /></span><div><small>LICENSING</small><h2 id="credentials-title-en">How we work</h2></div></div>
           <dl><div><dt>Full name</dt><dd>{agent.fullName}</dd></div><div><dt>Office</dt><dd>{agent.officeNameEn}</dd></div><div><dt>Languages</dt><dd>English · Spanish</dd></div></dl>
           <p>{licensingStatement.en}</p>
-          <a className={a.verifyLink} href="/licencias">More about licensing <ArrowUpRight size={15} /></a>
+          <a className={a.verifyLink} href="/en/licenses">More about licensing <ArrowUpRight size={15} /></a>
         </aside>
       </section>
 

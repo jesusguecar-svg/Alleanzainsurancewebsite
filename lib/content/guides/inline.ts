@@ -42,7 +42,11 @@ export const linkableSiteRoutes = [
   "/aprende",
   "/en/learn",
   "/licencias",
+  "/en/licenses",
   "/nosotros",
+  "/en/about",
+  "/terminos",
+  "/en/terms",
   "/privacidad",
   "/en/privacy",
 ] as const;

@@ -9,7 +9,7 @@ const root = new URL("../", import.meta.url);
 
 /** The page file that serves a route: Spanish routes live in app/(es), English ones in app/(en). */
 function pageFileFor(route: string) {
-  const group = route === "/en" || route.startsWith("/en/") ? "(en)" : "(es)";
+  const group = route === "/en" || route.startsWith("/en/") || route === "/employers" ? "(en)" : "(es)";
   const segments = route === "/" ? "" : route.slice(1);
   return new URL(`app/${group}/${segments ? `${segments}/` : ""}page.tsx`, root);
 }
