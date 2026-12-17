@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   description: "Conoce a los agentes de seguros de Alleanza, sus oficinas e idiomas. Contamos con agentes debidamente licenciados según el estado y el producto.",
   alternates: { canonical: "/agentes", languages: { "es-US": "/agentes", "en-US": "/en/agents", "x-default": "/agentes" } },
   openGraph: {
+    type: "website",
+    locale: "es_US",
+    siteName: "Alleanza Insurance Corp.",
     title: "Conoce a tu agente | Alleanza Insurance Corp.",
     description: "Perfiles profesionales, información de contacto y credenciales de los agentes de Alleanza.",
     url: "/agentes",

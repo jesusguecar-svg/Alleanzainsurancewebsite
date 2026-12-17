@@ -10,7 +10,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/terminos" },
+  alternates: { canonical: "/terminos", languages: { "es-US": "/terminos", "en-US": "/en/terms", "x-default": "/terminos" } },
   openGraph: {
     type: "website",
     locale: "es_US",
@@ -24,6 +24,9 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <LegalDocument title="Términos de uso" updated={formatContentDate(contentDates["/terminos"])}>
+      <p>
+        <a href="/en/terms" hrefLang="en" lang="en">Read these terms in English</a>
+      </p>
       <p>
         Al usar este sitio aceptas estos términos. Si no estás de acuerdo, no lo uses. El sitio es
         informativo: no emite una póliza, no garantiza cobertura y no sustituye una conversación con

@@ -13,7 +13,7 @@ export default function NotFound() {
     <LegalDocument locale="en" title="Page not found">
       <p>
         This page does not exist or has moved. Go to <a href="/en/health">Health</a> or{" "}
-        <a href="/contacto" hrefLang="es">contact us</a>.
+        <a href="/en/contact">contact us</a>.
       </p>
     </LegalDocument>
   );

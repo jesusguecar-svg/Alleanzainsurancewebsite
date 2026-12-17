@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { leadInbox } from "@/lib/config/contact";
-import { consentText, honeypotFieldName, validateContact, type ContactRequest } from "@/lib/content/contact";
+import { consentText, consentTextEn, honeypotFieldName, validateContact, type ContactRequest } from "@/lib/content/contact";
 import { products } from "@/lib/content/products";
 import { attributionEmailLines } from "@/lib/server/attribution";
 import { emailConfigured, sendEmail, senderFor } from "@/lib/server/email";
@@ -67,7 +67,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Solicitud inválida." }, { status: 400 });
   }
 
-  const errors = validateContact(payload);
+  const page = sourcePage(request, payload.source);
+  const locale = page === "/en" || page.startsWith("/en/") || page.startsWith("/employers") ? "en" : "es";
+  const errors = validateContact(payload, locale);
   if (Object.keys(errors).length > 0) {
     return NextResponse.json({ errors }, { status: 422 });
   }
@@ -75,7 +77,6 @@ export async function POST(request: Request) {
   const email = payload.email?.trim() || undefined;
   const product = products.find((p) => p.id === payload.productId);
   const productName = product?.name ?? "Orientación general";
-  const page = sourcePage(request, payload.source);
   const recruiting = payload.form_type === "work" || page === "/work" || page.startsWith("/work/");
   const key = recruiting ? undefined : submissionKey(payload.submission_id);
 
@@ -107,7 +108,7 @@ export async function POST(request: Request) {
         "Mensaje:",
         payload.message?.trim() || "(sin mensaje)",
         "",
-        `Consentimiento: ${consentText}`,
+        `Consentimiento: ${locale === "en" ? consentTextEn : consentText}`,
         "",
         ...attributionEmailLines(payload.attribution),
       ].join("\n"),
@@ -128,7 +129,7 @@ export async function POST(request: Request) {
         lead,
         formType: "contact",
         productLine: product?.line ?? payload.product_line,
-        language: page === "/en" || page.startsWith("/en/") || page.startsWith("/employers") ? "en" : "es",
+        language: locale,
         attribution: payload.attribution,
       }),
     );

@@ -7,9 +7,11 @@ export const contentDates = {
   "/privacidad": "2026-11-01",
   "/en/privacy": "2026-11-01",
   "/terminos": "2026-09-16",
+  "/en/terms": "2026-12-17",
   "/licencias": "2026-10-28",
+  "/en/licenses": "2026-12-17",
 } as const;
 
-export function formatContentDate(date: string) {
-  return new Intl.DateTimeFormat("es-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(date));
+export function formatContentDate(date: string, locale: "es" | "en" = "es") {
+  return new Intl.DateTimeFormat(locale === "en" ? "en-US" : "es-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(date));
 }

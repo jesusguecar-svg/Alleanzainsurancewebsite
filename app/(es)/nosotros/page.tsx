@@ -12,7 +12,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/nosotros" },
+  alternates: { canonical: "/nosotros", languages: { "es-US": "/nosotros", "en-US": "/en/about", "x-default": "/nosotros" } },
   openGraph: { type: "website", locale: "es_US", url: "/nosotros", siteName: "Alleanza Insurance Corp.", title, description },
 };
 
@@ -27,6 +27,9 @@ export default function Page() {
   return (
     <LegalDocument title="Nosotros">
       <JsonLd data={organizationSchema()} />
+      <p>
+        <a href="/en/about" hrefLang="en" lang="en">Read this page in English</a>
+      </p>
       <p>
         Alleanza Insurance Corp. es una agencia de seguros independiente. Te ayudamos a entender, comparar y acceder a
         opciones de seguro, en español, y un agente de seguros con licencia confirma la elegibilidad y los detalles antes

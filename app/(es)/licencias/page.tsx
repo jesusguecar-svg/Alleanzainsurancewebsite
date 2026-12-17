@@ -12,7 +12,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/licencias" },
+  alternates: { canonical: "/licencias", languages: { "es-US": "/licencias", "en-US": "/en/licenses", "x-default": "/licencias" } },
   openGraph: {
     type: "website",
     locale: "es_US",
@@ -28,6 +28,9 @@ export default function Page() {
 
   return (
     <LegalDocument title="Licencias" updated={formatContentDate(contentDates["/licencias"])}>
+      <p>
+        <a href="/en/licenses" hrefLang="en" lang="en">Read this page in English</a>
+      </p>
       <p>
         Alleanza Insurance Corp. opera como agencia de seguros independiente. Los productos que se presentan en este sitio
         los explica y, cuando corresponde, los ofrece un agente de seguros con licencia. La

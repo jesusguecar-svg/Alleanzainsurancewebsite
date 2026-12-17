@@ -13,16 +13,34 @@ export type ContactRequest = {
 
 export type FieldErrors = Partial<Record<keyof ContactRequest, string>>;
 
-export function optionsForLines(lines: readonly Product["line"][]) {
+const productNamesEn: Partial<Record<Product["id"], string>> = {
+  cardiaca: "Heart protection",
+  "cuidados-intensivos": "Intensive care",
+  cancer: "Cancer protection",
+  accidentes: "Accident policy",
+  "indemnizacion-hospitalaria": "Hospital indemnity",
+  "aca-obamacare": "Obamacare (ACA)",
+  "seguro-medico": "Health insurance",
+  "seguro-privado": "Private health insurance",
+  "vida-temporal": "Term life insurance",
+  "vida-permanente": "Permanent life insurance",
+  "gastos-finales": "Final expense protection",
+};
+
+export function optionsForLines(lines: readonly Product["line"][], locale: "es" | "en" = "es") {
   return [
-    { value: "", label: "Prefiero que me orienten" },
+    { value: "", label: locale === "en" ? "I’d like guidance" : "Prefiero que me orienten" },
     ...offeredProducts
       .filter((product) => lines.includes(product.line))
-      .map((product) => ({ value: product.id, label: product.name })),
+      .map((product) => ({
+        value: product.id,
+        label: locale === "en" ? (productNamesEn[product.id] ?? product.name) : product.name,
+      })),
   ];
 }
 
 export const productOptions = optionsForLines(offeredLines);
+export const productOptionsEn = optionsForLines(offeredLines, "en");
 
 export const consentText =
   "Autorizo que un agente de seguros con licencia me contacte por teléfono, mensaje de texto o correo electrónico sobre estas coberturas. Puedo pedir que dejen de contactarme en cualquier momento.";
@@ -44,28 +62,29 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  * Shared by the form and the API route so the browser and the server apply the
  * same rules — client-side validation is a convenience, not a trust boundary.
  */
-export function validateContact(input: Partial<ContactRequest>): FieldErrors {
+export function validateContact(input: Partial<ContactRequest>, locale: "es" | "en" = "es"): FieldErrors {
+  const en = locale === "en";
   const errors: FieldErrors = {};
 
   const name = input.name?.trim() ?? "";
-  if (name.length < 2) errors.name = "Escribe tu nombre.";
-  else if (name.length > 120) errors.name = "El nombre es demasiado largo.";
+  if (name.length < 2) errors.name = en ? "Enter your name." : "Escribe tu nombre.";
+  else if (name.length > 120) errors.name = en ? "Your name is too long." : "El nombre es demasiado largo.";
 
   const phone = input.phone?.trim() ?? "";
-  if (!phone) errors.phone = "Escribe un teléfono donde podamos llamarte.";
-  else if (!phonePattern.test(phone)) errors.phone = "Revisa el número de teléfono.";
+  if (!phone) errors.phone = en ? "Enter a phone number where we can reach you." : "Escribe un teléfono donde podamos llamarte.";
+  else if (!phonePattern.test(phone)) errors.phone = en ? "Check the phone number." : "Revisa el número de teléfono.";
 
   const email = input.email?.trim() ?? "";
-  if (email && (email.length > 254 || !emailPattern.test(email))) errors.email = "Revisa el correo electrónico.";
+  if (email && (email.length > 254 || !emailPattern.test(email))) errors.email = en ? "Check the email address." : "Revisa el correo electrónico.";
 
   const message = input.message?.trim() ?? "";
-  if (message.length > 2000) errors.message = "El mensaje es demasiado largo.";
+  if (message.length > 2000) errors.message = en ? "Your message is too long." : "El mensaje es demasiado largo.";
 
   if (input.productId && !offeredProducts.some((product) => product.id === input.productId)) {
-    errors.productId = "Selecciona una opción válida.";
+    errors.productId = en ? "Choose a valid option." : "Selecciona una opción válida.";
   }
 
-  if (!input.consent) errors.consent = "Necesitamos tu autorización para contactarte.";
+  if (!input.consent) errors.consent = en ? "We need your permission to contact you." : "Necesitamos tu autorización para contactarte.";
 
   return errors;
 }

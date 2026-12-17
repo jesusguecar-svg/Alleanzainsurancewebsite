@@ -326,3 +326,18 @@ test("invalid submissions get no lead ID", async () => {
   await settle();
   assert.equal(emails.length + ledger.length, 0);
 });
+
+test("/en/contact records English language in the ledger and returns English validation errors", async () => {
+  const invalid = await contact.POST(post("/api/contacto", contactBody({ source: "/en/contact", name: "", consent: false })));
+  assert.equal(invalid.status, 422);
+  const invalidBody = await invalid.json();
+  assert.equal(invalidBody.errors.name, "Enter your name.");
+  assert.equal(invalidBody.errors.consent, "We need your permission to contact you.");
+
+  const valid = await contact.POST(post("/api/contacto", contactBody({ source: "/en/contact", productId: "aca-obamacare" })));
+  assert.equal(valid.status, 200);
+  await settle();
+  assert.equal(ledger.length, 1);
+  assert.equal(ledger[0].body.language, "en");
+  assert.equal(ledger[0].body.product_line, "health");
+});

@@ -20,7 +20,7 @@ export function LegalDocument({
   return (
     <main className="bg-white text-navy" lang={english ? "en" : undefined}>
       {english
-        ? <SiteHeader locale="en" links={englishPortalNavLinks} cta={{ href: "/en/health#contacto", label: "Talk to an advisor" }} />
+        ? <SiteHeader locale="en" links={englishPortalNavLinks} cta={{ href: "/en/contact", label: "Talk to an advisor" }} />
         : <SiteHeader links={portalNavLinks} cta={{ href: "/contacto", label: "Hablar con un asesor" }} />}
       <article className="mx-auto max-w-3xl px-5 pb-24 pt-36 md:pb-32 md:pt-44">
         <p className="text-xs font-semibold uppercase tracking-[.22em] text-cyan">Alleanza Insurance</p>

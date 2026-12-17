@@ -16,9 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: siteUrl },
     ...activePortalRoutes.filter((route) => !route.external).map((route) => entry(route.href)),
-    ...companyRoutes.map((route) => entry(route.href)),
-    ...legalRoutes.map((route) => entry(route.href)),
-    entry("/en/privacy"),
+    ...companyRoutes.flatMap((route) => [entry(route.href), entry(route.hrefEn)]),
+    ...legalRoutes.flatMap((route) => [entry(route.href), entry(route.hrefEn)]),
     entry("/agentes"),
     entry("/en/agents"),
     entry("/en/health"),

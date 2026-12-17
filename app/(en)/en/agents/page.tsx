@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   description: "Meet Alleanza insurance agents and review their offices and languages. We work with appropriately licensed agents based on the state and product.",
   alternates: { canonical: "/en/agents", languages: { "es-US": "/agentes", "en-US": "/en/agents", "x-default": "/agentes" } },
   openGraph: {
+    type: "website",
+    siteName: "Alleanza Insurance Corp.",
     title: "Meet Your Agent | Alleanza Insurance Corp.",
     description: "Professional profiles, contact information, and credentials for Alleanza insurance agents.",
     url: "/en/agents",
