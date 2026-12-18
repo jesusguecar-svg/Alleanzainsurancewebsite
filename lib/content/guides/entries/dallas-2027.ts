@@ -14,7 +14,7 @@ const guide: Guide = {
     "description": "Dallas abarca los condados de Dallas, Collin, Denton, Kaufman y Rockwall. Los planes del Marketplace 2027 cambian según tu código postal y condado.",
     "h1": "Seguro médico Obamacare en Dallas para 2027",
     "breadcrumbLabel": "Dallas",
-    "summary": "Dallas abarca los condados de Dallas, Collin, Denton, Kaufman y Rockwall, y las opciones del Marketplace (Obamacare) para 2027 dependen del condado de tu domicilio. Las aseguradoras, los planes y los precios cambian según tu código postal y tu condado, así que revísalos en la vista previa oficial de CuidadoDeSalud.gov o HealthCare.gov. Elige un plan a más tardar el 15 de diciembre de 2026 para tener cobertura desde el 1 de enero de 2027.",
+    "summary": "Dallas abarca los condados de Dallas, Collin, Denton, Kaufman y Rockwall, y las opciones del Marketplace (Obamacare) para 2027 dependen del condado de tu domicilio. Las aseguradoras, los planes y los precios cambian según tu código postal y tu condado, así que revísalos en la vista previa oficial de CuidadoDeSalud.gov o HealthCare.gov. Elige un plan a más tardar el 22 de diciembre de 2026 para tener cobertura desde el 1 de enero de 2027.",
     "sections": [
       {
         "heading": "Opciones para 2027 por condado",
@@ -106,9 +106,9 @@ const guide: Guide = {
             "type": "list",
             "items": [
               "**1 de noviembre de 2026:** empieza la inscripción abierta.",
-              "**15 de diciembre de 2026:** último día para elegir plan si quieres cobertura desde el **1 de enero de 2027**. También hay que pagar la primera prima.",
-              "**Del 16 de diciembre de 2026 al 15 de enero de 2027:** si eliges plan en esas fechas, la cobertura empieza el **1 de febrero de 2027**, una vez pagada la primera prima.",
-              "**15 de enero de 2027:** cierra la inscripción abierta. Después solo puedes inscribirte si tienes un evento de vida que califique para un período especial."
+              "**22 de diciembre de 2026:** último día para elegir plan si quieres cobertura desde el **1 de enero de 2027**. Si debes pagar una primera prima, págala directamente a tu aseguradora antes de la fecha que ella te indique.",
+              "**Del 23 de diciembre de 2026 al 31 de enero de 2027:** si eliges plan en esas fechas, la cobertura empieza el **1 de febrero de 2027**, una vez pagada la primera prima.",
+              "**31 de enero de 2027:** cierra la inscripción abierta. Después solo puedes inscribirte si tienes un evento de vida que califique para un período especial."
             ]
           },
           {
@@ -154,11 +154,11 @@ const guide: Guide = {
       },
       {
         "label": "Inscripción abierta",
-        "value": "Del 1 de noviembre de 2026 al 15 de enero de 2027"
+        "value": "Del 1 de noviembre de 2026 al 31 de enero de 2027"
       },
       {
         "label": "Para cobertura desde el 1 de enero",
-        "value": "Elige un plan a más tardar el 15 de diciembre de 2026 y paga la primera prima antes de la fecha que fije tu aseguradora"
+        "value": "Elige un plan a más tardar el 22 de diciembre de 2026 y paga la primera prima antes de la fecha que fije tu aseguradora"
       }
     ],
     "sources": [
@@ -200,7 +200,12 @@ const guide: Guide = {
       {
         "label": "HealthCare.gov: fechas y plazos (en inglés)",
         "url": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
-        "accessed": "2026-11-19"
+        "accessed": "2026-12-17"
+      },
+      {
+        "label": "HealthCare.gov: solicitar e inscribirse en cobertura médica (en inglés)",
+        "url": "https://www.healthcare.gov/apply-and-enroll/",
+        "accessed": "2026-12-17"
       },
       {
         "label": "CuidadoDeSalud.gov: fechas y plazos",
@@ -225,7 +230,7 @@ const guide: Guide = {
     "description": "Dallas spans Dallas, Collin, Denton, Kaufman and Rockwall counties. 2027 Marketplace plans vary by ZIP code and county; here is how to check yours.",
     "h1": "Obamacare health insurance in Dallas for 2027",
     "breadcrumbLabel": "Dallas",
-    "summary": "Dallas spans Dallas, Collin, Denton, Kaufman and Rockwall counties, and 2027 Marketplace (Obamacare) options depend on which county your address is in. Insurers, plans and prices vary by ZIP code and county, so check them in the official HealthCare.gov preview. Choose a plan by December 15, 2026 for coverage that starts January 1, 2027.",
+    "summary": "Dallas spans Dallas, Collin, Denton, Kaufman and Rockwall counties, and 2027 Marketplace (Obamacare) options depend on which county your address is in. Insurers, plans and prices vary by ZIP code and county, so check them in the official HealthCare.gov preview. Choose a plan by December 22, 2026 for coverage that starts January 1, 2027.",
     "sections": [
       {
         "heading": "2027 options by county",
@@ -317,9 +322,9 @@ const guide: Guide = {
             "type": "list",
             "items": [
               "**November 1, 2026:** Open enrollment starts.",
-              "**December 15, 2026:** Last day to pick a plan for coverage starting **January 1, 2027**. You must also pay your first premium.",
-              "**December 16, 2026 – January 15, 2027:** Plans picked in this window start **February 1, 2027**, once the first premium is paid.",
-              "**January 15, 2027:** Open enrollment ends. After that, you need a qualifying life event for a special enrollment period."
+              "**December 22, 2026:** Last day to pick a plan for coverage starting **January 1, 2027**. If a first premium is due, pay it directly to your insurer by its deadline.",
+              "**December 23, 2026 – January 31, 2027:** Plans picked in this window start **February 1, 2027**, once the first premium is paid.",
+              "**January 31, 2027:** Open enrollment ends. After that, you need a qualifying life event for a special enrollment period."
             ]
           },
           {
@@ -365,11 +370,11 @@ const guide: Guide = {
       },
       {
         "label": "Open enrollment",
-        "value": "November 1, 2026 – January 15, 2027"
+        "value": "November 1, 2026 – January 31, 2027"
       },
       {
         "label": "For coverage starting January 1",
-        "value": "Choose a plan by December 15, 2026, and pay the first premium by your insurer’s deadline"
+        "value": "Choose a plan by December 22, 2026, and pay the first premium by your insurer’s deadline"
       }
     ],
     "sources": [
@@ -411,7 +416,12 @@ const guide: Guide = {
       {
         "label": "HealthCare.gov: Dates and deadlines",
         "url": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
-        "accessed": "2026-11-19"
+        "accessed": "2026-12-17"
+      },
+      {
+        "label": "HealthCare.gov: Get ready to apply for health coverage",
+        "url": "https://www.healthcare.gov/apply-and-enroll/",
+        "accessed": "2026-12-17"
       },
       {
         "label": "CuidadoDeSalud.gov: Fechas y plazos (Spanish)",
@@ -433,8 +443,8 @@ const guide: Guide = {
   "author": "Jesús Esteban Guerra",
   "reviewer": "Jesús Esteban Guerra",
   "reviewedDate": "2026-12-17",
-  "updatedDate": "2026-11-19",
-  "updatedAt": "2026-11-19T23:40:00-06:00",
+  "updatedDate": "2026-12-17",
+  "updatedAt": "2026-12-17T16:30:00-06:00",
   "editorialApprovedDate": "2026-12-17",
   "relatedGuides": [
     "texas-marketplace-2027",
