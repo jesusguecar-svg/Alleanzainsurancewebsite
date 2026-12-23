@@ -74,7 +74,7 @@ const guide: Guide = {
           },
           {
             "type": "paragraph",
-            "text": "En Carrollton, vecinos de calles cercanas pueden ver listas de planes distintas. Si te cambiaron de una de estas aseguradoras, compara redes de médicos antes del 22 de diciembre."
+            "text": "En Carrollton, vecinos de calles cercanas pueden ver listas de planes distintas. Si te cambiaron de una de estas aseguradoras, compara redes de médicos a más tardar el 31 de enero."
           }
         ]
       },
@@ -86,7 +86,7 @@ const guide: Guide = {
             "items": [
               "Escribe tu dirección completa en HealthCare.gov para ver los planes de tu condado.",
               "El crédito fiscal se calcula con la referencia de tu condado y tus ingresos, así que tu precio neto puede ser distinto a las cifras sin ayuda de arriba. [Crédito fiscal](https://www.healthcare.gov/lower-costs/save-on-monthly-premiums/)",
-              "La inscripción abierta va del 1 de noviembre de 2026 al 31 de enero de 2027. Elige antes del 22 de diciembre si quieres cobertura desde el 1 de enero. [CMS](https://www.cms.gov/newsroom/fact-sheets/plan-year-2027-marketplace-plans-prices-fact-sheet-0); [HealthCare.gov](https://www.healthcare.gov/quick-guide/dates-and-deadlines/)"
+              "La inscripción abierta va del 1 de noviembre de 2026 al 31 de enero de 2027. Si eliges plan a más tardar el 31 de enero, la cobertura empieza el 1 de febrero, una vez pagada la primera prima. La fecha límite para empezar el 1 de enero fue el 22 de diciembre. [CMS](https://www.cms.gov/newsroom/fact-sheets/plan-year-2027-marketplace-plans-prices-fact-sheet-0); [HealthCare.gov](https://www.healthcare.gov/quick-guide/dates-and-deadlines/)"
             ],
             "ordered": true
           },
@@ -157,12 +157,12 @@ const guide: Guide = {
       {
         "label": "HealthCare.gov: fechas y plazos (en inglés)",
         "url": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
-        "accessed": "2026-12-17"
+        "accessed": "2026-12-23"
       },
       {
         "label": "HealthCare.gov: solicitar e inscribirse en cobertura médica (en inglés)",
         "url": "https://www.healthcare.gov/apply-and-enroll/",
-        "accessed": "2026-12-17"
+        "accessed": "2026-12-23"
       }
     ]
   },
@@ -234,7 +234,7 @@ const guide: Guide = {
           },
           {
             "type": "paragraph",
-            "text": "Carrollton is a clear case where neighbors on the same street grid can see different plan lists. If you were moved from one of these insurers, compare doctor networks before December 22."
+            "text": "Carrollton is a clear case where neighbors on the same street grid can see different plan lists. If you were moved from one of these insurers, compare doctor networks by January 31."
           }
         ]
       },
@@ -246,7 +246,7 @@ const guide: Guide = {
             "items": [
               "Enter your full home address on HealthCare.gov to see your county's plans.",
               "Premium tax credits are based on your county's benchmark and your income, so your net price can differ from the before-subsidy figures above. [Premium tax credit](https://www.healthcare.gov/lower-costs/save-on-monthly-premiums/)",
-              "Open enrollment runs November 1, 2026 – January 31, 2027. Choose by December 22 for January 1 coverage. [CMS](https://www.cms.gov/newsroom/fact-sheets/plan-year-2027-marketplace-plans-prices-fact-sheet-0); [HealthCare.gov](https://www.healthcare.gov/quick-guide/dates-and-deadlines/)"
+              "Open enrollment runs November 1, 2026 – January 31, 2027. Choose by January 31 for coverage that starts February 1, once the first premium is paid. The deadline for a January 1 start was December 22. [CMS](https://www.cms.gov/newsroom/fact-sheets/plan-year-2027-marketplace-plans-prices-fact-sheet-0); [HealthCare.gov](https://www.healthcare.gov/quick-guide/dates-and-deadlines/)"
             ],
             "ordered": true
           },
@@ -317,20 +317,20 @@ const guide: Guide = {
       {
         "label": "HealthCare.gov: Dates and deadlines",
         "url": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
-        "accessed": "2026-12-17"
+        "accessed": "2026-12-23"
       },
       {
         "label": "HealthCare.gov: Get ready to apply for health coverage",
         "url": "https://www.healthcare.gov/apply-and-enroll/",
-        "accessed": "2026-12-17"
+        "accessed": "2026-12-23"
       }
     ]
   },
   "author": "Jesús Esteban Guerra",
   "reviewer": "Jesús Esteban Guerra",
   "reviewedDate": "2026-11-13",
-  "updatedDate": "2026-12-17",
-  "updatedAt": "2026-12-17T16:30:00-06:00",
+  "updatedDate": "2026-12-23",
+  "updatedAt": "2026-12-23T00:30:00-06:00",
   "editorialApprovedDate": "2026-11-14",
   "relatedGuides": [
     "texas-marketplace-2027",

@@ -13,7 +13,7 @@ const guide: Guide = {
     "description": "Inscripción 2027 en el Marketplace (Obamacare) de Texas: fechas, quién recibe ayuda, precios y qué llevar al aplicar.",
     "h1": "Aseguranza médica del Marketplace (Obamacare) en Texas para 2027",
     "breadcrumbLabel": "Marketplace de Texas 2027",
-    "summary": "En Texas, los planes del Marketplace (Obamacare) se compran en HealthCare.gov, y la inscripción abierta para la cobertura de 2027 va del 1 de noviembre de 2026 al 31 de enero de 2027. Elige un plan a más tardar el 22 de diciembre de 2026 para tener cobertura desde el 1 de enero de 2027. La ayuda depende de los ingresos del hogar y del estatus migratorio, y las reglas cambiaron para 2027.",
+    "summary": "En Texas, los planes del Marketplace (Obamacare) se compran en HealthCare.gov, y la inscripción abierta para la cobertura de 2027 va del 1 de noviembre de 2026 al 31 de enero de 2027. Si eliges plan a más tardar el 31 de enero y pagas la primera prima, la cobertura empieza el 1 de febrero de 2027. La ayuda depende de los ingresos del hogar y del estatus migratorio, y las reglas cambiaron para 2027.",
     "sections": [
       {
         "heading": "Sobre el Marketplace de Texas",
@@ -31,7 +31,7 @@ const guide: Guide = {
             "type": "list",
             "items": [
               "**1 de noviembre de 2026:** empieza la inscripción abierta.",
-              "**22 de diciembre de 2026:** último día para elegir plan si quieres cobertura desde el **1 de enero de 2027**. Si debes pagar una primera prima, págala directamente a tu aseguradora antes de la fecha que ella te indique.",
+              "**22 de diciembre de 2026:** fue el último día para elegir plan con cobertura desde el **1 de enero de 2027**. Si debes pagar una primera prima, págala directamente a tu aseguradora antes de la fecha que ella te indique.",
               "**Del 23 de diciembre de 2026 al 31 de enero de 2027:** si eliges plan en esas fechas, la cobertura empieza el **1 de febrero de 2027**, una vez pagada la primera prima.",
               "**31 de enero de 2027:** cierra la inscripción abierta. Después solo puedes inscribirte si tienes un evento de vida que califique para un período especial."
             ]
@@ -106,7 +106,7 @@ const guide: Guide = {
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Los archivos de CMS para 2027 muestran 8 marcas de aseguradoras y 137 planes en el condado de Dallas, 7 marcas y 133 planes en Tarrant, 7 y 111 en Collin, y 6 y 121 en Denton. Harbor Health aparece por primera vez en Dallas y Collin. Cigna no ofrece planes del Marketplace en los condados de Dallas, Tarrant ni Collin para 2027. Baylor Scott & White Health Plan no ofrece planes del Marketplace en Dallas ni Collin, y Molina no ofrece planes del Marketplace en Collin ni Denton; Molina sigue ofreciendo planes en Dallas y Tarrant. CMS asignó a los afiliados a planes de otras aseguradoras. Si tenías uno de esos planes, lee tu aviso de renovación y compara antes del 22 de diciembre. Detalles del condado: [condado de Dallas](/health/seguro-medico-condado-dallas-2027). [Archivos de CMS](https://www.cms.gov/marketplace/resources/data/public-use-files)"
+            "text": "Los archivos de CMS para 2027 muestran 8 marcas de aseguradoras y 137 planes en el condado de Dallas, 7 marcas y 133 planes en Tarrant, 7 y 111 en Collin, y 6 y 121 en Denton. Harbor Health aparece por primera vez en Dallas y Collin. Cigna no ofrece planes del Marketplace en los condados de Dallas, Tarrant ni Collin para 2027. Baylor Scott & White Health Plan no ofrece planes del Marketplace en Dallas ni Collin, y Molina no ofrece planes del Marketplace en Collin ni Denton; Molina sigue ofreciendo planes en Dallas y Tarrant. CMS asignó a los afiliados a planes de otras aseguradoras. Si tenías uno de esos planes, lee tu aviso de renovación y compara a más tardar el 31 de enero. Detalles del condado: [condado de Dallas](/health/seguro-medico-condado-dallas-2027). [Archivos de CMS](https://www.cms.gov/marketplace/resources/data/public-use-files)"
           }
         ]
       },
@@ -159,7 +159,7 @@ const guide: Guide = {
       },
       {
         "label": "Fecha límite para elegir plan con inicio el 1 de enero de 2027",
-        "value": "22 de diciembre de 2026"
+        "value": "22 de diciembre de 2026 (ya pasó)"
       },
       {
         "label": "Planes elegidos del 23 de diciembre al 31 de enero",
@@ -197,12 +197,12 @@ const guide: Guide = {
       {
         "label": "HealthCare.gov: fechas y plazos (en inglés)",
         "url": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
-        "accessed": "2026-12-17"
+        "accessed": "2026-12-23"
       },
       {
         "label": "HealthCare.gov: solicitar e inscribirse en cobertura médica (en inglés)",
         "url": "https://www.healthcare.gov/apply-and-enroll/",
-        "accessed": "2026-12-17"
+        "accessed": "2026-12-23"
       },
       {
         "label": "HealthCare.gov: período especial de inscripción (en inglés)",
@@ -287,7 +287,7 @@ const guide: Guide = {
     "description": "2027 Marketplace enrollment in Texas: dates, who qualifies for savings, Texas silver pricing and what to bring to apply.",
     "h1": "Texas Marketplace (Obamacare) health insurance for 2027",
     "breadcrumbLabel": "Texas Marketplace 2027",
-    "summary": "Texans buy Marketplace (Obamacare) plans on HealthCare.gov, and open enrollment for 2027 coverage runs from November 1, 2026 through January 31, 2027. Choose a plan by December 22, 2026 for coverage that starts January 1, 2027. Savings depend on household income and immigration status, and the rules changed for 2027.",
+    "summary": "Texans buy Marketplace (Obamacare) plans on HealthCare.gov, and open enrollment for 2027 coverage runs from November 1, 2026 through January 31, 2027. If you choose a plan by January 31 and pay the first premium, coverage starts February 1, 2027. Savings depend on household income and immigration status, and the rules changed for 2027.",
     "sections": [
       {
         "heading": "About the Texas Marketplace",
@@ -305,7 +305,7 @@ const guide: Guide = {
             "type": "list",
             "items": [
               "**November 1, 2026:** Open enrollment starts.",
-              "**December 22, 2026:** Last day to pick a plan for coverage starting **January 1, 2027**. If a first premium is due, pay it directly to your insurer by its deadline.",
+              "**December 22, 2026:** This was the last day to pick a plan for coverage starting **January 1, 2027**. If a first premium is due, pay it directly to your insurer by its deadline.",
               "**December 23, 2026 – January 31, 2027:** Plans picked in this window start **February 1, 2027**, once the first premium is paid.",
               "**January 31, 2027:** Open enrollment ends. After that, you need a qualifying life event for a special enrollment period."
             ]
@@ -380,7 +380,7 @@ const guide: Guide = {
         "blocks": [
           {
             "type": "paragraph",
-            "text": "CMS's 2027 plan files list 8 insurance brands and 137 plans in Dallas County, 7 brands and 133 plans in Tarrant, 7 and 111 in Collin, and 6 and 121 in Denton. Harbor Health appears in Dallas and Collin for the first time. Cigna is not offering Marketplace plans in Dallas, Tarrant or Collin counties for 2027. Baylor Scott & White Health Plan is not offering Marketplace plans in Dallas or Collin counties, and Molina is not offering Marketplace plans in Collin or Denton counties; Molina is still offered in Dallas and Tarrant counties. CMS has assigned affected members to plans from other insurers. If you had one of those plans, read your renewal notice and compare options before December 22. County details: [Dallas County](/en/health/dallas-county-health-insurance-2027). [CMS PUFs](https://www.cms.gov/marketplace/resources/data/public-use-files)"
+            "text": "CMS's 2027 plan files list 8 insurance brands and 137 plans in Dallas County, 7 brands and 133 plans in Tarrant, 7 and 111 in Collin, and 6 and 121 in Denton. Harbor Health appears in Dallas and Collin for the first time. Cigna is not offering Marketplace plans in Dallas, Tarrant or Collin counties for 2027. Baylor Scott & White Health Plan is not offering Marketplace plans in Dallas or Collin counties, and Molina is not offering Marketplace plans in Collin or Denton counties; Molina is still offered in Dallas and Tarrant counties. CMS has assigned affected members to plans from other insurers. If you had one of those plans, read your renewal notice and compare options by January 31. County details: [Dallas County](/en/health/dallas-county-health-insurance-2027). [CMS PUFs](https://www.cms.gov/marketplace/resources/data/public-use-files)"
           }
         ]
       },
@@ -433,7 +433,7 @@ const guide: Guide = {
       },
       {
         "label": "Deadline to choose a plan for January 1, 2027 coverage",
-        "value": "December 22, 2026"
+        "value": "December 22, 2026 (passed)"
       },
       {
         "label": "Plans chosen December 23 – January 31",
@@ -471,12 +471,12 @@ const guide: Guide = {
       {
         "label": "HealthCare.gov: Dates and deadlines",
         "url": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
-        "accessed": "2026-12-17"
+        "accessed": "2026-12-23"
       },
       {
         "label": "HealthCare.gov: Get ready to apply for health coverage",
         "url": "https://www.healthcare.gov/apply-and-enroll/",
-        "accessed": "2026-12-17"
+        "accessed": "2026-12-23"
       },
       {
         "label": "HealthCare.gov: Special Enrollment Period",
@@ -558,8 +558,8 @@ const guide: Guide = {
   "author": "Jesús Esteban Guerra",
   "reviewer": "Jesús Esteban Guerra",
   "reviewedDate": "2026-11-14",
-  "updatedDate": "2026-12-17",
-  "updatedAt": "2026-12-17T16:30:00-06:00",
+  "updatedDate": "2026-12-23",
+  "updatedAt": "2026-12-23T00:30:00-06:00",
   "editorialApprovedDate": "2026-11-14",
   "relatedGuides": [
     "dallas-county-2027",

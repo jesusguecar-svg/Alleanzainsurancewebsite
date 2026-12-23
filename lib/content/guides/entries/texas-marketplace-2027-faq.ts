@@ -21,12 +21,12 @@ const guide: Guide = {
           {
             "type": "qa",
             "question": "¿Cuándo es la inscripción abierta 2027 de Obamacare en Texas?",
-            "answer": "En Texas se usa HealthCare.gov. La inscripción abierta para la cobertura de 2027 va del 1 de noviembre de 2026 al 31 de enero de 2027. Para tener cobertura desde el 1 de enero de 2027, elige plan a más tardar el 22 de diciembre de 2026 y paga tu primera prima. Después del 31 de enero, solo puedes inscribirte con un período especial. Fuente: [Hoja informativa de CMS 2027](https://www.cms.gov/newsroom/fact-sheets/plan-year-2027-marketplace-plans-prices-fact-sheet-0); [HealthCare.gov](https://www.healthcare.gov/quick-guide/dates-and-deadlines/)"
+            "answer": "En Texas se usa HealthCare.gov. La inscripción abierta para la cobertura de 2027 va del 1 de noviembre de 2026 al 31 de enero de 2027. Para tener cobertura desde el 1 de febrero de 2027, elige plan a más tardar el 31 de enero y paga tu primera prima. La fecha límite para empezar el 1 de enero fue el 22 de diciembre de 2026. Después del 31 de enero, solo puedes inscribirte con un período especial. Fuente: [Hoja informativa de CMS 2027](https://www.cms.gov/newsroom/fact-sheets/plan-year-2027-marketplace-plans-prices-fact-sheet-0); [HealthCare.gov](https://www.healthcare.gov/quick-guide/dates-and-deadlines/)"
           },
           {
             "type": "qa",
             "question": "¿Cuál es la fecha límite para tener cobertura desde el 1 de enero de 2027?",
-            "answer": "Es el 22 de diciembre de 2026. Si te inscribes o cambias de plan en HealthCare.gov a más tardar ese día y pagas la primera prima, tu cobertura empieza el 1 de enero de 2027. Esto aplica en Texas, que usa la plataforma federal. Si te inscribes después del 22 de diciembre y a más tardar el 31 de enero, empieza el 1 de febrero. Fuente: [Fechas en HealthCare.gov](https://www.healthcare.gov/quick-guide/dates-and-deadlines/)"
+            "answer": "Fue el 22 de diciembre de 2026 y ya pasó. Aún puedes inscribirte o cambiar de plan en HealthCare.gov a más tardar el 31 de enero de 2027: si pagas la primera prima, la cobertura empieza el 1 de febrero de 2027. Esto aplica en Texas, que usa la plataforma federal. Fuente: [Fechas en HealthCare.gov](https://www.healthcare.gov/quick-guide/dates-and-deadlines/)"
           },
           {
             "type": "qa",
@@ -146,12 +146,12 @@ const guide: Guide = {
           {
             "type": "qa",
             "question": "¿Cigna ofrece planes del Marketplace en Dallas–Fort Worth para 2027?",
-            "answer": "No. Cigna no ofrece planes del Marketplace en los condados de Dallas, Tarrant ni Collin para 2027. CMS asignó a los afiliados de Cigna de 2026 en esos condados a planes de Oscar, Blue Cross and Blue Shield of Texas o Ambetter. Si tenías Cigna, lee tu aviso de renovación y compara redes y medicamentos antes del 22 de diciembre. Fuente: [Diccionario de datos de CMS](https://www.cms.gov/files/document/plan-id-crosswalk-datadictionary-py27.pdf); [Archivos de CMS](https://www.cms.gov/marketplace/resources/data/public-use-files)"
+            "answer": "No. Cigna no ofrece planes del Marketplace en los condados de Dallas, Tarrant ni Collin para 2027. CMS asignó a los afiliados de Cigna de 2026 en esos condados a planes de Oscar, Blue Cross and Blue Shield of Texas o Ambetter. Si tenías Cigna, lee tu aviso de renovación y compara redes y medicamentos a más tardar el 31 de enero. Fuente: [Diccionario de datos de CMS](https://www.cms.gov/files/document/plan-id-crosswalk-datadictionary-py27.pdf); [Archivos de CMS](https://www.cms.gov/marketplace/resources/data/public-use-files)"
           },
           {
             "type": "qa",
             "question": "¿Qué pasó con los planes de Baylor Scott & White en DFW?",
-            "answer": "Baylor Scott & White Health Plan no ofrece planes del Marketplace en los condados de Dallas ni Collin para 2027. CMS asignó a sus afiliados del Marketplace de 2026 a planes de Oscar, Blue Cross and Blue Shield of Texas o Ambetter. Esto se refiere solo a planes del Marketplace. Revisa los médicos y medicamentos del plan nuevo antes del 22 de diciembre. Fuente: [Diccionario de datos de CMS](https://www.cms.gov/files/document/plan-id-crosswalk-datadictionary-py27.pdf); [Archivos de CMS](https://www.cms.gov/marketplace/resources/data/public-use-files)"
+            "answer": "Baylor Scott & White Health Plan no ofrece planes del Marketplace en los condados de Dallas ni Collin para 2027. CMS asignó a sus afiliados del Marketplace de 2026 a planes de Oscar, Blue Cross and Blue Shield of Texas o Ambetter. Esto se refiere solo a planes del Marketplace. Revisa los médicos y medicamentos del plan nuevo a más tardar el 31 de enero. Fuente: [Diccionario de datos de CMS](https://www.cms.gov/files/document/plan-id-crosswalk-datadictionary-py27.pdf); [Archivos de CMS](https://www.cms.gov/marketplace/resources/data/public-use-files)"
           },
           {
             "type": "qa",
@@ -251,7 +251,7 @@ const guide: Guide = {
           {
             "type": "qa",
             "question": "¿Cigna se va de Texas en 2027?",
-            "answer": "Cigna no ofrece planes del Marketplace en ninguna parte de Texas para 2027. CMS asignó a los afiliados de Cigna del Marketplace de 2026 en Texas a planes de otras aseguradoras, como Blue Cross and Blue Shield of Texas, WellPoint, Oscar, Ambetter y Molina. Esto aplica solo a planes del Marketplace. Revisa tu aviso de renovación y compara antes del 22 de diciembre. Fuente: [Diccionario de datos de CMS](https://www.cms.gov/files/document/plan-id-crosswalk-datadictionary-py27.pdf); [Archivos de CMS](https://www.cms.gov/marketplace/resources/data/public-use-files)"
+            "answer": "Cigna no ofrece planes del Marketplace en ninguna parte de Texas para 2027. CMS asignó a los afiliados de Cigna del Marketplace de 2026 en Texas a planes de otras aseguradoras, como Blue Cross and Blue Shield of Texas, WellPoint, Oscar, Ambetter y Molina. Esto aplica solo a planes del Marketplace. Revisa tu aviso de renovación y compara a más tardar el 31 de enero. Fuente: [Diccionario de datos de CMS](https://www.cms.gov/files/document/plan-id-crosswalk-datadictionary-py27.pdf); [Archivos de CMS](https://www.cms.gov/marketplace/resources/data/public-use-files)"
           },
           {
             "type": "paragraph",
@@ -267,7 +267,7 @@ const guide: Guide = {
       },
       {
         "label": "Fecha límite para cobertura desde el 1 de enero de 2027",
-        "value": "22 de diciembre de 2026"
+        "value": "22 de diciembre de 2026 (ya pasó)"
       },
       {
         "label": "Centro de llamadas del Marketplace",
@@ -287,12 +287,12 @@ const guide: Guide = {
       {
         "label": "HealthCare.gov: fechas y plazos (en inglés)",
         "url": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
-        "accessed": "2026-12-17"
+        "accessed": "2026-12-23"
       },
       {
         "label": "HealthCare.gov: solicitar e inscribirse en cobertura médica (en inglés)",
         "url": "https://www.healthcare.gov/apply-and-enroll/",
-        "accessed": "2026-12-17"
+        "accessed": "2026-12-23"
       },
       {
         "label": "HealthCare.gov: período especial de inscripción (en inglés)",
@@ -420,12 +420,12 @@ const guide: Guide = {
           {
             "type": "qa",
             "question": "When is open enrollment for 2027 Obamacare health insurance in Texas?",
-            "answer": "Texans use HealthCare.gov. Open enrollment for 2027 coverage runs from November 1, 2026 through January 31, 2027. To have coverage start January 1, 2027, choose a plan by December 22, 2026 and pay your first premium. After January 31, you can only enroll or change plans if you qualify for a special enrollment period. Source: [CMS PY2027 fact sheet](https://www.cms.gov/newsroom/fact-sheets/plan-year-2027-marketplace-plans-prices-fact-sheet-0); [HealthCare.gov](https://www.healthcare.gov/quick-guide/dates-and-deadlines/)"
+            "answer": "Texans use HealthCare.gov. Open enrollment for 2027 coverage runs from November 1, 2026 through January 31, 2027. To have coverage start February 1, 2027, choose a plan by January 31 and pay your first premium. The deadline for a January 1 start was December 22, 2026. After January 31, you can only enroll or change plans if you qualify for a special enrollment period. Source: [CMS PY2027 fact sheet](https://www.cms.gov/newsroom/fact-sheets/plan-year-2027-marketplace-plans-prices-fact-sheet-0); [HealthCare.gov](https://www.healthcare.gov/quick-guide/dates-and-deadlines/)"
           },
           {
             "type": "qa",
             "question": "What is the deadline for coverage starting January 1, 2027?",
-            "answer": "The deadline is December 22, 2026. If you enroll in or change a HealthCare.gov plan by December 22 and pay your first premium, coverage starts January 1, 2027. This applies to Texas, which uses the federal HealthCare.gov platform. Enrolling after December 22 but by January 31 moves your start date to February 1. Source: [HealthCare.gov dates and deadlines](https://www.healthcare.gov/quick-guide/dates-and-deadlines/)"
+            "answer": "The deadline was December 22, 2026, and it has passed. You can still enroll in or change a HealthCare.gov plan by January 31, 2027: if you pay your first premium, coverage starts February 1, 2027. This applies to Texas, which uses the federal HealthCare.gov platform. Source: [HealthCare.gov dates and deadlines](https://www.healthcare.gov/quick-guide/dates-and-deadlines/)"
           },
           {
             "type": "qa",
@@ -545,12 +545,12 @@ const guide: Guide = {
           {
             "type": "qa",
             "question": "Is Cigna offering Marketplace plans in Dallas–Fort Worth for 2027?",
-            "answer": "No. Cigna is not offering Marketplace plans in Dallas, Tarrant or Collin counties for 2027. CMS has assigned 2026 Cigna members in those counties to plans from Oscar, Blue Cross and Blue Shield of Texas or Ambetter. If you had Cigna, read your renewal notice and compare networks and drug lists before December 22. Source: [CMS crosswalk data dictionary](https://www.cms.gov/files/document/plan-id-crosswalk-datadictionary-py27.pdf); [CMS PUFs](https://www.cms.gov/marketplace/resources/data/public-use-files)"
+            "answer": "No. Cigna is not offering Marketplace plans in Dallas, Tarrant or Collin counties for 2027. CMS has assigned 2026 Cigna members in those counties to plans from Oscar, Blue Cross and Blue Shield of Texas or Ambetter. If you had Cigna, read your renewal notice and compare networks and drug lists by January 31. Source: [CMS crosswalk data dictionary](https://www.cms.gov/files/document/plan-id-crosswalk-datadictionary-py27.pdf); [CMS PUFs](https://www.cms.gov/marketplace/resources/data/public-use-files)"
           },
           {
             "type": "qa",
             "question": "What happened to Baylor Scott & White Marketplace plans in DFW?",
-            "answer": "Baylor Scott & White Health Plan is not offering Marketplace plans in Dallas or Collin counties for 2027. CMS has assigned its 2026 Marketplace members there to plans from Oscar, Blue Cross and Blue Shield of Texas or Ambetter. This is about Marketplace insurance plans only. Review the new plan's doctors and drug list before December 22. Source: [CMS crosswalk data dictionary](https://www.cms.gov/files/document/plan-id-crosswalk-datadictionary-py27.pdf); [CMS PUFs](https://www.cms.gov/marketplace/resources/data/public-use-files)"
+            "answer": "Baylor Scott & White Health Plan is not offering Marketplace plans in Dallas or Collin counties for 2027. CMS has assigned its 2026 Marketplace members there to plans from Oscar, Blue Cross and Blue Shield of Texas or Ambetter. This is about Marketplace insurance plans only. Review the new plan's doctors and drug list by January 31. Source: [CMS crosswalk data dictionary](https://www.cms.gov/files/document/plan-id-crosswalk-datadictionary-py27.pdf); [CMS PUFs](https://www.cms.gov/marketplace/resources/data/public-use-files)"
           },
           {
             "type": "qa",
@@ -650,7 +650,7 @@ const guide: Guide = {
           {
             "type": "qa",
             "question": "Is Cigna leaving Texas in 2027?",
-            "answer": "Cigna is not offering Marketplace plans anywhere in Texas for 2027. CMS has assigned Cigna's 2026 Texas Marketplace members to plans from other insurers, including Blue Cross and Blue Shield of Texas, WellPoint, Oscar, Ambetter and Molina. This applies to Marketplace plans only. Check your renewal notice and compare plans by December 22. Source: [CMS crosswalk data dictionary](https://www.cms.gov/files/document/plan-id-crosswalk-datadictionary-py27.pdf); [CMS PUFs](https://www.cms.gov/marketplace/resources/data/public-use-files)"
+            "answer": "Cigna is not offering Marketplace plans anywhere in Texas for 2027. CMS has assigned Cigna's 2026 Texas Marketplace members to plans from other insurers, including Blue Cross and Blue Shield of Texas, WellPoint, Oscar, Ambetter and Molina. This applies to Marketplace plans only. Check your renewal notice and compare plans by January 31. Source: [CMS crosswalk data dictionary](https://www.cms.gov/files/document/plan-id-crosswalk-datadictionary-py27.pdf); [CMS PUFs](https://www.cms.gov/marketplace/resources/data/public-use-files)"
           },
           {
             "type": "paragraph",
@@ -666,7 +666,7 @@ const guide: Guide = {
       },
       {
         "label": "Deadline for January 1, 2027 coverage",
-        "value": "December 22, 2026"
+        "value": "December 22, 2026 (passed)"
       },
       {
         "label": "Marketplace Call Center",
@@ -686,12 +686,12 @@ const guide: Guide = {
       {
         "label": "HealthCare.gov: Dates and deadlines",
         "url": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
-        "accessed": "2026-12-17"
+        "accessed": "2026-12-23"
       },
       {
         "label": "HealthCare.gov: Get ready to apply for health coverage",
         "url": "https://www.healthcare.gov/apply-and-enroll/",
-        "accessed": "2026-12-17"
+        "accessed": "2026-12-23"
       },
       {
         "label": "HealthCare.gov: Special Enrollment Period",
@@ -808,8 +808,8 @@ const guide: Guide = {
   "author": "Jesús Esteban Guerra",
   "reviewer": "Jesús Esteban Guerra",
   "reviewedDate": "2026-11-14",
-  "updatedDate": "2026-12-17",
-  "updatedAt": "2026-12-17T16:30:00-06:00",
+  "updatedDate": "2026-12-23",
+  "updatedAt": "2026-12-23T00:30:00-06:00",
   "editorialApprovedDate": "2026-11-14",
   "relatedGuides": [
     "texas-marketplace-2027",

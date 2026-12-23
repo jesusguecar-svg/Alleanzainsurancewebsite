@@ -13,7 +13,7 @@ const guide: Guide = {
     "description": "Seguro médico del Marketplace 2027 en el condado de Denton: fechas de inscripción, ciudades principales y cómo ver los planes por código postal.",
     "h1": "Seguro médico del Marketplace (Obamacare) en el condado de Denton para 2027",
     "breadcrumbLabel": "Condado de Denton",
-    "summary": "En el condado de Denton, los planes del Marketplace (Obamacare) se comparan y se compran en HealthCare.gov o CuidadoDeSalud.gov, y las aseguradoras y los planes cambian según tu código postal y tu condado. La inscripción abierta para la cobertura de 2027 va del 1 de noviembre de 2026 al 31 de enero de 2027. Elige un plan a más tardar el 22 de diciembre de 2026 para tener cobertura desde el 1 de enero de 2027.",
+    "summary": "En el condado de Denton, los planes del Marketplace (Obamacare) se comparan y se compran en HealthCare.gov o CuidadoDeSalud.gov, y las aseguradoras y los planes cambian según tu código postal y tu condado. La inscripción abierta para la cobertura de 2027 va del 1 de noviembre de 2026 al 31 de enero de 2027. Si eliges plan a más tardar el 31 de enero y pagas la primera prima, la cobertura empieza el 1 de febrero de 2027.",
     "sections": [
       {
         "heading": "Planes y aseguradoras en el condado de Denton",
@@ -81,7 +81,7 @@ const guide: Guide = {
             "type": "list",
             "items": [
               "**1 de noviembre de 2026:** empieza la inscripción abierta.",
-              "**22 de diciembre de 2026:** último día para elegir plan si quieres cobertura desde el **1 de enero de 2027**. Si debes pagar una primera prima, págala directamente a tu aseguradora antes de la fecha que ella te indique.",
+              "**22 de diciembre de 2026:** fue el último día para elegir plan con cobertura desde el **1 de enero de 2027**. Si debes pagar una primera prima, págala directamente a tu aseguradora antes de la fecha que ella te indique.",
               "**Del 23 de diciembre de 2026 al 31 de enero de 2027:** si eliges plan en esas fechas, la cobertura empieza el **1 de febrero de 2027**, una vez pagada la primera prima.",
               "**31 de enero de 2027:** cierra la inscripción abierta. Después solo puedes inscribirte si tienes un evento de vida que califique para un período especial."
             ]
@@ -142,8 +142,8 @@ const guide: Guide = {
         "value": "Del 1 de noviembre de 2026 al 31 de enero de 2027"
       },
       {
-        "label": "Para cobertura desde el 1 de enero",
-        "value": "Elige un plan a más tardar el 22 de diciembre de 2026 y paga la primera prima antes de la fecha que fije tu aseguradora"
+        "label": "Para cobertura desde el 1 de febrero",
+        "value": "Elige un plan a más tardar el 31 de enero de 2027 y paga la primera prima antes de la fecha que fije tu aseguradora"
       }
     ],
     "sources": [
@@ -195,12 +195,12 @@ const guide: Guide = {
       {
         "label": "HealthCare.gov: fechas y plazos (en inglés)",
         "url": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
-        "accessed": "2026-12-17"
+        "accessed": "2026-12-23"
       },
       {
         "label": "HealthCare.gov: solicitar e inscribirse en cobertura médica (en inglés)",
         "url": "https://www.healthcare.gov/apply-and-enroll/",
-        "accessed": "2026-12-17"
+        "accessed": "2026-12-23"
       },
       {
         "label": "CuidadoDeSalud.gov: fechas y plazos",
@@ -225,7 +225,7 @@ const guide: Guide = {
     "description": "2027 Marketplace health insurance in Denton County, TX: enrollment dates, main cities, and how to preview plans by ZIP code and county.",
     "h1": "Denton County Marketplace (Obamacare) health insurance for 2027",
     "breadcrumbLabel": "Denton County",
-    "summary": "In Denton County, Marketplace (Obamacare) plans are compared and bought on HealthCare.gov, and the insurers and plans available depend on your ZIP code and county. Open enrollment for 2027 coverage runs from November 1, 2026 through January 31, 2027. Choose a plan by December 22, 2026 for coverage that starts January 1, 2027.",
+    "summary": "In Denton County, Marketplace (Obamacare) plans are compared and bought on HealthCare.gov, and the insurers and plans available depend on your ZIP code and county. Open enrollment for 2027 coverage runs from November 1, 2026 through January 31, 2027. If you choose a plan by January 31 and pay the first premium, coverage starts February 1, 2027.",
     "sections": [
       {
         "heading": "Plans and insurers in Denton County",
@@ -293,7 +293,7 @@ const guide: Guide = {
             "type": "list",
             "items": [
               "**November 1, 2026:** Open enrollment starts.",
-              "**December 22, 2026:** Last day to pick a plan for coverage starting **January 1, 2027**. If a first premium is due, pay it directly to your insurer by its deadline.",
+              "**December 22, 2026:** This was the last day to pick a plan for coverage starting **January 1, 2027**. If a first premium is due, pay it directly to your insurer by its deadline.",
               "**December 23, 2026 – January 31, 2027:** Plans picked in this window start **February 1, 2027**, once the first premium is paid.",
               "**January 31, 2027:** Open enrollment ends. After that, you need a qualifying life event for a special enrollment period."
             ]
@@ -354,8 +354,8 @@ const guide: Guide = {
         "value": "November 1, 2026 – January 31, 2027"
       },
       {
-        "label": "For coverage starting January 1",
-        "value": "Choose a plan by December 22, 2026, and pay the first premium by your insurer’s deadline"
+        "label": "For coverage starting February 1",
+        "value": "Choose a plan by January 31, 2027, and pay the first premium by your insurer’s deadline"
       }
     ],
     "sources": [
@@ -407,12 +407,12 @@ const guide: Guide = {
       {
         "label": "HealthCare.gov: Dates and deadlines",
         "url": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
-        "accessed": "2026-12-17"
+        "accessed": "2026-12-23"
       },
       {
         "label": "HealthCare.gov: Get ready to apply for health coverage",
         "url": "https://www.healthcare.gov/apply-and-enroll/",
-        "accessed": "2026-12-17"
+        "accessed": "2026-12-23"
       },
       {
         "label": "CuidadoDeSalud.gov: Fechas y plazos (Spanish)",
@@ -434,8 +434,8 @@ const guide: Guide = {
   "author": "Jesús Esteban Guerra",
   "reviewer": "Jesús Esteban Guerra",
   "reviewedDate": "2026-12-17",
-  "updatedDate": "2026-12-17",
-  "updatedAt": "2026-12-17T16:30:00-06:00",
+  "updatedDate": "2026-12-23",
+  "updatedAt": "2026-12-23T00:30:00-06:00",
   "editorialApprovedDate": "2026-12-17",
   "relatedGuides": [
     "texas-marketplace-2027",
