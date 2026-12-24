@@ -55,7 +55,7 @@ export function WhatsAppFloat({ locale }: { locale: "es" | "en" }) {
           ? "Message Alleanza Insurance on WhatsApp (opens in a new tab)"
           : "Escribir por WhatsApp a Alleanza Insurance (se abre en una pestaña nueva)"
       }
-      className="fixed bottom-5 right-5 z-[110] inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[#15803d] px-4 py-3 text-sm font-semibold text-white shadow-[0_14px_34px_-10px_rgba(6,20,49,.45)] ring-1 ring-white/25 transition hover:-translate-y-0.5 hover:bg-[#166534] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+      className="fixed bottom-5 right-5 z-[90] inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[#15803d] px-4 py-3 text-sm font-semibold text-white shadow-[0_14px_34px_-10px_rgba(6,20,49,.45)] ring-1 ring-white/25 transition hover:-translate-y-0.5 hover:bg-[#166534] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
     >
       <WhatsAppMark className="h-5 w-5 shrink-0" />
       <span className="hidden sm:inline">WhatsApp</span>

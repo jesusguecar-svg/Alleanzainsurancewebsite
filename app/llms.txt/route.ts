@@ -4,16 +4,30 @@ import { isProductionDeploy, siteUrl } from "@/lib/config/site";
 import { agents } from "@/lib/content/agents";
 import { guideIndexPath, guidePath, guides } from "@/lib/content/guides";
 import { acaAgentCertification, licensingStatement } from "@/lib/content/health";
-import { openEnrollmentCopy, openEnrollmentDates } from "@/lib/content/open-enrollment";
+import { openEnrollmentCopy, openEnrollmentDates, serverOpenEnrollmentPhase } from "@/lib/content/open-enrollment";
 
 /**
  * Machine-readable overview for Answer Engines (ChatGPT Search, Perplexity, Claude Search, etc.).
  * Generated strictly from verified config and published guide entries so it never drifts or
- * exposes unpublished drafts in production.
+ * exposes unpublished drafts in production. Revalidated hourly so enrollment-phase copy expires
+ * automatically once Open Enrollment ends.
  */
-export const dynamic = "force-static";
+export const revalidate = 3600;
 
 export function GET() {
+  const phase = serverOpenEnrollmentPhase();
+  const enrollmentLines =
+    phase === "january" || phase === "february"
+      ? [
+          `- Open Enrollment window: ${openEnrollmentDates.start} to ${openEnrollmentDates.end}`,
+          `- Current message (ES): ${openEnrollmentCopy.es[phase].message}`,
+          `- Current message (EN): ${openEnrollmentCopy.en[phase].message}`,
+          "- Note: Coverage starts once the first premium is paid directly to the insurer by its deadline. State-run marketplaces may have different dates.",
+        ]
+      : [
+          `- 2027 Open Enrollment window: ${openEnrollmentDates.start} to ${openEnrollmentDates.end}`,
+          "- Outside Open Enrollment, Marketplace coverage generally requires a qualifying life event for a Special Enrollment Period (or confirm current dates on HealthCare.gov / your state marketplace).",
+        ];
   const lines: string[] = [
     `# ${legalName}`,
     "",
@@ -30,10 +44,7 @@ export function GET() {
     `- ACA certification: ${acaAgentCertification.en}`,
     "",
     "## 2027 ACA Marketplace Open Enrollment (HealthCare.gov states, including Texas)",
-    `- Open Enrollment window: ${openEnrollmentDates.start} to ${openEnrollmentDates.end}`,
-    `- Current message (ES): ${openEnrollmentCopy.es.february.message}`,
-    `- Current message (EN): ${openEnrollmentCopy.en.february.message}`,
-    "- Note: Coverage starts once the first premium is paid directly to the insurer by its deadline. State-run marketplaces may have different dates.",
+    ...enrollmentLines,
     "",
     "## Core Pages",
     `- Home (ES): ${siteUrl}/`,
