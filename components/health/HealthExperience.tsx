@@ -22,7 +22,6 @@ import p from "./platform.module.css";
 export default function HealthExperience({ reviews, reviewsUrl, locale = "es", guides, openEnrollmentPhase = null }: { reviews: GoogleReviews | null; reviewsUrl?: string; locale?: "es" | "en"; guides?: ReactNode; openEnrollmentPhase?: OpenEnrollmentPhase | null | "pending" }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [formService, setFormService] = useState("guidance");
-  const [formState, setFormState] = useState("");
   const reduced = useReducedMotion();
   const en = locale === "en";
   const links = [["#compare", en ? "Compare options" : "Comparar opciones"], ["#como-funciona", en ? "How it works" : "Cómo funciona"], ["#coberturas", en ? "Coverage types" : "Tipos de cobertura"], ["#presencia", en ? "Where we work" : "Dónde estamos"], ["#aprender", en ? "Learn" : "Aprender"]];
@@ -58,7 +57,7 @@ export default function HealthExperience({ reviews, reviewsUrl, locale = "es", g
       <CompareSection locale={locale} />
       <HealthCarrierLogos locale={locale} />
       <CoverageCategories locale={locale} />
-      <CoverageMap locale={locale} onChoose={state => { setFormState(state); toContact(); }} />
+      <CoverageMap locale={locale} onChoose={() => toContact()} />
       <ComparisonFactors locale={locale} />
       <ShoppingPathSelector locale={locale} />
       <HowAlleanzaWorks locale={locale} />
@@ -66,7 +65,7 @@ export default function HealthExperience({ reviews, reviewsUrl, locale = "es", g
       <HealthTrust locale={locale} reviews={reviews} reviewsUrl={reviewsUrl} />
       <ShoppingComparison locale={locale} />
       <HealthFAQ locale={locale} />
-      <div className={p.advisor}><HealthContact locale={locale} selectedState={formState} onState={setFormState} selectedService={formService} onService={setFormService} /></div>
+      <div className={p.advisor}><HealthContact locale={locale} selectedService={formService} onService={setFormService} /></div>
       <HealthEducation locale={locale} />
       {guides}
       <HealthFinalCTA locale={locale} />

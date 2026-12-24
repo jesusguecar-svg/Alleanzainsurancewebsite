@@ -8,8 +8,6 @@ import { primaryPhone, whatsappPhone, whatsappUrl } from "@/lib/config/contact";
 import { attributionForLead } from "@/lib/analytics";
 import { useSubmissionId } from "@/lib/forms/useSubmissionId";
 import { useLeadFormTracking } from "@/lib/analytics/useLeadFormTracking";
-import states from "./us-states.json";
-import { stateNamesEn } from "./state-names";
 import s from "./health.module.css";
 
 export function getHealthWhatsapp(locale: "es" | "en" = "es") {
@@ -22,14 +20,14 @@ export function getHealthWhatsapp(locale: "es" | "en" = "es") {
 export const healthWhatsapp = getHealthWhatsapp("es");
 
 type Props = {
-  selectedState: string;
-  onState: (value: string) => void;
   selectedService: string;
   onService: (value: string) => void;
   locale?: "es" | "en";
+  /** Off on the guides, where the topic is already known. */
+  askService?: boolean;
 };
 
-export function HealthContact({ selectedState, onState, selectedService, onService, locale = "es" }: Props) {
+export function HealthContact({ selectedService, onService, locale = "es", askService = true }: Props) {
   const english = locale === "en";
   const services = english ? healthServicesEn : healthServices;
   const consent = english ? consentTextEn : consentText;
@@ -44,17 +42,15 @@ export function HealthContact({ selectedState, onState, selectedService, onServi
     event.preventDefault();
     if (status === "sending") return;
     const form = new FormData(event.currentTarget);
-    const value = { name: form.get("name"), email: form.get("email"), phone: form.get("phone"), state: selectedState, service: selectedService, consent: form.get("consent") === "on", company_fax_hp: form.get("company_fax_hp"), locale };
+    const value = { name: form.get("name"), email: form.get("email"), phone: form.get("phone"), zip: form.get("zip"), service: selectedService, consent: form.get("consent") === "on", company_fax_hp: form.get("company_fax_hp"), locale };
     const result = validateHealthLead(value);
     if (!result.lead) { tracking.error("validation"); setError(result.error!); setStatus("error"); return; }
     const lead = result.lead;
-    const stateRecord = states.find(state => state.id === lead.state);
-    const stateName = english ? stateNamesEn[lead.state] : stateRecord?.name;
     const serviceName = lead.service === "review" ? (english ? "Existing coverage review" : "Revisión de cobertura existente") : services.find(service => service.id === lead.service)?.title ?? (english ? "General guidance" : "Orientación general");
     const subject = english ? "Health insurance guidance request — Alleanza Insurance Corp." : "Solicitud de asesoría de salud — Alleanza Insurance Corp.";
     const body = english
-      ? `Name: ${lead.name}\nEmail: ${lead.email}\nPhone: ${lead.phone}\nState: ${stateName}\nInterest: ${serviceName}\n\n${consent}`
-      : `Nombre: ${lead.name}\nCorreo: ${lead.email}\nTeléfono: ${lead.phone}\nEstado: ${stateName}\nInterés: ${serviceName}\n\n${consent}`;
+      ? `Name: ${lead.name}\n${lead.email ? `Email: ${lead.email}\n` : ""}Phone: ${lead.phone}\nZIP code: ${lead.zip}\nInterest: ${serviceName}\n\n${consent}`
+      : `Nombre: ${lead.name}\n${lead.email ? `Correo: ${lead.email}\n` : ""}Teléfono: ${lead.phone}\nCódigo postal: ${lead.zip}\nInterés: ${serviceName}\n\n${consent}`;
     setEmailDraft(`mailto:${healthEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
     setStatus("sending"); setError("");
     let reported = false;
@@ -82,8 +78,9 @@ export function HealthContact({ selectedState, onState, selectedService, onServi
       {status === "success" ? <div className={s.formSuccess} role="status"><span><Check size={34} /></span><h3>{english ? <>We received<br />your request.</> : <>Recibimos<br />tu solicitud.</>}</h3><p>{english ? "We received your request. An agent will contact you to provide guidance." : "Recibimos tu solicitud. Un asesor se pondrá en contacto contigo para orientarte."}</p><button type="button" className={s.textLink} onClick={() => setStatus("idle")}>{english ? "Send another request" : "Enviar otra consulta"} <ArrowUpRight size={16} /></button></div> : <form onSubmit={submit} onChangeCapture={() => tracking.onStart("health")}>
         <div className={s.formTitle}><h3>{selectedService === "review" ? (english ? "Let’s review your coverage." : "Revisemos tu cobertura.") : (english ? "Find your coverage." : "Encuentra tu cobertura.")}</h3><span>{english ? "FREE GUIDANCE" : "ASESORÍA GRATUITA"}</span></div>
         <label className={s.field}>{english ? "Full name" : "Nombre completo"}<input name="name" autoComplete="name" placeholder={english ? "What is your name?" : "¿Cómo te llamas?"} minLength={2} maxLength={120} required /></label>
-        <div className={s.formRow}><label className={s.field}>{english ? "Email" : "Correo electrónico"}<input name="email" autoComplete="email" type="email" placeholder="you@email.com" maxLength={180} required /></label><label className={s.field}>{english ? "Phone" : "Teléfono"}<input name="phone" autoComplete="tel" type="tel" placeholder="(000) 000-0000" minLength={7} maxLength={30} required /></label></div>
-        <div className={s.formRow}><label className={s.field}>{english ? "State" : "Estado"}<select name="state" value={selectedState} onChange={event => onState(event.target.value)} required><option value="">{english ? "Select your state" : "Selecciona tu estado"}</option>{states.map(state => <option key={state.id} value={state.id}>{english ? stateNamesEn[state.id] : state.name}</option>)}</select></label><label className={s.field}>{english ? "I’m interested in" : "Me interesa"}<select name="service" value={selectedService} onChange={event => onService(event.target.value)}><option value="guidance">{english ? "I need guidance" : "Necesito orientación"}</option><option value="review">{english ? "Review my current coverage" : "Revisar mi cobertura actual"}</option>{services.map(service => <option key={service.id} value={service.id}>{service.title}</option>)}</select></label></div>
+        <div className={s.formRow}><label className={s.field}>{english ? "Phone" : "Teléfono"}<input name="phone" autoComplete="tel" type="tel" placeholder="(000) 000-0000" minLength={7} maxLength={30} required /></label><label className={s.field}>{english ? "ZIP code" : "Código postal"}<input name="zip" autoComplete="postal-code" inputMode="numeric" pattern="[0-9]{5}" title={english ? "5 digits" : "5 dígitos"} placeholder={english ? "5 digits" : "5 dígitos"} maxLength={5} required /></label></div>
+        <label className={s.field}>{english ? "Email (optional)" : "Correo electrónico (opcional)"}<input name="email" autoComplete="email" type="email" placeholder={english ? "you@email.com" : "tu@correo.com"} maxLength={180} /></label>
+        {askService && <label className={s.field}>{english ? "I’m interested in" : "Me interesa"}<select name="service" value={selectedService} onChange={event => onService(event.target.value)}><option value="guidance">{english ? "I need guidance" : "Necesito orientación"}</option><option value="review">{english ? "Review my current coverage" : "Revisar mi cobertura actual"}</option>{services.map(service => <option key={service.id} value={service.id}>{service.title}</option>)}</select></label>}
         <div className={s.honeypot} aria-hidden="true"><label>{english ? "Leave blank" : "Dejar vacío"}<input name="company_fax_hp" tabIndex={-1} autoComplete="off" /></label></div>
         <label className={s.consent}><input name="consent" type="checkbox" required /><span>{consent} {english ? <>I have read the <a href="/en/privacy">privacy notice</a>.</> : <>He leído el <a href="/privacidad">aviso de privacidad</a>.</>}</span></label>
         {status === "error" && <div className={s.formError} role="alert"><p>{error}</p><a href={emailDraft}>{english ? "Send my request by email" : "Enviar mi solicitud desde mi correo"} <ArrowUpRight size={14} /></a></div>}

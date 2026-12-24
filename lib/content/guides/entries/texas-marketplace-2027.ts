@@ -9,8 +9,8 @@ const guide: Guide = {
   "id": "texas-marketplace-2027",
   "es": {
     "slug": "marketplace-texas-2027",
-    "title": "Seguro médico Obamacare en Texas 2027: guía del Marketplace",
-    "description": "Inscripción 2027 en el Marketplace (Obamacare) de Texas: fechas, quién recibe ayuda, precios y qué llevar al aplicar.",
+    "title": "Obamacare Texas 2027: inscríbete hasta el 31 de enero",
+    "description": "La inscripción sigue abierta. Elige plan a más tardar el 31 de enero para cobertura desde el 1 de febrero. Mira quién recibe ayuda y qué necesitas.",
     "h1": "Aseguranza médica del Marketplace (Obamacare) en Texas para 2027",
     "breadcrumbLabel": "Marketplace de Texas 2027",
     "summary": "En Texas, los planes del Marketplace (Obamacare) se compran en HealthCare.gov, y la inscripción abierta para la cobertura de 2027 va del 1 de noviembre de 2026 al 31 de enero de 2027. Si eliges plan a más tardar el 31 de enero y pagas la primera prima, la cobertura empieza el 1 de febrero de 2027. La ayuda depende de los ingresos del hogar y del estatus migratorio, y las reglas cambiaron para 2027.",
@@ -283,8 +283,8 @@ const guide: Guide = {
   },
   "en": {
     "slug": "texas-marketplace-2027",
-    "title": "Texas Marketplace (Obamacare) 2027 Guide",
-    "description": "2027 Marketplace enrollment in Texas: dates, who qualifies for savings, Texas silver pricing and what to bring to apply.",
+    "title": "Texas Obamacare 2027: Enroll by January 31",
+    "description": "Open enrollment is still open. Choose a plan by January 31 for coverage starting February 1. See who qualifies for savings and what you need to apply.",
     "h1": "Texas Marketplace (Obamacare) health insurance for 2027",
     "breadcrumbLabel": "Texas Marketplace 2027",
     "summary": "Texans buy Marketplace (Obamacare) plans on HealthCare.gov, and open enrollment for 2027 coverage runs from November 1, 2026 through January 31, 2027. If you choose a plan by January 31 and pay the first premium, coverage starts February 1, 2027. Savings depend on household income and immigration status, and the rules changed for 2027.",

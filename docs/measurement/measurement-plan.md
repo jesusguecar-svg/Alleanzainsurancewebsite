@@ -80,7 +80,7 @@ Other Enhanced measurement events that would duplicate the site's own events are
 | `form_error` | failed submit | `form_type`, `error_category` | live |
 | `phone_click` | any `tel:` link | `cta_location` | live |
 | `whatsapp_click` | any `wa.me` link | `cta_location` | live |
-| `healthsherpa_click` | the agreed HealthSherpa quote link only (`lib/config/quote.ts`); replaces `cta_click` there. Never sends the destination URL; `page_location` has no query string. Keep GA4 Outbound clicks off or it counts twice | `cta_name`, `cta_location`, `product_line` | GTM tag published in Version 3 ("HealthSherpa click"); fires once the site code is deployed |
+| `healthsherpa_click` | the agreed HealthSherpa quote link only (`lib/config/quote.ts`); replaces `cta_click` there ([details](healthsherpa-click.md)). Never sends the destination URL; `page_location` has no query string. Keep GA4 Outbound clicks off or it counts twice | `cta_name`, `cta_location`, `product_line` | live (GTM Version 3, site deployed 2026-12-24) |
 | `quote_start` / `quote_complete` / `agent_handoff` | — | `product_line` | defined, not wired (no quote tool / hand-off exists) |
 | `qualify_lead`, `working_lead`, `disqualify_lead`, `close_convert_lead`, `close_unconvert_lead` | — | — | future, server/offline only; never from the browser |
 
@@ -113,7 +113,8 @@ Name, email, phone, SSN/ITIN, date of birth, address, ZIP tied to a person, inco
 |---|---|
 | Home gallery | `home_health`, `home_life`, `home_employers`, `home_academy`, `home_work` (`home_gallery_card`, `home_gallery_cta`). P&C ("Próximamente") not tracked. Rotating/selecting cards is not tracked. |
 | /health, /en/health | `health_oe_advisor` (Open Enrollment notice above the hero; its phone and WhatsApp links report `cta_location=oe_notice`), `health_quote_online` (HealthSherpa quote link, `section_compare`), `health_header_compare`, `health_hero_compare`, `health_compare_options`, `health_talk_advisor`, `health_path_explore`, `health_path_advisor`, `health_factor_compare`, `health_compare_advisor` + form, phone, WhatsApp |
-| Guides | `guide_quote_online` (HealthSherpa quote link under the title, `guide_top`) |
+| Home notice | `health_oe_advisor`, phone and WhatsApp with `cta_location=home_oe_notice` (Open Enrollment only) |
+| Guides | `guide_quote_online` (HealthSherpa quote link), `guide_top_callback`, phone and WhatsApp with `cta_location=guide_top` under the title; `guide_agent` in the article; form |
 | /contacto | form, phone, WhatsApp, `header_cta` |
 | /life | `life_talk_advisor`, `header_cta`, form |
 | /employers | `employers_explore_benefits`, `header_cta`, form (`form_type=contact`, `product_line=employer`) |

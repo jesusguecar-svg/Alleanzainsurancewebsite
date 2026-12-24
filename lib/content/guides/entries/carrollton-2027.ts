@@ -9,7 +9,7 @@ const guide: Guide = {
   "es": {
     "slug": "seguro-medico-carrollton-2027",
     "title": "Seguro médico Obamacare en Carrollton 2027: tres condados",
-    "description": "Carrollton abarca los condados de Dallas, Denton y Collin. Según tu dirección, en 2027 tendrás de 6 a 8 marcas de aseguradoras. Datos de CMS.",
+    "description": "Carrollton abarca tres condados: según tu dirección tendrás de 6 a 8 aseguradoras en 2027. Inscríbete a más tardar el 31 de enero.",
     "h1": "Aseguranza Obamacare en Carrollton para 2027",
     "breadcrumbLabel": "Carrollton",
     "summary": "Carrollton abarca los condados de Dallas, Collin y Denton, y las opciones del Marketplace (Obamacare) para 2027 dependen del condado de tu domicilio. Los archivos de CMS para 2027 muestran 8 marcas de aseguradoras en la parte del condado de Dallas, 7 en la de Collin y 6 en la de Denton. La parte de Denton además está en otra área de tarifas, así que los precios sin ayuda cambian ahí.",
@@ -169,7 +169,7 @@ const guide: Guide = {
   "en": {
     "slug": "carrollton-health-insurance-2027",
     "title": "Carrollton Obamacare 2027: Plans in Three Counties",
-    "description": "Carrollton spans Dallas, Denton and Collin counties. 2027 Marketplace insurers range from 6 to 8 brands depending on your address. CMS data by county.",
+    "description": "Carrollton spans three counties, with 6 to 8 insurers in 2027 depending on your address. See your options and enroll by January 31.",
     "h1": "Obamacare health insurance in Carrollton for 2027",
     "breadcrumbLabel": "Carrollton",
     "summary": "Carrollton spans Dallas, Collin and Denton counties, and 2027 Marketplace (Obamacare) options depend on which county your address is in. CMS's 2027 files list 8 insurance brands in the Dallas County part, 7 in the Collin County part and 6 in the Denton County part. The Denton County part is also in a different rating area, so full prices differ there.",

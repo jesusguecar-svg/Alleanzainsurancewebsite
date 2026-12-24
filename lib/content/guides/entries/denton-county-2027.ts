@@ -9,8 +9,8 @@ const guide: Guide = {
   "id": "denton-county-2027",
   "es": {
     "slug": "seguro-medico-condado-denton-2027",
-    "title": "Seguro médico Obamacare en el condado de Denton 2027",
-    "description": "Seguro médico del Marketplace 2027 en el condado de Denton: fechas de inscripción, ciudades principales y cómo ver los planes por código postal.",
+    "title": "Obamacare condado de Denton 2027: hasta el 31 de enero",
+    "description": "Inscríbete a más tardar el 31 de enero. Mira aseguradoras y planes del Marketplace 2027 en el condado de Denton, con ayuda de un agente con licencia.",
     "h1": "Seguro médico del Marketplace (Obamacare) en el condado de Denton para 2027",
     "breadcrumbLabel": "Condado de Denton",
     "summary": "En el condado de Denton, los planes del Marketplace (Obamacare) se comparan y se compran en HealthCare.gov o CuidadoDeSalud.gov, y las aseguradoras y los planes cambian según tu código postal y tu condado. La inscripción abierta para la cobertura de 2027 va del 1 de noviembre de 2026 al 31 de enero de 2027. Si eliges plan a más tardar el 31 de enero y pagas la primera prima, la cobertura empieza el 1 de febrero de 2027.",
@@ -221,8 +221,8 @@ const guide: Guide = {
   },
   "en": {
     "slug": "denton-county-health-insurance-2027",
-    "title": "Denton County Obamacare & Health Insurance 2027",
-    "description": "2027 Marketplace health insurance in Denton County, TX: enrollment dates, main cities, and how to preview plans by ZIP code and county.",
+    "title": "Denton County Obamacare 2027: Enroll by January 31",
+    "description": "Enroll by January 31. See 2027 Marketplace insurers and plans in Denton County, TX, with help from a licensed agent.",
     "h1": "Denton County Marketplace (Obamacare) health insurance for 2027",
     "breadcrumbLabel": "Denton County",
     "summary": "In Denton County, Marketplace (Obamacare) plans are compared and bought on HealthCare.gov, and the insurers and plans available depend on your ZIP code and county. Open enrollment for 2027 coverage runs from November 1, 2026 through January 31, 2027. If you choose a plan by January 31 and pay the first premium, coverage starts February 1, 2027.",
