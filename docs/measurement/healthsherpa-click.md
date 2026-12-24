@@ -1,6 +1,7 @@
 # `healthsherpa_click`: GTM change and how to verify it in GA4
 
-Status (24 Dec 2026): **code ready in PR #60; GTM tag prepared for review, not imported or published.**
+Status (24 Dec 2026): **code ready in PR #60; GTM tag imported by management into the workspace
+"HealthSherpa click - revisión" (8 added, 0 modified, 0 deleted), not published.** Do not import it again.
 GA4 receives nothing for this event until both the site and the GTM tag are live.
 
 ## What it records
@@ -20,7 +21,12 @@ analytics consent, never delays the link, and no other outbound link is captured
 measurement → **Outbound clicks off**; turning it on would count these clicks twice.
 A click is interest, not a lead or an enrollment: do not mark it as `generate_lead`.
 
-## GTM change (review, do not publish yet)
+## GTM change (imported, do not publish yet)
+
+The 8 items are 1 tag, 1 trigger and 6 `DLV …` variables. The variables were added because the container's existing ones
+have other names; they read the same dataLayer keys, so the duplicates are harmless and nothing existing changed.
+
+How it was imported, for reference:
 
 Import `gtm-healthsherpa-click.json`: GTM → container `GTM-PP5RBPJH` → Admin → Import Container →
 **new workspace** → **Merge** → *Overwrite conflicting*. Never choose *Overwrite* for the whole container: it deletes the
