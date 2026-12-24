@@ -57,15 +57,15 @@ export const officeHoursEn = officeSchedule.map(({ daysEn, opens, closes }) => (
 }));
 
 /**
- * Public phone hierarchy (management decision, 2026-10-28): one corporate line labelled
- * "Teléfono" and one WhatsApp line labelled "WhatsApp". The former (786) 757-5553,
- * (682) 248-1234 and (817) 966-4347 lines are no longer shown in public navigation, footer
- * or contact areas; a page that needs one must document the operational reason.
+ * One public number for calls and WhatsApp (management decision, 2026-12-24): +1 (214) 997-4650. It
+ * replaces +1 (786) 451-1599 as the "Teléfono" line. The former (786) 757-5553, (682) 248-1234 and
+ * (817) 966-4347 lines stay off public pages. The two constants stay separate so that tel: and wa.me
+ * links remain labelled and tracked on their own (phone_click / whatsapp_click).
  */
-export const primaryPhone: Phone = { label: "+1 (786) 451 1599", href: "+17864511599" };
+export const primaryPhone: Phone = { label: "+1 (214) 997 4650", href: "+12149974650" };
 
-/** Alleanza Health WhatsApp line. Use for wa.me links, never as the "Teléfono" line. */
-export const whatsappPhone: Phone = { label: "+1 (214) 997 4650", href: "+12149974650" };
+/** WhatsApp line. Use for wa.me links. */
+export const whatsappPhone: Phone = primaryPhone;
 
 export const whatsappUrl = (message?: string) =>
   `https://wa.me/${whatsappPhone.href.replace(/\D/g, "")}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
