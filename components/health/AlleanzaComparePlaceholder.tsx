@@ -1,90 +1,107 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, ArrowUpRight, BadgePercent, Check, ChevronRight, Eye, Heart, MessageCircle, Plus, ShieldCheck, Sun } from "lucide-react";
+import { ArrowRight, BadgePercent, Eye, Heart, MessageCircle, Plus, ShieldCheck, type LucideIcon } from "lucide-react";
 import { healthServices, healthServicesEn, type HealthServiceId } from "@/lib/content/health";
+import { useContactService } from "./contact-service";
+import { getHealthWhatsapp } from "./HealthContact";
 import c from "./compare.module.css";
-import { responsiveImg } from "@/lib/responsive-image";
+import p from "./platform.module.css";
 
-const options = [
-  { id: "aca", es: "Salud ACA", en: "ACA health", icon: Heart },
-  { id: "private", es: "Salud privada", en: "Private health", icon: ShieldCheck },
-  { id: "dental", es: "Dental y visión", en: "Dental & vision", icon: Eye },
-  { id: "supplemental", es: "Protección adicional", en: "Extra protection", icon: Plus },
-  { id: "discount", es: "Plan de Descuento", en: "Discount Plan", icon: BadgePercent },
-] as const;
+type Guidance = { fits: string; know: readonly string[] };
 
-const illustrativePlans = [
-  { name: "ambetter.", tierEs: "Plata", tierEn: "Silver", price: 30, brand: "ambetter" },
-  { name: "Oscar", tierEs: "Bronce", tierEn: "Bronze", price: 42, brand: "oscar" },
-  { name: "Community Health Choice", tierEs: "Plata", tierEn: "Silver", price: 68, brand: "community" },
-  { name: "UnitedHealthcare", tierEs: "Plata", tierEn: "Silver", price: 85, brand: "united" },
-  { name: "cigna", tierEs: "Oro", tierEn: "Gold", price: 129, brand: "cigna" },
-] as const;
+const icons: Record<HealthServiceId, LucideIcon> = { aca: Heart, private: ShieldCheck, dental: Eye, supplemental: Plus, discount: BadgePercent };
 
-// Local coverage-guide navigation. Replace this boundary when the live quoter is ready.
-// No quote generation, availability lookup, or collection of personal information.
+/** Plain-language orientation by coverage type. No prices, savings or availability claims. */
+const guidance: Record<"es" | "en", Record<HealthServiceId, Guidance>> = {
+  es: {
+    aca: {
+      fits: "Personas y familias sin seguro médico por su empleo, o que quieren saber si califican para ayuda con el costo.",
+      know: ["Te inscribes durante la inscripción abierta o si tienes un evento de vida que califica.", "La ayuda económica depende de tus ingresos, tu hogar y tu elegibilidad.", "La red de médicos, el deducible y los medicamentos cubiertos cambian de un plan a otro."],
+    },
+    private: {
+      fits: "Quienes quieren ver alternativas fuera del Marketplace según su presupuesto y su estado.",
+      know: ["Algunos planes cumplen con ACA y otros no. Los que no cumplen pueden excluir condiciones preexistentes o limitar beneficios.", "La ayuda económica del Marketplace no se aplica a planes comprados fuera de él.", "Conviene leer la red, las exclusiones y los límites antes de elegir."],
+    },
+    dental: {
+      fits: "Quienes quieren cobertura para limpiezas, tratamientos dentales, exámenes de la vista o lentes.",
+      know: ["Algunos tratamientos pueden tener períodos de espera.", "Muchos planes dentales tienen un máximo anual de beneficios.", "No cubre atención médica general."],
+    },
+    supplemental: {
+      fits: "Quienes ya tienen seguro médico y quieren un beneficio adicional ante un accidente, una hospitalización o una enfermedad cubierta.",
+      know: ["No sustituye un seguro médico integral.", "Paga solo por los eventos y montos que indica la póliza.", "Puede tener exclusiones, límites y períodos de espera."],
+    },
+    discount: {
+      fits: "Quienes buscan tarifas con descuento en servicios de proveedores participantes.",
+      know: ["No es un seguro médico ni lo sustituye: tú pagas al proveedor la tarifa con descuento.", "Solo aplica con proveedores participantes.", "Tiene cuotas y condiciones de membresía."],
+    },
+  },
+  en: {
+    aca: {
+      fits: "People and families without health insurance through work, or who want to find out if they qualify for help with the cost.",
+      know: ["You enroll during Open Enrollment or after a qualifying life event.", "Financial help depends on your income, household, and eligibility.", "Doctor networks, deductibles, and covered prescriptions differ from plan to plan."],
+    },
+    private: {
+      fits: "People who want to see alternatives outside the Marketplace based on their budget and state.",
+      know: ["Some plans comply with ACA and others don’t. Those that don’t may exclude pre-existing conditions or limit benefits.", "Marketplace financial help does not apply to plans bought outside it.", "Read the network, exclusions, and limits before choosing."],
+    },
+    dental: {
+      fits: "People who want coverage for cleanings, dental treatment, eye exams, or glasses.",
+      know: ["Some treatments may have waiting periods.", "Many dental plans have an annual benefit maximum.", "It does not cover general medical care."],
+    },
+    supplemental: {
+      fits: "People who already have health insurance and want an additional benefit after a covered accident, hospital stay, or illness.",
+      know: ["It does not replace comprehensive health insurance.", "It pays only for the events and amounts stated in the policy.", "It may have exclusions, limits, and waiting periods."],
+    },
+    discount: {
+      fits: "People looking for discounted rates on services from participating providers.",
+      know: ["It is not health insurance and does not replace it: you pay the provider the discounted rate.", "It only applies with participating providers.", "It has membership fees and terms."],
+    },
+  },
+};
+
+/** Interactive coverage guide. It does not quote, check availability or collect personal information. */
 export function AlleanzaComparePlaceholder({ locale = "es" }: { locale?: "es" | "en" }) {
-  const en = locale === "en";
+  const t = (es: string, en: string) => (locale === "en" ? en : es);
   const [selected, setSelected] = useState<HealthServiceId>("aca");
-  const services = en ? healthServicesEn : healthServices;
+  const chooseService = useContactService();
+  const services = locale === "en" ? healthServicesEn : healthServices;
   const choice = services.find(service => service.id === selected)!;
+  const { fits, know } = guidance[locale][selected];
 
-  return <section id="compare" className={c.section} aria-labelledby="compare-heading" data-component="alleanza-compare-placeholder">
-    <div className={c.layout}>
-      <div className={c.copy}>
-        <span className={c.brand}>ALLEANZA <strong>COMPARE</strong><span>{en ? "HEALTH" : "SALUD"}</span></span>
-        <h2 id="compare-heading">{en ? "Your health. Your options." : "Tu salud. Tus opciones."}<br /><em>{en ? "Find your coverage." : "Encuentra tu cobertura."}</em></h2>
-        <p className={c.intro}>{en ? "Explore your options in one place. With guidance when you need it." : "Explora tus opciones en un solo lugar. Con orientación cuando la necesites."}</p>
+  return <section id="compare" className={p.mist} aria-labelledby="compare-heading" data-component="alleanza-coverage-explorer">
+    <div className={p.section}>
+      <h2 id="compare-heading" className={p.title}>{t("¿Qué cobertura quieres revisar?", "Which coverage do you want to review?")}</h2>
+      <p className={p.lead}>{t("Elige una opción y mira para quién suele tener sentido y qué debes tener en cuenta.", "Pick an option to see who it usually suits and what to keep in mind.")}</p>
+      <div className={c.explorer}>
         <fieldset className={c.options}>
-          <legend>{en ? "What would you like to explore?" : "¿Qué te gustaría explorar?"}</legend>
-          <div className={c.tiles}>{options.map(({ id, es, en: labelEn, icon: Icon }) => <label key={id} className={c.option} data-selected={selected === id}>
-            <input type="radio" name="compare-interest" value={id} checked={selected === id} onChange={() => setSelected(id)} />
-            <Icon size={23} strokeWidth={1.6} aria-hidden="true" />
-            <span>{en ? labelEn : es}</span>
-            <Check className={c.selectedCheck} size={12} aria-hidden="true" />
-          </label>)}</div>
+          <legend className="sr-only">{t("Tipo de cobertura", "Coverage type")}</legend>
+          {services.map(({ id, title }) => {
+            const Icon = icons[id];
+            return <label key={id} className={c.option}>
+              <input type="radio" name="compare-interest" value={id} checked={selected === id} onChange={() => setSelected(id)} />
+              <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
+              <span>{title}</span>
+            </label>;
+          })}
         </fieldset>
-        <div className={c.exploreBar}>
-          <div><span>{en ? "YOUR STARTING POINT" : "TU PUNTO DE PARTIDA"}</span><strong>{choice.title}</strong></div>
-          <a href={`#coverage-${selected}`} aria-label={`${en ? "Explore" : "Explorar"}: ${choice.title}`}>{en ? "Explore" : "Explorar"}<ArrowRight size={20} aria-hidden="true" /></a>
-        </div>
-        <ul className={c.assurances}>
-          <li><Check size={14} aria-hidden="true" />{en ? "At your pace" : "A tu ritmo"}</li>
-          <li><Check size={14} aria-hidden="true" />{en ? "No obligation" : "Sin compromiso"}</li>
-          <li><Check size={14} aria-hidden="true" />{en ? "English & Spanish" : "En español"}</li>
-        </ul>
-        <a className={c.advisor} href="#contacto" data-cta="health_compare_advisor" data-product-line="health"><MessageCircle size={17} aria-hidden="true" />{en ? "Not sure where to start? Talk to an advisor." : "¿No sabes por dónde empezar? Habla con un asesor."}<ArrowUpRight size={15} aria-hidden="true" /></a>
-        <p className={c.note}>{en ? "Explore our coverage guide. Personalized online quotes are coming soon." : "Explora nuestra guía de coberturas. Las cotizaciones personalizadas en línea estarán disponibles próximamente."}</p>
-      </div>
-      <div className={c.visual}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={c.photo} {...responsiveImg({ src: "/cinematic/people/salud.jpg", width: 1536, height: 1024, alt: en ? "A mother and daughter sharing a hug" : "Una madre y su hija comparten un abrazo", sizes: "(max-width: 767px) 100vw, 50vw" })} />
-        <div className={c.device}>
-          <div className={c.deviceScreen}>
-            <div className={c.deviceStatus} aria-hidden="true"><span>9:41</span><span>●●●　◉</span></div>
-            <div className={c.deviceBrand}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/alleanza/logo-primary-horizontal.svg" alt="Alleanza Health & Life Insurance" width="160" height="26" />
+        <div className={c.panel}>
+          <div className={c.summary} aria-live="polite">
+            <h3>{choice.title}</h3>
+            <p className={c.description}>{choice.description}</p>
+            <div className={c.columns}>
+              <div><h4>{t("Para quién suele tener sentido", "Who it usually suits")}</h4><p>{fits}</p></div>
+              <div><h4>{t("Qué tener en cuenta", "What to keep in mind")}</h4><ul>{know.map(item => <li key={item}>{item}</li>)}</ul></div>
             </div>
-            <div className={c.deviceHeading}><span className={c.sampleBadge}>{en ? "ILLUSTRATIVE PRICES · NOT REAL QUOTES" : "PRECIOS ILUSTRATIVOS · NO SON COTIZACIONES REALES"}</span><strong>{en ? "Health plans for you" : "Planes de salud para ti"}</strong><span>{en ? "5 visual examples" : "5 ejemplos visuales"}</span></div>
-            <div className={c.planOptions}>{illustrativePlans.map(plan => <div key={plan.brand} className={c.planOption}>
-              {plan.brand === "community" && <Sun className={c.communityMark} size={22} strokeWidth={2.6} aria-hidden="true" />}
-              <span className={`${c.planWordmark} ${c[plan.brand]}`}>{plan.name}</span>
-              <span className={c.planPrice}><strong>${plan.price}</strong><span>{en ? "/mo" : "/mes"}</span></span>
-              <ChevronRight size={13} aria-hidden="true" />
-              <small>{en ? plan.tierEn : plan.tierEs}</small>
-            </div>)}</div>
-            <p className={c.deviceLegal}>{en ? "Design examples only. These are not available offers or actual quotes. Rates and eligibility vary by location and situation." : "Ejemplos de diseño. No son ofertas disponibles ni cotizaciones reales. Los precios y la elegibilidad varían según ubicación y situación."}</p>
+          </div>
+          <div className={p.actions}>
+            <a className={p.primary} href="#contacto" onClick={() => chooseService(selected)} data-cta="health_compare_advisor" data-product-line="health">{t("Revisar con un asesor", "Review with an advisor")}</a>
+            <a className={p.secondary} href={getHealthWhatsapp(locale, choice.title)} target="_blank" rel="noopener noreferrer" aria-label={t(`Escribir por WhatsApp sobre ${choice.title}`, `Message on WhatsApp about ${choice.title}`)}><MessageCircle size={18} aria-hidden="true" />WhatsApp</a>
+            <a className={p.textLink} href={`#coverage-${selected}`} aria-label={t(`Ver qué revisamos: ${choice.title}`, `See what we review: ${choice.title}`)}>{t("Ver qué revisamos", "See what we review")}<ArrowRight size={16} aria-hidden="true" /></a>
           </div>
         </div>
-        <div className={c.guide}>
-          <span className={c.guideEyebrow}>{en ? "LET’S START WITH YOU" : "EMPECEMOS POR TI"}<Heart size={16} aria-hidden="true" /></span>
-          <strong>{choice.short}</strong>
-          <ul>{choice.details.map(detail => <li key={detail}><Check size={14} aria-hidden="true" />{detail}</li>)}</ul>
-          {selected === "discount" && <p>{en ? "A discount plan is not health insurance." : "Un plan de descuento no es un seguro médico."}</p>}
-        </div>
       </div>
+      <p className={p.legal}>{t("Guía educativa, no una cotización. Precios, planes y elegibilidad varían según tu ubicación y situación.", "An educational guide, not a quote. Prices, plans, and eligibility vary by location and situation.")}</p>
     </div>
   </section>;
 }

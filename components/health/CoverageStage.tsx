@@ -1,165 +1,46 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties, type KeyboardEvent } from "react";
-import { ChevronDown, ChevronUp, Plus } from "lucide-react";
-import { acaAgentCertification, healthServices, healthServicesEn, licensingStatement } from "@/lib/content/health";
+import { ArrowRight, Check } from "lucide-react";
+import { acaAgentCertification, healthServices, healthServicesEn, licensingStatement, type HealthServiceId } from "@/lib/content/health";
 import { responsiveImg } from "@/lib/responsive-image";
+import { useContactService } from "./contact-service";
 import p from "./platform.module.css";
 import s from "./coverage-stage.module.css";
 
-type Locale = "es" | "en";
+const photoPosition: Record<HealthServiceId, string> = { aca: "88% center", private: "72% center", dental: "78% center", supplemental: "82% center", discount: "78% center" };
 
-const plates = [
-  { id: "aca", src: "/health/coverage/aca.jpg", position: "74% 40%" },
-  { id: "private", src: "/health/coverage/private.jpg", position: "78% 42%" },
-  { id: "dental", src: "/health/coverage/dental.jpg", position: "70% 46%" },
-  { id: "supplemental", src: "/health/coverage/supplemental.jpg", position: "76% 42%" },
-  { id: "discount", src: "/health/coverage/discount.jpg", position: "82% 42%" },
-] as const;
-
-export function CoverageStage({ locale }: { locale: Locale }) {
+/** The coverage types. Each row keeps its `coverage-<id>` anchor: legacy product URLs redirect to them. */
+export function CoverageStage({ locale }: { locale: "es" | "en" }) {
   const t = (es: string, en: string) => (locale === "en" ? en : es);
   const services = locale === "en" ? healthServicesEn : healthServices;
-  const [active, setActive] = useState(0);
+  const chooseService = useContactService();
+  const descriptions: Partial<Record<HealthServiceId, string>> = {
+    aca: t("Planes disponibles en el Marketplace según tu ubicación y situación.", "Plans available on the Marketplace based on your location and situation."),
+    private: t("Alternativas fuera del Marketplace, cuando pueden tener sentido para tu situación.", "Alternatives outside the Marketplace, when they may make sense for you."),
+    dental: t("Coberturas diseñadas para servicios dentales y de visión.", "Coverage designed for dental and vision services."),
+    supplemental: t("Beneficios adicionales para situaciones como accidentes, hospitalización o enfermedades graves.", "Additional benefits for situations such as accidents, hospitalization, or serious illness."),
+  };
+  const notes: Partial<Record<HealthServiceId, string>> = {
+    aca: t(`El Marketplace es un mercado, no una aseguradora ni una alianza corporativa. ${acaAgentCertification.es} ${licensingStatement.es}`, `The Marketplace is a marketplace, not an insurance company or a corporate partnership. ${acaAgentCertification.en} ${licensingStatement.en}`),
+    private: t("Los beneficios y las condiciones pueden ser distintos a los de un plan ACA. Revisa exclusiones y límites antes de elegir.", "Benefits and terms may differ from an ACA plan. Review exclusions and limits before choosing."),
+    supplemental: t("La cobertura complementaria no sustituye un seguro médico integral.", "Supplemental coverage does not replace comprehensive health insurance."),
+  };
 
-  const descriptions = [
-    t("Compara opciones disponibles en el Marketplace según tu ubicación y situación.", "Compare Marketplace options based on your location and situation."),
-    t("Explora alternativas fuera del Marketplace cuando puedan tener sentido para tu situación.", "Explore alternatives outside the Marketplace when they may make sense for you."),
-    t("Coberturas diseñadas específicamente para servicios dentales y de visión.", "Coverage designed specifically for dental and vision services."),
-    t("Beneficios adicionales para situaciones como accidentes, hospitalización o enfermedades graves.", "Additional benefits for situations such as accidents, hospitalization, or serious illness."),
-    services[4].description,
-  ];
-  const titles = [
-    t("Seguro médico ACA", "ACA health insurance"),
-    t("Cobertura médica privada", "Private medical coverage"),
-    services[2].title,
-    services[3].title,
-    services[4].title,
-  ];
-  const notes = [
-    t(`El Marketplace es un mercado, no una aseguradora ni una alianza corporativa. ${acaAgentCertification.es} ${licensingStatement.es}`, `The Marketplace is a marketplace, not an insurance company or a corporate partnership. ${acaAgentCertification.en} ${licensingStatement.en}`),
-    t("Los beneficios y las condiciones pueden ser distintos a los de un plan ACA. Revisa exclusiones y límites antes de elegir.", "Benefits and terms may differ from an ACA plan. Review exclusions and limits before choosing."),
-    "",
-    t("La cobertura complementaria no sustituye un seguro médico integral.", "Supplemental coverage does not replace comprehensive health insurance."),
-    "",
-  ];
-  const alts = [
-    t("Escena ilustrativa: una mujer con el cabello cobrizo revisa opciones en su laptop, con el teléfono al lado.", "Illustrative scene: a red-haired woman reviews options on her laptop, with a phone beside her."),
-    t("Escena ilustrativa: un hombre en una videollamada, decidiendo con calma.", "Illustrative scene: a man on a video call, deciding calmly."),
-    t("Escena ilustrativa: una mujer con lentes ríe en una terraza al sol.", "Illustrative scene: a woman in glasses laughs at a sunny café."),
-    t("Escena ilustrativa: un hombre habla por teléfono en su taller, con el día en marcha.", "Illustrative scene: a man talks on the phone in his workshop while the day keeps moving."),
-    t("Escena ilustrativa: una mujer sonríe en el mostrador de una farmacia.", "Illustrative scene: a woman smiles at a pharmacy counter."),
-  ];
-
-  useEffect(() => {
-    const apply = () => {
-      const hash = window.location.hash.replace("#", "");
-      const index = plates.findIndex((plate) => hash === `coverage-${plate.id}`);
-      if (index >= 0) setActive(index);
-    };
-    apply();
-    window.addEventListener("hashchange", apply);
-    return () => window.removeEventListener("hashchange", apply);
-  }, []);
-
-  function choose(index: number, focus = false) {
-    const next = (index + plates.length) % plates.length;
-    setActive(next);
-    if (focus) document.getElementById(`coverage-${plates[next].id}`)?.focus({ preventScroll: true });
-  }
-
-  function onKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    const next = event.key === "ArrowDown" ? index + 1 : event.key === "ArrowUp" ? index - 1 : event.key === "Home" ? 0 : event.key === "End" ? plates.length - 1 : null;
-    if (next === null) return;
-    event.preventDefault();
-    choose(next, true);
-  }
-
-  return (
-    <section id="coberturas" className={s.stage} aria-labelledby="coverage-types-heading">
-      <div className={s.intro}>
-        <span className={p.eyebrow}>{t("DISTINTAS NECESIDADES. DISTINTOS CAMINOS.", "DIFFERENT NEEDS. DIFFERENT PATHS.")}</span>
-        <h2 id="coverage-types-heading">
-          {t("No todas las necesidades", "Different needs.")}
-          <br />
-          <em>{t("requieren la misma cobertura.", "Different coverage.")}</em>
-        </h2>
-      </div>
-      <div className={s.frame}>
-        <div className={s.photos}>
-          {plates.map((plate, index) => (
-            // Photographic plates. Labels stay in the controls, never baked into the image.
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={plate.id}
-              className={s.plate}
-              {...responsiveImg({ src: plate.src, width: 2400, height: 1350, alt: index === active ? alts[index] : "", sizes: "(max-width: 767px) 100vw, 70vw" })}
-              data-active={index === active}
-              aria-hidden={index !== active}
-              style={{ "--plate-pos": plate.position } as CSSProperties}
-            />
-          ))}
-          <div className={s.scrim} />
+  return <section id="coberturas" className={p.section} aria-labelledby="coverage-types-heading">
+    <h2 id="coverage-types-heading" className={p.title}>{t("Tipos de cobertura que revisamos contigo", "Coverage types we review with you")}</h2>
+    <ul className={s.list}>
+      {services.map(service => <li key={service.id} id={`coverage-${service.id}`} className={s.row}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className={s.photo} {...responsiveImg({ src: `/health/coverage/${service.id}.jpg`, width: 2400, height: 1350, alt: "", sizes: "180px" })} style={{ objectPosition: photoPosition[service.id] }} />
+        <div>
+          <h3>{service.title}</h3>
+          <p>{descriptions[service.id] ?? service.description}</p>
         </div>
-        <div className={s.controls}>
-          <div className={s.chevrons}>
-            <button type="button" className={s.chevron} aria-label={t("Camino anterior", "Previous path")} onClick={() => choose(active - 1, true)}>
-              <ChevronUp size={18} aria-hidden="true" />
-            </button>
-            <button type="button" className={s.chevron} aria-label={t("Camino siguiente", "Next path")} onClick={() => choose(active + 1, true)}>
-              <ChevronDown size={18} aria-hidden="true" />
-            </button>
-          </div>
-          <div className={s.rail} role="group" aria-label={t("Tipos de cobertura", "Coverage types")}>
-            {services.map((service, index) => {
-              const open = active === index;
-              return (
-                <button
-                  key={service.id}
-                  id={`coverage-${service.id}`}
-                  type="button"
-                  className={open ? s.card : s.pill}
-                  aria-expanded={open}
-                  aria-controls={`coverage-panel-${service.id}`}
-                  onClick={() => choose(index)}
-                  onKeyDown={(event) => onKey(event, index)}
-                >
-                  {open ? (
-                    <span id={`coverage-panel-${service.id}`}>
-                      <strong>{titles[index]}</strong>
-                      <span className={s.blurb}>{descriptions[index]}</span>
-                      <ul>
-                        {service.details.map((detail) => (
-                          <li key={detail}>{detail}</li>
-                        ))}
-                      </ul>
-                      {notes[index] ? <span className={s.note}>{notes[index]}</span> : null}
-                    </span>
-                  ) : (
-                    <>
-                      <span className={s.plus}>
-                        <Plus size={16} aria-hidden="true" />
-                      </span>
-                      {titles[index]}
-                    </>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-        <p className={s.live} aria-live="polite">
-          {titles[active]}
-        </p>
-      </div>
-      <div className={s.legalWrap}>
-        <p className={p.legal}>
-          {t(
-            "Escenas ilustrativas. La cobertura complementaria no sustituye un seguro médico integral. La disponibilidad de compañías, productos y beneficios puede variar según el estado, la elegibilidad y las condiciones de cada cobertura. Este sitio no pertenece al gobierno federal ni implica su respaldo.",
-            "Illustrative scenes. Supplemental coverage does not replace comprehensive health insurance. Company, product, and benefit availability may vary by state, eligibility, and coverage terms. This website is not operated or endorsed by the federal government.",
-          )}
-        </p>
-      </div>
-    </section>
-  );
+        <ul className={s.details}>{service.details.map(detail => <li key={detail}><Check size={16} aria-hidden="true" />{detail}</li>)}</ul>
+        <a className={p.textLink} href="#contacto" onClick={() => chooseService(service.id)} data-cta="health_coverage_advisor" data-product-line="health" aria-label={t(`Consultar sobre ${service.title}`, `Ask about ${service.title}`)}>{t("Consultar", "Ask about it")}<ArrowRight size={16} aria-hidden="true" /></a>
+        {notes[service.id] ? <p className={s.note}>{notes[service.id]}</p> : null}
+      </li>)}
+    </ul>
+    <p className={p.legal}>{t("Escenas ilustrativas. La disponibilidad de compañías, productos y beneficios puede variar según el estado, la elegibilidad y las condiciones de cada cobertura. Este sitio no pertenece al gobierno federal ni implica su respaldo.", "Illustrative scenes. Company, product, and benefit availability may vary by state, eligibility, and coverage terms. This website is not operated or endorsed by the federal government.")}</p>
+  </section>;
 }

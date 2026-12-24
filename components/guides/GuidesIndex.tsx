@@ -1,6 +1,7 @@
+import { GuideActions, GuideCards } from "./GuideLinks";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { formatGuideDate, guideIndexPath, guidePath, guides, type GuideLocale } from "@/lib/content/guides";
+import { guideIndexPath, guides, type GuideLocale } from "@/lib/content/guides";
 import { guideIndexBreadcrumbSchema, guideIndexCollectionSchema } from "@/lib/seo/guides";
 import { guideCopy } from "./copy";
 import { GuideShell } from "./GuideShell";
@@ -13,19 +14,11 @@ export function GuidesIndex({ locale }: { locale: GuideLocale }) {
     <GuideShell locale={locale} spanishHref={guideIndexPath.es} englishHref={guideIndexPath.en}>
       <JsonLd data={guideIndexCollectionSchema(locale, guides)} />
       <JsonLd data={guideIndexBreadcrumbSchema(locale)} />
-      <p className="text-xs font-semibold uppercase tracking-[.22em] text-[#0b7fa8]">{copy.index.eyebrow}</p>
-      <h1 className="mt-4 font-display text-4xl font-bold tracking-tight md:text-5xl">{copy.index.h1}</h1>
-      <ul className="mt-12 divide-y divide-navy/15 border-y border-navy/15">
-        {guides.map((guide) => (
-          <li key={guide.id}>
-            <a className="block py-6 hover:text-[#0b7fa8]" href={guidePath(guide, locale)}>
-              <h2 className="font-display text-2xl font-semibold tracking-tight">{guide[locale].h1}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-navy/75">{guide[locale].description}</p>
-              <p className="mt-2 text-xs text-navy/65">{copy.updated} {formatGuideDate(guide.updatedDate, locale)}</p>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <p className="border-l-4 border-aqua pl-3 text-sm font-semibold tracking-wide">{copy.index.eyebrow}</p>
+      <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight md:text-5xl">{copy.index.h1}</h1>
+      <p className="mt-4 max-w-2xl text-lg leading-relaxed">{copy.index.description}</p>
+      <GuideActions locale={locale} index />
+      <GuideCards items={guides} locale={locale} placement="index" />
       <div className="mt-12 space-y-2 border-t border-navy/15 pt-6 text-xs leading-relaxed text-navy/65">
         <p>{copy.privateAgency}</p>
         <p>{copy.disclaimer}</p>

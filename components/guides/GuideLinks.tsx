@@ -1,0 +1,55 @@
+import { ArrowRight, MessageCircle } from "lucide-react";
+import { whatsappUrl } from "@/lib/config/contact";
+import { formatGuideDate, guidePath, type Guide, type GuideLocale } from "@/lib/content/guides";
+import { guideCopy } from "./copy";
+
+export function GuideActions({ locale, index = false }: { locale: GuideLocale; index?: boolean }) {
+  const copy = guideCopy[locale];
+  const button = "inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-center text-sm font-semibold";
+  return (
+    <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <a href={index ? copy.headerCta.href : "#contacto"} data-cta="guide_agent" data-product-line="health" className={`${button} bg-cyan text-navy hover:underline`}>
+        {copy.cta} <ArrowRight aria-hidden="true" size={16} />
+      </a>
+      <a href={whatsappUrl(copy.whatsappMessage)} target="_blank" rel="noopener noreferrer" className={`${button} bg-[#15803d] text-white hover:bg-[#166534]`}>
+        <MessageCircle aria-hidden="true" size={16} /> {copy.whatsappCta}
+        <span className="sr-only"> {copy.newTab}</span>
+      </a>
+    </div>
+  );
+}
+
+function category(id: string, locale: GuideLocale) {
+  const en = locale === "en";
+  if (id.endsWith("-faq")) return en ? "Texas FAQ" : "Preguntas de Texas";
+  if (id.startsWith("texas-")) return "Texas";
+  if (id.includes("-county-")) return en ? "DFW county" : "Condado de DFW";
+  return en ? "DFW city" : "Ciudad de DFW";
+}
+
+type CardsProps = { items: readonly Guide[]; locale: GuideLocale; placement: "index" | "health" | "related" };
+
+export function GuideCards({ items, locale, placement }: CardsProps) {
+  const Heading = placement === "index" ? "h2" : "h3";
+  return (
+    <ul className={`mt-6 grid gap-4 sm:grid-cols-2 ${placement === "related" ? "" : "lg:grid-cols-3"}`}>
+      {items.map((guide) => (
+        <li key={guide.id}>
+          <a href={guidePath(guide, locale)} className="group flex h-full flex-col rounded-lg border border-mist bg-white p-5 text-navy transition-colors hover:border-cyan">
+            <div className="flex items-center justify-between gap-3 text-sm font-medium">
+              <span className="border-l-4 border-aqua pl-2">{category(guide.id, locale)}</span>
+              <ArrowRight size={18} aria-hidden="true" />
+            </div>
+            <Heading className="!mt-4 text-lg font-semibold leading-snug tracking-tight decoration-cyan underline-offset-4 group-hover:underline">
+              {placement === "health" ? guide[locale].title : guide[locale].h1}
+            </Heading>
+            {placement !== "health" && <p className="mt-2 text-sm leading-relaxed text-navy/80">{guide[locale].description}</p>}
+            <p className="!mt-auto pt-5 text-xs text-navy/70">
+              {guideCopy[locale].updated} <time dateTime={guide.updatedDate}>{formatGuideDate(guide.updatedDate, locale)}</time>
+            </p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}

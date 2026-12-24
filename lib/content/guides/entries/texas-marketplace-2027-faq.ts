@@ -9,8 +9,8 @@ const guide: Guide = {
   "id": "texas-marketplace-2027-faq",
   "es": {
     "slug": "preguntas-marketplace-texas-2027",
-    "title": "Preguntas sobre la aseguranza Obamacare 2027 en Texas",
-    "description": "Respuestas con fuentes a 41 preguntas sobre la aseguranza Obamacare 2027 en Texas y Dallas–Fort Worth: fechas, ayuda, elegibilidad y aseguradoras.",
+    "title": "Obamacare en Texas 2027 | 41 preguntas y respuestas",
+    "description": "Elige tu plan hasta el 31 de enero y paga la primera prima para tener cobertura el 1 de febrero. Ayuda gratis de un agente con licencia.",
     "h1": "Aseguranza Obamacare 2027 en Texas y DFW: preguntas frecuentes",
     "breadcrumbLabel": "Preguntas frecuentes",
     "summary": "Estas son respuestas con fuentes a 41 preguntas comunes sobre la aseguranza del Marketplace (Obamacare) 2027 en Texas y Dallas–Fort Worth. Cubren fechas de inscripción, elegibilidad, ayuda económica, aseguradoras locales, cómo aplicar y protecciones en Texas.",
@@ -408,8 +408,8 @@ const guide: Guide = {
   },
   "en": {
     "slug": "texas-marketplace-2027-faq",
-    "title": "Texas Obamacare 2027 FAQ: Dates, Savings, DFW Plans",
-    "description": "Sourced answers to 41 questions about 2027 Obamacare (Marketplace) coverage in Texas and Dallas–Fort Worth: deadlines, tax credits, eligibility, insurers.",
+    "title": "Texas Marketplace 2027 FAQ | Jan 31 enrollment deadline",
+    "description": "Choose a plan by Jan 31 and pay your first premium for Feb 1 coverage. Get 41 answers on Texas ACA plans and free help from a licensed agent.",
     "h1": "Texas and DFW Marketplace (Obamacare) health insurance 2027: frequently asked questions",
     "breadcrumbLabel": "FAQ",
     "summary": "These are sourced answers to 41 common questions about 2027 Marketplace (Obamacare) coverage in Texas and Dallas–Fort Worth. They cover enrollment dates, eligibility, savings, local insurers, applying and Texas consumer protections.",

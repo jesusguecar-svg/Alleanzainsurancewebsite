@@ -13,8 +13,8 @@ export function GuideShell({ locale, spanishHref, englishHref, children, afterAr
     <div className="bg-white text-navy" lang={locale}>
       <SiteHeader locale={locale} links={[...copy.nav]} cta={afterArticle ? { ...copy.headerCta, href: "#contacto" } : copy.headerCta} />
       <main>
-        <div className="mx-auto max-w-3xl px-5 pb-20 pt-32 md:pb-28 md:pt-40">
-          <div className="mb-8 flex justify-end text-sm font-semibold [&_a[aria-current=page]]:text-[#0b7fa8] [&_span[aria-hidden]]:mx-2">
+        <div className="mx-auto max-w-6xl px-5 pb-20 pt-32 md:pb-28 md:pt-40">
+          <div className="mb-5 flex justify-end text-sm font-semibold [&_a[aria-current=page]]:underline [&_a[aria-current=page]]:decoration-cyan [&_a[aria-current=page]]:underline-offset-4 [&_span[aria-hidden]]:mx-2">
             <LanguageSwitch locale={locale} spanishHref={spanishHref} englishHref={englishHref} />
           </div>
           {children}

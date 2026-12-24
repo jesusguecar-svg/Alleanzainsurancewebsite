@@ -1,6 +1,8 @@
-import { ArrowRight, MessageCircle } from "lucide-react";
+import Image from "next/image";
+import { Fragment } from "react";
+import { agents } from "@/lib/content/agents";
+import { GuideActions, GuideCards } from "./GuideLinks";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { whatsappUrl } from "@/lib/config/contact";
 import { breadcrumbLabel, formatGuideDate, getParentGuide, guideIndexPath, guidePath, guides, type Guide, type GuideBlock, type GuideLocale } from "@/lib/content/guides";
 import { shownRelatedOf } from "@/lib/content/guides/validate";
 import { guideArticleSchema, guideBreadcrumbSchema } from "@/lib/seo/guides";
@@ -9,8 +11,8 @@ import { GuideContactForm } from "./GuideContactForm";
 import { GuideShell } from "./GuideShell";
 import { ExternalLink, InlineText } from "./InlineText";
 
-const heading = "mt-12 font-display text-2xl font-semibold tracking-tight";
-const body = "leading-relaxed text-navy/80";
+const heading = "mt-12 scroll-mt-32 font-display text-2xl font-semibold tracking-tight";
+const body = "leading-7 text-navy/90";
 
 function Block({ block, locale }: { block: GuideBlock; locale: GuideLocale }) {
   switch (block.type) {
@@ -25,20 +27,20 @@ function Block({ block, locale }: { block: GuideBlock; locale: GuideLocale }) {
     case "table": {
       const { caption, columns, rows } = block.table;
       return (
-        <div className="mt-5 overflow-x-auto">
-          <table className="w-full border-collapse text-left text-sm md:text-base">
-            <caption className="mb-2 text-left text-sm font-semibold text-navy/75"><InlineText locale={locale} text={caption} /></caption>
+        <div tabIndex={0} role="region" aria-label={caption} className="mt-5 overflow-x-auto rounded-lg border border-mist">
+          <table className="w-full min-w-[30rem] border-collapse text-left tabular-nums text-sm md:text-base">
+            <caption className="p-4 text-left text-sm font-semibold text-navy/75"><InlineText locale={locale} text={caption} /></caption>
             <thead>
-              <tr className="border-b-2 border-navy/25">
-                {columns.map((column, index) => <th key={index} scope="col" className="py-2 pr-4 align-bottom font-semibold"><InlineText locale={locale} text={column} /></th>)}
+              <tr className="border-b border-navy/15 bg-mist">
+                {columns.map((column, index) => <th key={index} scope="col" className="p-3 align-bottom font-semibold"><InlineText locale={locale} text={column} /></th>)}
               </tr>
             </thead>
             <tbody>
               {rows.map((row, rowIndex) => (
-                <tr key={rowIndex} className="border-b border-navy/15">
+                <tr key={rowIndex} className="border-b border-mist last:border-0">
                   {row.map((cell, cellIndex) => cellIndex === 0
-                    ? <th key={cellIndex} scope="row" className="py-3 pr-4 align-top font-semibold"><InlineText locale={locale} text={cell} /></th>
-                    : <td key={cellIndex} className="py-3 pr-4 align-top text-navy/75"><InlineText locale={locale} text={cell} /></td>)}
+                    ? <th key={cellIndex} scope="row" className="p-3 align-top font-semibold"><InlineText locale={locale} text={cell} /></th>
+                    : <td key={cellIndex} className="p-3 align-top text-navy/75"><InlineText locale={locale} text={cell} /></td>)}
                 </tr>
               ))}
             </tbody>
@@ -48,20 +50,36 @@ function Block({ block, locale }: { block: GuideBlock; locale: GuideLocale }) {
     }
     case "qa":
       return (
-        <>
-          <h3 className="mt-8 font-display text-lg font-semibold tracking-tight"><InlineText locale={locale} text={block.question} /></h3>
+        <div className="mt-6 border-t border-mist pt-6">
+          <h3 className="font-display text-xl font-semibold tracking-tight"><InlineText locale={locale} text={block.question} /></h3>
           <p className={`mt-2 ${body}`}><InlineText locale={locale} text={block.answer} /></p>
-        </>
+        </div>
       );
   }
 }
+
+const reviewerNames = new Intl.Collator("es", { sensitivity: "base" });
 
 export function GuidePage({ guide, locale }: { guide: Guide; locale: GuideLocale }) {
   const copy = guideCopy[locale];
   const content = guide[locale];
   const related = shownRelatedOf(guide, guides);
   const parent = getParentGuide(guide);
-  const ctaProps = { "data-cta": "guide_agent", "data-product-line": "health" };
+  const reviewer = agents.find(({ fullName }) => reviewerNames.compare(fullName, guide.reviewer) === 0);
+  const byline = `${guide.reviewedDate ? copy.reviewedBy : copy.reviewPending} ${guide.reviewer}, ${copy.licensedAgent}`;
+  const contentsLabel = locale === "en" ? "In this guide" : "En esta guía";
+  const contents = (
+    <nav aria-label={contentsLabel} className="text-sm leading-snug">
+      <ul className="divide-y divide-mist [&_a]:block [&_a]:py-3 [&_a:hover]:underline [&_a]:decoration-cyan [&_a]:underline-offset-4">
+        <li><a href="#facts">{copy.keyFacts}</a></li>
+        {content.sections.map(({ heading }, index) => (
+          <li key={heading}><a href={`#section-${index + 1}`}>{heading}</a></li>
+        ))}
+        <li><a href="#sources">{copy.sources}</a></li>
+        {related.length > 0 && <li><a href="#related">{copy.related}</a></li>}
+      </ul>
+    </nav>
+  );
 
   return (
     <GuideShell
@@ -72,76 +90,88 @@ export function GuidePage({ guide, locale }: { guide: Guide; locale: GuideLocale
     >
       <JsonLd data={guideArticleSchema(guide, locale)} />
       <JsonLd data={guideBreadcrumbSchema(guide, locale)} />
-      <article data-cta-location="guide">
-        <nav aria-label={copy.breadcrumb} className="text-sm text-navy/65">
-          <ol className="flex flex-wrap gap-x-2 gap-y-1">
-            <li><a className="hover:underline" href={copy.health.href}>{copy.health.label}</a> <span aria-hidden="true">/</span></li>
-            <li><a className="hover:underline" href={guideIndexPath[locale]}>{copy.index.label}</a> <span aria-hidden="true">/</span></li>
-            {parent && <li><a className="hover:underline" href={guidePath(parent, locale)}>{breadcrumbLabel(parent, locale)}</a> <span aria-hidden="true">/</span></li>}
-            <li aria-current="page">{breadcrumbLabel(guide, locale)}</li>
-          </ol>
-        </nav>
-        <h1 className="mt-6 font-display text-4xl font-bold tracking-tight md:text-5xl">{content.h1}</h1>
-        <p className="mt-5 text-sm text-navy/65">
-          {copy.updated} <time dateTime={guide.updatedDate}>{formatGuideDate(guide.updatedDate, locale)}</time> · {guide.reviewedDate ? copy.reviewedBy : copy.reviewPending} {guide.reviewer}, {copy.licensedAgent}
-        </p>
-        <p className="mt-8 border-l-4 border-cyan pl-5 text-lg leading-relaxed">{content.summary}</p>
+      <article data-cta-location="guide" className="lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-12 xl:gap-16">
+        <div className="mx-auto w-full min-w-0 max-w-3xl">
+          <nav aria-label={copy.breadcrumb} className="text-sm text-navy/65">
+            <ol className="flex flex-wrap gap-x-2 gap-y-1">
+              <li><a className="hover:underline" href={copy.health.href}>{copy.health.label}</a> <span aria-hidden="true">/</span></li>
+              <li><a className="hover:underline" href={guideIndexPath[locale]}>{copy.index.label}</a> <span aria-hidden="true">/</span></li>
+              {parent && <li><a className="hover:underline" href={guidePath(parent, locale)}>{breadcrumbLabel(parent, locale)}</a> <span aria-hidden="true">/</span></li>}
+              <li aria-current="page">{breadcrumbLabel(guide, locale)}</li>
+            </ol>
+          </nav>
+          <h1 className="mt-6 font-display text-4xl font-bold tracking-tight md:text-5xl">{content.h1}</h1>
+          <div className="mt-6 flex items-center gap-4 border-y border-mist py-4 text-sm leading-relaxed">
+            {reviewer && <Image src={reviewer.image} alt="" width={56} height={56} className="size-14 shrink-0 rounded-full bg-mist object-cover object-top" />}
+            <div>
+              {reviewer ? (
+                <a className="font-semibold underline decoration-cyan underline-offset-4" href={`${locale === "es" ? "/agentes" : "/en/agents"}/${reviewer.slug}`}>{byline}</a>
+              ) : <p>{byline}</p>}
+              <p className="text-navy/70">{copy.updated} <time dateTime={guide.updatedDate}>{formatGuideDate(guide.updatedDate, locale)}</time></p>
+            </div>
+          </div>
+          <details className="mt-5 rounded-lg border border-mist px-4 lg:hidden">
+            <summary className="cursor-pointer py-3 font-semibold">{contentsLabel}</summary>
+            {contents}
+          </details>
+          <p className="mt-7 text-lg leading-relaxed">{content.summary}</p>
 
-        <h2 className={heading}>{copy.keyFacts}</h2>
-        <table className="mt-5 w-full border-collapse text-left text-sm md:text-base">
-          <tbody>
+          <h2 id="facts" className={heading}>{copy.keyFacts}</h2>
+          <dl className="mt-5 grid gap-px overflow-hidden rounded-lg border border-mist border-t-4 border-t-cyan bg-mist sm:grid-cols-2">
             {content.keyFacts.map((fact) => (
-              <tr key={fact.label} className="border-y border-navy/15">
-                <th scope="row" className="w-2/5 py-3 pr-4 align-top font-semibold">{fact.label}</th>
-                <td className="py-3 align-top text-navy/75">{fact.value}</td>
-              </tr>
+              <div key={fact.label} className="bg-white p-4 sm:last:odd:col-span-2">
+                <dt className="text-sm font-medium text-navy/75">{fact.label}</dt>
+                <dd className="mt-1 font-semibold tabular-nums">{fact.value}</dd>
+              </div>
             ))}
-          </tbody>
-        </table>
+          </dl>
 
-        {content.sections.map((section) => (
-          <section key={section.heading}>
-            <h2 className={heading}>{section.heading}</h2>
-            {section.blocks.map((block, index) => <Block key={index} block={block} locale={locale} />)}
-          </section>
-        ))}
-
-        <h2 className={heading}>{copy.sources}</h2>
-        <ol className="mt-5 list-decimal space-y-2 pl-5 text-sm text-navy/75">
-          {content.sources.map((source) => (
-            <li key={source.url}>
-              <ExternalLink href={source.url} locale={locale}>{source.label}</ExternalLink>. {copy.accessed} <time dateTime={source.accessed}>{formatGuideDate(source.accessed, locale)}</time>.
-            </li>
+          {content.sections.map((section, index) => (
+            <Fragment key={section.heading}>
+              <section>
+                <h2 id={`section-${index + 1}`} className={heading}>{section.heading}</h2>
+                {section.blocks.map((block, i) => <Block key={i} block={block} locale={locale} />)}
+              </section>
+              {index === 1 && content.sections.length >= 3 && (
+                <aside className="mt-10 rounded-lg bg-mist p-5 sm:p-6">
+                  <h2 className="text-xl font-semibold">{locale === "en" ? "Comparing plans in your ZIP code?" : "¿Comparas planes en tu código postal?"}</h2>
+                  <p className="mt-2 leading-relaxed">
+                    {locale === "en"
+                      ? "An agent can help you check which plans are available, whether your doctors are in network and how each plan covers your prescriptions."
+                      : "Un agente puede ayudarte a verificar qué planes están disponibles, si tus médicos están en la red y cómo cubre cada plan tus medicamentos recetados."}
+                  </p>
+                  <GuideActions locale={locale} />
+                </aside>
+              )}
+            </Fragment>
           ))}
-        </ol>
 
-        {related.length > 0 && (
-          <>
-            <h2 className={heading}>{copy.related}</h2>
-            <ul className="mt-5 space-y-2">
-              {related.map((other) => <li key={other.id}><a className="font-semibold underline underline-offset-4" href={guidePath(other, locale)}>{other[locale].h1}</a></li>)}
-            </ul>
-          </>
-        )}
+          <h2 id="sources" className={heading}>{copy.sources}</h2>
+          <ol className="mt-5 list-decimal space-y-2 pl-5 text-sm text-navy/75">
+            {content.sources.map((source) => (
+              <li key={source.url}>
+                <ExternalLink href={source.url} locale={locale}>{source.label}</ExternalLink>. {copy.accessed} <time dateTime={source.accessed}>{formatGuideDate(source.accessed, locale)}</time>.
+              </li>
+            ))}
+          </ol>
 
-        <div className="mt-12 space-y-2 border-t border-navy/15 pt-6 text-xs leading-relaxed text-navy/65">
-          <p>{copy.disclaimer}</p>
-          <p>{copy.notGovernment}</p>
+          {related.length > 0 && (
+            <>
+              <h2 id="related" className={heading}>{copy.related}</h2>
+              <GuideCards items={related} locale={locale} placement="related" />
+            </>
+          )}
+
+          <div className="mt-12 space-y-2 border-t border-navy/15 pt-6 text-xs leading-relaxed text-navy/65">
+            <p>{copy.disclaimer}</p>
+            <p>{copy.notGovernment}</p>
+          </div>
+
+          <GuideActions locale={locale} />
         </div>
-
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a href="#contacto" {...ctaProps} className="inline-flex items-center gap-2 rounded-full bg-cyan px-6 py-4 text-sm font-semibold text-navy transition hover:-translate-y-0.5">
-            {copy.cta} <ArrowRight aria-hidden="true" size={16} />
-          </a>
-          <a
-            href={whatsappUrl(copy.whatsappMessage)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#15803d] px-6 py-4 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#166534]"
-          >
-            <MessageCircle aria-hidden="true" size={16} /> {copy.whatsappCta}
-            <span className="sr-only"> {copy.newTab}</span>
-          </a>
+        <div className="sticky top-32 hidden max-h-[calc(100dvh-10rem)] self-start overflow-y-auto border-t-4 border-cyan pr-2 pt-4 lg:block">
+          <p className="font-semibold">{contentsLabel}</p>
+          {contents}
         </div>
       </article>
     </GuideShell>
