@@ -3,19 +3,14 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { quoteUrl } from "@/lib/config/quote";
 
-test("the quote link keeps the agent ID on every placement, which credits the enrollment", () => {
-  for (const placement of ["health_hero", "guide_top"] as const) {
-    const url = new URL(quoteUrl(placement));
-    assert.equal(url.origin, "https://www.healthsherpa.com");
-    assert.equal(url.searchParams.get("_agent_id"), "jesus-guerra-cardozo");
-    assert.equal(url.searchParams.get("utm_content"), placement);
-  }
+test("the quote link is the agent's own marketing link, with its agent ID and campaign tags", () => {
+  assert.equal(quoteUrl, "https://www.healthsherpa.com/?_agent_id=jesus-guerra-cardozo&utm_campaign=health_insurance&utm_source=alleanzainsurance.org&utm_medium=referral");
 });
 
-test("no other file hardcodes a HealthSherpa link", () => {
+test("every HealthSherpa button uses the shared link", () => {
   for (const file of ["components/health/AlleanzaComparePlaceholder.tsx", "components/guides/GuideLinks.tsx"]) {
     const source = readFileSync(file, "utf8");
-    assert.match(source, /quoteUrl\("/, file);
+    assert.match(source, /href=\{quoteUrl\}/, file);
     assert.doesNotMatch(source, /healthsherpa\.com/, file);
   }
 });

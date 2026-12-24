@@ -53,7 +53,7 @@ export function AlleanzaComparePlaceholder({ locale = "es" }: { locale?: "es" | 
           <a href={`#coverage-${selected}`} aria-label={`${en ? "Explore" : "Explorar"}: ${choice.title}`}>{en ? "Explore" : "Explorar"}<ArrowRight size={20} aria-hidden="true" /></a>
         </div>
         {selected === "aca" && <div className={c.quote}>
-          <a href={quoteUrl("health_hero")} target="_blank" rel="noopener noreferrer" data-cta="health_quote_online" data-product-line="health">{quote.label}<ArrowUpRight size={18} aria-hidden="true" /><span className="sr-only"> {quote.newTab}</span></a>
+          <a href={quoteUrl} target="_blank" rel="noopener noreferrer" data-cta="health_quote_online" data-product-line="health">{quote.label}<ArrowUpRight size={18} aria-hidden="true" /><span className="sr-only"> {quote.newTab}</span></a>
           <p>{quote.note}</p>
         </div>}
         <ul className={c.assurances}>

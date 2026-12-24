@@ -26,7 +26,7 @@ export function GuideQuickContact({ locale }: { locale: GuideLocale }) {
   const button = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-4 py-3 text-center text-sm font-semibold hover:underline";
   return (
     <aside data-cta-location="guide_top" aria-label={copy.quickContact} className="mt-6 rounded-lg bg-mist p-4 sm:p-5">
-      <a href={quoteUrl("guide_top")} target="_blank" rel="noopener noreferrer" data-cta="guide_quote_online" data-product-line="health" className={`${button} w-full bg-cyan text-navy sm:w-auto sm:px-6`}>
+      <a href={quoteUrl} target="_blank" rel="noopener noreferrer" data-cta="guide_quote_online" data-product-line="health" className={`${button} w-full bg-cyan text-navy sm:w-auto sm:px-6`}>
         {quoteCopy[locale].label} <ArrowUpRight aria-hidden="true" size={16} /><span className="sr-only"> {quoteCopy[locale].newTab}</span>
       </a>
       <p className="mt-2 text-sm leading-relaxed text-navy/75">{quoteCopy[locale].note}</p>
