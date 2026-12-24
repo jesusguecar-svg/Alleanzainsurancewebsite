@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight, BadgePercent, Check, CircleDollarSign, Eye, Heart, MessageCircle, Pill, Plus, ShieldCheck, Stethoscope, Wallet } from "lucide-react";
 import { healthServices, healthServicesEn, type HealthServiceId } from "@/lib/content/health";
+import { quoteCopy, quoteUrl } from "@/lib/config/quote";
 import c from "./compare.module.css";
 import { responsiveImg } from "@/lib/responsive-image";
 
@@ -23,12 +24,13 @@ const comparisonPoints = [
   { es: "Tu gasto máximo", en: "Your yearly maximum", detailEs: "El tope por servicios cubiertos", detailEn: "The cap for covered care", icon: CircleDollarSign },
 ] as const;
 
-// Local coverage-guide navigation. Replace this boundary when the live quoter is ready.
+// Local coverage-guide navigation, plus the HealthSherpa quote link for ACA.
 // No quote generation, availability lookup, or collection of personal information.
 export function AlleanzaComparePlaceholder({ locale = "es" }: { locale?: "es" | "en" }) {
   const en = locale === "en";
   const [selected, setSelected] = useState<HealthServiceId>("aca");
   const services = en ? healthServicesEn : healthServices;
+  const quote = quoteCopy[locale];
   const choice = services.find(service => service.id === selected)!;
 
   return <section id="compare" className={c.section} aria-labelledby="compare-heading" data-component="alleanza-compare-placeholder">
@@ -50,13 +52,16 @@ export function AlleanzaComparePlaceholder({ locale = "es" }: { locale?: "es" | 
           <div><span>{en ? "YOUR STARTING POINT" : "TU PUNTO DE PARTIDA"}</span><strong>{choice.title}</strong></div>
           <a href={`#coverage-${selected}`} aria-label={`${en ? "Explore" : "Explorar"}: ${choice.title}`}>{en ? "Explore" : "Explorar"}<ArrowRight size={20} aria-hidden="true" /></a>
         </div>
+        {selected === "aca" && <div className={c.quote}>
+          <a href={quoteUrl("health_hero")} target="_blank" rel="noopener noreferrer" data-cta="health_quote_online" data-product-line="health">{quote.label}<ArrowUpRight size={18} aria-hidden="true" /><span className="sr-only"> {quote.newTab}</span></a>
+          <p>{quote.note}</p>
+        </div>}
         <ul className={c.assurances}>
           <li><Check size={14} aria-hidden="true" />{en ? "At your pace" : "A tu ritmo"}</li>
           <li><Check size={14} aria-hidden="true" />{en ? "No obligation" : "Sin compromiso"}</li>
           <li><Check size={14} aria-hidden="true" />{en ? "English & Spanish" : "En español"}</li>
         </ul>
         <a className={c.advisor} href="#contacto" data-cta="health_compare_advisor" data-product-line="health"><MessageCircle size={17} aria-hidden="true" />{en ? "Not sure where to start? Talk to an advisor." : "¿No sabes por dónde empezar? Habla con un asesor."}<ArrowUpRight size={15} aria-hidden="true" /></a>
-        <p className={c.note}>{en ? "Want prices for your household? An advisor can review them with you." : "¿Quieres ver precios para tu hogar? Un asesor puede revisarlos contigo."}</p>
       </div>
       <div className={c.visual}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
