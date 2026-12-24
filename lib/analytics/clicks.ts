@@ -1,9 +1,13 @@
-import { trackCtaClick, trackPhoneClick, trackWhatsAppClick, type ProductLine } from "./index";
+import { quoteUrl } from "@/lib/config/quote";
+import { trackCtaClick, trackHealthSherpaClick, trackPhoneClick, trackWhatsAppClick, type ProductLine } from "./index";
 
 /**
  * One delegated listener instead of handlers on every link:
  *  - any `tel:` link → phone_click; any WhatsApp link → whatsapp_click;
+ *  - the agreed HealthSherpa quote link (that exact URL, no other outbound link) → healthsherpa_click,
+ *    instead of cta_click so one click is one event;
  *  - links marked `data-cta="<name>"` → cta_click (optionally `data-product-line`).
+ * Nothing here cancels or delays the click, so navigation never waits for analytics.
  * Location comes from the nearest `data-cta-location`, else the enclosing header/footer or
  * section id. Only clicks on visible links count: no hover, scroll, gallery movement or plain
  * buttons. Links inside aria-hidden content (the homepage's inactive gallery cards, where a click
@@ -26,7 +30,9 @@ function handleClick(event: MouseEvent) {
   if (href.startsWith("tel:")) return trackPhoneClick(location);
   if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(href)) return trackWhatsAppClick(location);
   const name = link.dataset.cta;
-  if (name) trackCtaClick({ cta_name: name, cta_location: location, product_line: link.dataset.productLine as ProductLine | undefined });
+  const product_line = link.dataset.productLine as ProductLine | undefined;
+  if (href === quoteUrl) return trackHealthSherpaClick({ cta_name: name, cta_location: location, product_line });
+  if (name) trackCtaClick({ cta_name: name, cta_location: location, product_line });
 }
 
 export function installClickTracking() {

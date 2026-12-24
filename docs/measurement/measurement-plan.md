@@ -80,6 +80,7 @@ Other Enhanced measurement events that would duplicate the site's own events are
 | `form_error` | failed submit | `form_type`, `error_category` | live |
 | `phone_click` | any `tel:` link | `cta_location` | live |
 | `whatsapp_click` | any `wa.me` link | `cta_location` | live |
+| `healthsherpa_click` | the agreed HealthSherpa quote link only; replaces `cta_click` there ([details](healthsherpa-click.md)) | `cta_name`, `cta_location`, `product_line` | in code; GTM tag not published |
 | `quote_start` / `quote_complete` / `agent_handoff` | — | `product_line` | defined, not wired (no quote tool / hand-off exists) |
 | `qualify_lead`, `working_lead`, `disqualify_lead`, `close_convert_lead`, `close_unconvert_lead` | — | — | future, server/offline only; never from the browser |
 

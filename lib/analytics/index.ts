@@ -14,7 +14,7 @@ export type Language = "es" | "en";
 export type ErrorCategory = "validation" | "rate_limited" | "unavailable" | "server" | "network";
 
 /** Events that fire today. */
-export type LiveEvent = "page_view" | "cta_click" | "form_start" | "generate_lead" | "form_error" | "phone_click" | "whatsapp_click";
+export type LiveEvent = "page_view" | "cta_click" | "form_start" | "generate_lead" | "form_error" | "phone_click" | "whatsapp_click" | "healthsherpa_click";
 /** Defined for the funnel but not wired to any UI yet (no quote tool or agent hand-off exists). */
 export type FutureEvent = "quote_start" | "quote_complete" | "agent_handoff";
 /**
@@ -58,7 +58,7 @@ export function pageLanguage(pathname = window.location.pathname): Language {
   return pathname.startsWith("/en/") || pathname === "/en" || pathname.startsWith("/employers") ? "en" : "es";
 }
 
-function push(event: LiveEvent | FutureEvent, params: EventParams = {}, extra: { page_referrer?: string } = {}) {
+function push(event: LiveEvent | FutureEvent, params: EventParams = {}, extra: { page_referrer?: string; page_location?: string } = {}) {
   if (!analyticsAllowed()) return;
   const entry: Record<string, unknown> = Object.fromEntries(dataLayerKeys.map((key) => [key, undefined]));
   for (const [key, validate] of Object.entries(allowedParams)) {
@@ -110,6 +110,14 @@ export function trackPhoneClick(cta_location: string) {
 
 export function trackWhatsAppClick(cta_location: string) {
   push("whatsapp_click", { cta_location });
+}
+
+/**
+ * Click on the agreed HealthSherpa quote link. Says which button and page, never the destination URL.
+ * `page_location` drops the whole query string here (other events keep utm_*).
+ */
+export function trackHealthSherpaClick(params: { cta_name?: string; cta_location: string; product_line?: ProductLine }) {
+  push("healthsherpa_click", params, { page_location: `${window.location.origin}${safePath(window.location.pathname) ?? "/"}` });
 }
 
 export function trackFormStart(form_type: FormType, product_line?: ProductLine) {
