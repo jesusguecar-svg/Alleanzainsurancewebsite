@@ -5,7 +5,7 @@ import Image from "next/image";
 import { ArrowUpRight, MapPin, Search, ShieldCheck } from "lucide-react";
 import { useMemo, useState } from "react";
 import { agents } from "@/lib/content/agents";
-import s from "./coverage-map.module.css";
+import s from "./health.module.css";
 
 export function AgentSearch({ city, locale = "es", addressLine, localityLine, mapUrl }: { city?: string | null; locale?: "es" | "en"; addressLine?: string; localityLine?: string; mapUrl?: string }) {
   const [query, setQuery] = useState("");

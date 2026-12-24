@@ -20,9 +20,6 @@ function messageFor(pathname: string, english: boolean) {
   if (pathname.startsWith("/life")) {
     return "Hola, me gustaría recibir orientación sobre opciones de seguro de vida.";
   }
-  if (pathname.startsWith("/academy")) {
-    return "Hola, me gustaría recibir información sobre Alleanza Academy.";
-  }
   if (pathname.startsWith("/employers")) {
     return "Hi, I’d like information about voluntary supplemental benefits for our team.";
   }

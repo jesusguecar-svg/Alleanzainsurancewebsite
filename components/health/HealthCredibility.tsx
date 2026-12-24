@@ -1,7 +1,24 @@
+import { BookOpen, Clock, Compass, Languages, LayoutGrid, MapPin, MessageCircle, ShieldCheck, Star, Users, type LucideIcon } from "lucide-react";
 import { credibilityContent, type CredibilityFact } from "@/lib/content/health-credibility";
 import { verifiedGoogleSummary, type GoogleReviews } from "@/lib/google-reviews";
 import p from "./platform.module.css";
 import c from "./credibility.module.css";
+
+const factIcons: Record<string, LucideIcon> = {
+  network: Users,
+  google: Star,
+  categories: LayoutGrid,
+  founded: MapPin,
+  bbb: ShieldCheck,
+  service: Clock,
+};
+
+const benefitIcons: Record<string, LucideIcon> = {
+  explore: Compass,
+  human: MessageCircle,
+  informed: BookOpen,
+  language: Languages,
+};
 
 export function HealthCredibility({ locale = "es", reviews }: { locale?: "es" | "en"; reviews: GoogleReviews | null }) {
   const en = locale === "en";
@@ -21,13 +38,25 @@ export function HealthCredibility({ locale = "es", reviews }: { locale?: "es" | 
   }
 
   return <section id="credibilidad" className={`${p.section} ${c.credibility}`} aria-labelledby="credibility-heading" data-component="health-credibility">
-    <h2 id="credibility-heading" className={p.title}>{en ? "Who you’ll be talking to" : "Con quién vas a hablar"}</h2>
-    <p className={p.lead}>{copy.description}</p>
-    <dl className={c.facts}>
-      {facts.map(fact => <div className={c.fact} key={fact.id}>
-        <dt>{fact.label}<small>{fact.note}</small></dt>
-        <dd>{fact.href ? <a href={fact.href} aria-label={fact.linkLabel} {...(fact.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{fact.value}</a> : fact.value}</dd>
-      </div>)}
+    <div className={c.intro}>
+      <h2 id="credibility-heading">{copy.headlineLead} <em>{copy.headlineEmphasis}</em></h2>
+      <p className={c.description}>{copy.description}</p>
+    </div>
+    <dl className={c.metrics}>
+      {facts.map(fact => {
+        const Icon = factIcons[fact.id] ?? ShieldCheck;
+        return <div className={c.metric} key={fact.id}>
+          <span className={c.mark} aria-hidden="true"><Icon size={18} strokeWidth={1.75} /></span>
+          <dt className={c.label}>{fact.label}<small className={c.note}>{fact.note}</small></dt>
+          <dd className={c.value}>{fact.href ? <a href={fact.href} aria-label={fact.linkLabel} {...(fact.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{fact.value}</a> : fact.value}</dd>
+        </div>;
+      })}
     </dl>
+    <ul className={c.benefits}>
+      {copy.benefits.map(benefit => {
+        const Icon = benefitIcons[benefit.id] ?? Compass;
+        return <li key={benefit.id}><span className={c.benefitMark} aria-hidden="true"><Icon size={16} strokeWidth={1.75} /></span><h3>{benefit.title}</h3><p>{benefit.text}</p></li>;
+      })}
+    </ul>
   </section>;
 }

@@ -1,14 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { academyConsentText, consentForContact, workConsentText } from "@/lib/content/contact";
-import { academyPage } from "@/lib/content/academy-page";
+import { consentForContact, workConsentText } from "@/lib/content/contact";
 import { employersPage } from "@/lib/content/employers-page";
 import { lifePage } from "@/lib/content/life-page";
 import { offeredProducts } from "@/lib/content/products";
 import type { SpokePage } from "@/lib/content/spoke-types";
 import { workPage } from "@/lib/content/work-page";
 
-const pages: SpokePage<string>[] = [lifePage, academyPage, workPage, employersPage];
+const pages: SpokePage<string>[] = [lifePage, workPage, employersPage];
 const offeredIds = new Set(offeredProducts.map((product) => product.id));
 const napLiteral = /Midcourt|75006|info@alleanzainsurance\.org|\+1\s*\(?\d{3}\)?[\s.-]*\d{3}[\s.-]*\d{4}|Lunes a viernes|Monday.Friday|\b9:00\b/;
 
@@ -76,15 +75,13 @@ test("spoke copy does not hardcode office NAP details", () => {
 test("spoke forms report the expected form type and product line", () => {
   assert.equal(lifePage.contact.formType, "contact");
   assert.equal(lifePage.contact.productLine, "life");
-  assert.equal(academyPage.contact.formType, "contact");
-  assert.equal(academyPage.contact.productLine, "academy");
   assert.equal(workPage.contact.formType, "work");
   assert.equal(workPage.contact.productLine, "work");
   assert.equal(employersPage.contact.formType, "contact");
   assert.equal(employersPage.contact.productLine, "employer");
 });
 
-test("spoke consent matches the server text and omits coverage wording on /work and /academy", () => {
+test("spoke consent matches the server text and Cynthia Villard bio is empowering without Guillermo", () => {
   for (const page of pages) {
     assert.equal(
       page.contact.consent,
@@ -97,8 +94,7 @@ test("spoke consent matches the server text and omits coverage wording on /work 
     );
   }
   assert.equal(workPage.contact.consent, workConsentText);
-  assert.equal(academyPage.contact.consent, academyConsentText);
   assert.equal(/estas coberturas/i.test(workPage.contact.consent), false);
-  assert.equal(/estas coberturas/i.test(academyPage.contact.consent), false);
   assert.equal(workPage.leadership.portrait?.src, "/agents/cynthia-villard.jpg");
+  assert.equal(/Guillermo/i.test(JSON.stringify(workPage.leadership)), false);
 });

@@ -1,3 +1,4 @@
+import { academyUrl } from "@/lib/config/contact";
 import { workConsentText } from "./contact";
 import type { SpokeCrossLink, SpokeLeadership, SpokePage } from "./spoke-types";
 
@@ -67,21 +68,21 @@ export const workPage: SpokePage<WorkProfileId> & { leadership: SpokeLeadership;
   },
   leadership: {
     id: "liderazgo",
-    heading: "Quién crece en este equipo",
+    heading: "Tu futuro no tiene techo cuando decides construirlo",
     portrait: {
       src: "/agents/cynthia-villard.jpg",
       alt: "Cynthia Villard, Directora de Agencia Villard",
     },
     paragraphs: [
-      "Desde 2019, Guillermo y yo acompañamos a familias desde Carrollton, Texas. Para mí, este trabajo consiste en escuchar antes de hablar y explicar una póliza hasta que se entienda.",
-      "Por eso no busco discursos perfectos. Busco personas que cumplan su palabra, que se preparen antes de cada cita y que traten a cada familia con respeto, compre o no compre.",
-      "Tampoco voy a decirte que es fácil. Hay que estudiar, obtener una licencia, escuchar muchas veces que no y volver al día siguiente con la misma disciplina. Si quieres construir algo propio y aceptas que te guíen, aquí vas a encontrar estructura y un equipo que responde.",
+      "Desde 2019 lidero Agencia Villard desde Carrollton, Texas, con una convicción clara: cuando te preparas con disciplina y sirves con integridad, puedes transformar tu carrera y al mismo tiempo proteger el futuro de cientos de familias.",
+      "Aquí no te medimos por de dónde vienes, sino por la determinación con la que trabajas hoy. Busco personas valientes, con visión y hambre de superación, que quieran dejar de esperar permiso para crecer y estén listas para adueñarse de su tiempo, su desarrollo y su liderazgo.",
+      "Esta carrera exige carácter, estudio y constancia — pero nunca caminas a solas. Si traes compromiso real y ganas de liderar con ejemplo, en Agencia Villard tienes la estructura, la mentoría directa y un equipo que te impulsa a llegar más lejos de lo que hoy imaginas.",
     ],
     qualities: [
-      { title: "Disciplina", text: "Organizas tu agenda y estudias aunque nadie te lo recuerde." },
-      { title: "Compromiso", text: "Cumples tu palabra y das seguimiento a cada conversación." },
-      { title: "Vocación de servicio", text: "Te importa que la familia entienda lo que firma, aunque eso tome otra conversación." },
-      { title: "Ganas de aprender", text: "Pides ayuda, recibes correcciones y las pones en práctica." },
+      { title: "Determinación", text: "Tomas responsabilidad total por tu agenda, tus metas y tu crecimiento diario." },
+      { title: "Liderazgo con ejemplo", text: "Cumples tu palabra, mantienes tus estándares altos e inspiras a quienes te rodean." },
+      { title: "Propósito real", text: "Te sientas frente a cada familia con empatía y claridad para proteger lo que más aman." },
+      { title: "Mentalidad de crecimiento", text: "Estudias, pides retroalimentación y conviertes cada reto en experiencia que te fortalece." },
     ],
     signature: { name: "Cynthia Villard", role: "Directora de Agencia Villard · Globe Life Family Heritage Division" },
   },
@@ -161,7 +162,7 @@ export const workPage: SpokePage<WorkProfileId> & { leadership: SpokeLeadership;
         description: "Primero entiendes la póliza. Después aprendes a explicarla con palabras sencillas y sin ocultar sus límites.",
         details: ["Preparación para la licencia estatal", "Coberturas, exclusiones y períodos de espera", "Práctica de conversación y seguimiento"],
         note: "El estado aprueba la licencia. La preparación no garantiza el resultado del examen.",
-        link: { kind: "link", label: "Conocer Alleanza Academy", href: "/academy", variant: "text", cta: "work_support_academy" },
+        link: { kind: "link", label: "Conocer Alleanza Academy", href: academyUrl, external: true, variant: "text", cta: "work_support_academy" },
       },
       {
         id: "portafolio",
@@ -295,7 +296,7 @@ export const workPage: SpokePage<WorkProfileId> & { leadership: SpokeLeadership;
   crossLink: {
     heading: "¿Aún no tienes licencia?",
     text: "Conoce los requisitos generales y las rutas de preparación de Alleanza Academy. Puedes informarte antes de postularte.",
-    cta: { kind: "link", label: "Ver Alleanza Academy", href: "/academy", variant: "secondary", cta: "work_crosslink_academy" },
+    cta: { kind: "link", label: "Ver Alleanza Academy", href: academyUrl, external: true, variant: "secondary", cta: "work_crosslink_academy" },
   },
   finalCta: {
     heading: "Si te importa la gente y quieres trabajar en serio, conversemos",

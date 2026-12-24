@@ -1,123 +1,22 @@
-/* Open Enrollment notice: a compact navy band between the header and the hero. */
-.notice {
-  background: var(--navy);
-  color: #fff;
+/* Open Enrollment notice: sits between the header and the hero, in the hero's navy so the two read as one. */
+.notice{--gold:#04c0fe;position:relative;z-index:5;background:#061431;color:var(--alleanza-white);border-bottom:1px solid #dceef21f}
+.inner{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"copy actions" "note actions";align-items:center;column-gap:32px;max-width:1420px;margin:0 auto;padding:22px 6%}
+.copy{grid-area:copy;min-width:0;max-width:720px}
+.message{margin:6px 0 0!important;font:400 clamp(20px,1.9vw,28px)/1.25 var(--alleanza-serif);letter-spacing:-.02em;color:var(--alleanza-white);text-wrap:balance}
+.note{grid-area:note;max-width:720px;margin:8px 0 0!important;font-size:12px;line-height:1.6;color:#dceef2c2}
+.actions{grid-area:actions;display:flex;align-items:center;gap:10px}
+.advisor{text-decoration:none;white-space:nowrap}
+.direct{justify-content:center;text-decoration:none;white-space:nowrap;min-height:48px}
+.number{margin-left:2px}
+.notice a:focus-visible{outline:2px solid var(--alleanza-blue-soft);outline-offset:4px}
+@media(max-width:1100px){.number{display:none}}
+/* Tablets and phones: deadline, then the three contact options, then the fine print. */
+@media(max-width:900px){.inner{grid-template-columns:1fr;grid-template-areas:"copy" "actions" "note";row-gap:14px}.note{margin:0!important}}
+@media(max-width:767px){
+  .inner{padding:16px 16px 18px}
+  .message{font-size:20px;line-height:1.25}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .advisor{grid-column:1 / -1;min-height:48px;padding:12px 16px}
+  .direct{padding:10px 12px;gap:8px;font-size:12px}
 }
-
-.inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "copy actions" "note note";
-  align-items: center;
-  column-gap: 40px;
-  row-gap: 8px;
-  max-width: calc(var(--health-max) + 2 * var(--health-pad));
-  margin: 0 auto;
-  padding: 14px var(--health-pad);
-}
-
-.copy {
-  grid-area: copy;
-  min-width: 0;
-}
-
-.label {
-  color: var(--aqua);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.message {
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-  text-wrap: pretty;
-}
-
-.note {
-  grid-area: note;
-  color: rgb(255 255 255 / 0.76);
-  font-size: 12px;
-  line-height: 1.45;
-}
-
-.actions {
-  grid-area: actions;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.advisor,
-.direct {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 8px 16px;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.advisor {
-  background: var(--cyan);
-  color: var(--navy);
-}
-
-.advisor:hover {
-  background: #fff;
-}
-
-.direct {
-  border: 1px solid rgb(255 255 255 / 0.4);
-}
-
-.direct:hover {
-  border-color: var(--cyan);
-  color: var(--cyan);
-}
-
-.notice a:focus-visible {
-  outline-color: var(--cyan);
-}
-
-@media (max-width: 1180px) {
-  .number {
-    display: none;
-  }
-}
-
-@media (max-width: 900px) {
-  .inner {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "copy" "actions" "note";
-    row-gap: 10px;
-    padding-block: 12px;
-  }
-
-  .message {
-    font-size: 16px;
-  }
-}
-
-@media (max-width: 560px) {
-  .actions {
-    display: grid;
-    grid-template-columns: auto auto auto;
-  }
-
-  .advisor,
-  .direct {
-    padding-inline: 8px;
-    font-size: 13px;
-  }
-
-  .direct svg {
-    display: none;
-  }
-}
+@media(max-width:374px){.message{font-size:18px}}

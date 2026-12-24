@@ -40,11 +40,11 @@ export const portalRoutes: PortalRoute[] = [
   },
   {
     id: "academy",
-    href: "/academy",
+    href: academyUrl,
     label: "Academia",
     title: "Academia",
     description: "Formación y recursos para crecer.",
-    external: false,
+    external: true,
     complete: true,
   },
   {

@@ -79,6 +79,6 @@ test("the notice links only to the existing form, phone line and WhatsApp, with 
   // No new form, field, script or tracking call.
   assert.doesNotMatch(source, /<form|<input|<script|dataLayer|gtag|fetch\(/);
   const page = readFileSync("components/health/HealthExperience.tsx", "utf8");
-  assert.ok(page.indexOf("<OpenEnrollmentNotice") < page.indexOf("<CinematicHealthHero"), "notice renders before the hero");
+  assert.ok(page.indexOf("<OpenEnrollmentNotice") > -1 && page.indexOf("<OpenEnrollmentNotice") < page.indexOf("<CompareSection"), "notice renders before the top compare hero");
   assert.match(page, /<CompareSection locale=\{locale\} \/>/, "comparison experience kept");
 });

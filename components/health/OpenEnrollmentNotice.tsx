@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
 import { openEnrollmentCopy, readerOpenEnrollmentPhase, type OpenEnrollmentPhase } from "@/lib/content/open-enrollment";
 import { primaryPhone } from "@/lib/config/contact";
 import { getHealthWhatsapp } from "./HealthContact";
+import c from "./cinematic-hero.module.css";
 import s from "./open-enrollment.module.css";
 
 /**
@@ -39,13 +40,13 @@ export function OpenEnrollmentNotice({ locale, serverPhase }: { locale: "es" | "
   return <section className={s.notice} aria-labelledby="oe-notice-title" data-cta-location="oe_notice">
     <div className={s.inner}>
       <div className={s.copy}>
-        <span className={s.label}>{t.label}</span>
+        <span className={c.eyebrow}>{t.label}</span>
         <p id="oe-notice-title" className={s.message}>{t.message}</p>
       </div>
       <div className={s.actions}>
-        <a className={s.advisor} href="#contacto" data-cta="health_oe_advisor" data-product-line="health">{t.advisor}</a>
-        <a className={s.direct} href={`tel:${primaryPhone.href}`} aria-label={`${t.call} ${primaryPhone.label}`}><Phone size={16} aria-hidden="true" />{t.call}<span className={s.number}>{primaryPhone.label}</span></a>
-        <a className={s.direct} href={getHealthWhatsapp(locale)} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} aria-hidden="true" />{t.whatsapp}</a>
+        <a className={`${c.primary} ${s.advisor}`} href="#contacto" data-cta="health_oe_advisor" data-product-line="health">{t.advisor}<ArrowUpRight size={17} aria-hidden="true" /></a>
+        <a className={`${c.secondary} ${s.direct}`} href={`tel:${primaryPhone.href}`} aria-label={`${t.call} ${primaryPhone.label}`}><Phone size={16} aria-hidden="true" />{t.call}<span className={s.number}>{primaryPhone.label}</span></a>
+        <a className={`${c.secondary} ${s.direct}`} href={getHealthWhatsapp(locale)} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} aria-hidden="true" />{t.whatsapp}</a>
       </div>
       <p className={s.note}>{t.note}</p>
     </div>

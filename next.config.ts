@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { academyUrl } from "./lib/config/contact";
 import legacy from "./lib/config/legacy-redirects.json";
 
 const nextConfig: NextConfig = {
@@ -21,6 +22,7 @@ const nextConfig: NextConfig = {
   images: { formats: ["image/avif", "image/webp"], qualities: [60, 75] },
   async redirects() {
     return [
+      { source: "/academy", destination: academyUrl, permanent: false },
       ...legacy.redirects.flatMap(({ source, destination }) =>
         [source, `${source}/`].map((variant) => ({ source: variant, destination, permanent: true })),
       ),

@@ -1,15 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, Instagram, Star } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
+import { instagramProfileUrl } from "@/lib/config/site";
 import { verifiedGoogleSummary, type GoogleReviews } from "@/lib/google-reviews";
-import p from "./platform.module.css";
 import s from "./review-carousel.module.css";
 
 type Locale = "es" | "en";
 
 const CARD_GAP = 16;
+
+const tones = ["#e5f2f6", "#eef1ea", "#f4efe6", "#e8eef5", "#f3e9ea"];
+
+function toneFor(name: string) {
+  const code = name.trim().toUpperCase().charCodeAt(0) || 0;
+  return tones[code % tones.length];
+}
 
 function formatChecked(iso: string | undefined, locale: Locale) {
   if (!iso) return null;
@@ -111,17 +118,19 @@ export function ReviewCarousel({ locale, reviews, reviewsUrl }: { locale: Locale
   }
 
   return (
-    <section id="opiniones" className={`${p.section} ${s.reviews}`} aria-labelledby="trust-heading">
-      <div>
-        <h2 id="trust-heading" className={p.title}>{t("Reseñas de nuestro equipo en Carrollton", "Reviews of our Carrollton team")}</h2>
+    <section id="opiniones" className={s.section} aria-labelledby="trust-heading">
+      <div className={s.wrap}>
+        <span className={s.eyebrow}>{t("EXPERIENCIAS CON NUESTRO EQUIPO", "EXPERIENCES WITH OUR TEAM")}</span>
+        <h2 id="trust-heading">{t("Reseñas de nuestro equipo en Carrollton", "Reviews of our Carrollton team")}</h2>
         <div className={s.stage}>
           <div className={s.summary}>
+            <p className={s.brand}>{t("Equipo de Carrollton", "Carrollton team")}</p>
             {summary ? (
               <>
-                <p className={s.score}>{summary.rating.toFixed(1)}</p>
-                <span className={s.starRow} role="img" aria-label={t(`${summary.rating.toFixed(1)} de 5`, `${summary.rating.toFixed(1)} out of 5`)}>
+                <span className={s.starRow} aria-label={t(`${summary.rating.toFixed(1)} de 5`, `${summary.rating.toFixed(1)} out of 5`)}>
                   <Stars rating={summary.rating} size={18} />
                 </span>
+                <p className={s.score}>{summary.rating.toFixed(1)}</p>
                 <p className={s.count}>{countLabel}</p>
                 <p className={s.note}>{note}</p>
               </>
@@ -131,6 +140,10 @@ export function ReviewCarousel({ locale, reviews, reviewsUrl }: { locale: Locale
                 {t("Ver el perfil en Google", "View the Google listing")}
               </a>
             ) : null}
+            <a className={s.instagram} href={instagramProfileUrl} target="_blank" rel="noopener noreferrer">
+              <Instagram size={16} aria-hidden="true" />
+              {t("Ver en Instagram", "View on Instagram")}
+            </a>
           </div>
           {items.length ? (
             <div className={s.rail}>
@@ -144,7 +157,7 @@ export function ReviewCarousel({ locale, reviews, reviewsUrl }: { locale: Locale
                   return (
                     <figure className={s.card} key={`${review.name}-${index}`}>
                       <figcaption className={s.who}>
-                        <span className={s.avatar} aria-hidden="true">{initial}</span>
+                        <span className={s.avatar} style={{ background: toneFor(review.name) }} aria-hidden="true">{initial}</span>
                         <span className={s.person}>
                           {href ? (
                             <a href={href} target="_blank" rel="noopener noreferrer">{review.name}</a>
@@ -155,7 +168,7 @@ export function ReviewCarousel({ locale, reviews, reviewsUrl }: { locale: Locale
                         </span>
                         <span className={s.mark} aria-hidden="true">G</span>
                       </figcaption>
-                      <span className={s.starRow} role="img" aria-label={`${review.rating} / 5`}>
+                      <span className={s.starRow} aria-label={`${review.rating} / 5`}>
                         <Stars rating={review.rating} size={14} />
                       </span>
                       <Quote text={review.text} more={t("Leer más", "Read more")} less={t("Leer menos", "Show less")} />
@@ -171,7 +184,7 @@ export function ReviewCarousel({ locale, reviews, reviewsUrl }: { locale: Locale
             <p className={s.empty}>{t("Conoce las experiencias compartidas en nuestro perfil público.", "Explore the experiences shared on our public profile.")}</p>
           )}
         </div>
-        <p className={p.legal}>{t("Opiniones públicas del perfil de Google de nuestro equipo en Carrollton, publicado con el nombre Villard Agency, de la misma propiedad que Alleanza Insurance Corp. No indican si quien escribe es asegurado o forma parte del equipo, y no garantizan resultados de una póliza.", "Public reviews from the Google listing of our Carrollton team, published under the Villard Agency name, which shares ownership with Alleanza Insurance Corp. They do not say whether the writer is a policyholder or part of the team, and they do not guarantee policy results.")}</p>
+        <p className={s.legal}>{t("Opiniones públicas del perfil de Google de nuestro equipo en Carrollton, publicado con el nombre Villard Agency, de la misma propiedad que Alleanza Insurance Corp. No indican si quien escribe es asegurado o forma parte del equipo, y no garantizan resultados de una póliza.", "Public reviews from the Google listing of our Carrollton team, published under the Villard Agency name, which shares ownership with Alleanza Insurance Corp. They do not say whether the writer is a policyholder or part of the team, and they do not guarantee policy results.")}</p>
       </div>
     </section>
   );
