@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Fragment } from "react";
 import { agents } from "@/lib/content/agents";
-import { GuideActions, GuideCards } from "./GuideLinks";
+import { GuideActions, GuideCards, GuideQuoteLink } from "./GuideLinks";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbLabel, formatGuideDate, getParentGuide, guideIndexPath, guidePath, guides, type Guide, type GuideBlock, type GuideLocale } from "@/lib/content/guides";
 import { shownRelatedOf } from "@/lib/content/guides/validate";
@@ -110,6 +110,7 @@ export function GuidePage({ guide, locale }: { guide: Guide; locale: GuideLocale
               <p className="text-navy/70">{copy.updated} <time dateTime={guide.updatedDate}>{formatGuideDate(guide.updatedDate, locale)}</time></p>
             </div>
           </div>
+          <GuideQuoteLink locale={locale} />
           <details className="mt-5 rounded-lg border border-mist px-4 lg:hidden">
             <summary className="cursor-pointer py-3 font-semibold">{contentsLabel}</summary>
             {contents}

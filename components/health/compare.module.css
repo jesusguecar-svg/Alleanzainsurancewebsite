@@ -27,6 +27,10 @@
 .exploreBar a { display:inline-flex; justify-content:center; align-items:center; gap:17px; align-self:stretch; min-height:60px; padding:15px 31px; border-radius:999px; background:#04c0fe; color:#061431; font-size:14px; font-weight:650; transition:background .2s; }
 .exploreBar a:hover { background:#39ceff; }
 .exploreBar svg { flex-shrink:0; }
+.quote { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:10px 18px; margin-top:14px; }
+.quote a { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:13px 24px; border-radius:999px; background:#fff; color:#0b315c; font-size:14px; font-weight:650; }
+.quote a:hover { background:#dceef2; }
+.section .quote p { max-width:370px; margin:0; color:#d4e5f3; font-size:12px; line-height:1.55; }
 .assurances { display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; list-style:none; padding:0; margin:17px 0 17px; color:#e0ebf4; font-size:11px; }
 .assurances li { display:flex; align-items:center; gap:5px; }
 .assurances svg { color:#b6d9f5; }
@@ -93,6 +97,7 @@
   .guide { left:55%; right:0; }
 }
 @media(max-width:540px) {
+  .quote { grid-template-columns:minmax(0,1fr); }
   .layout { padding-block:36px; }
   .brand { font-size:10px; }
   .section .copy h1 { font-size:clamp(31px,8.2vw,43px); margin-top:20px; }

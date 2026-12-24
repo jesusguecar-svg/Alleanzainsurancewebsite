@@ -1,7 +1,21 @@
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
 import { whatsappUrl } from "@/lib/config/contact";
+import { quoteCopy, quoteUrl } from "@/lib/config/quote";
 import { formatGuideDate, guidePath, type Guide, type GuideLocale } from "@/lib/content/guides";
 import { guideCopy } from "./copy";
+
+/** HealthSherpa quote link under the title. */
+export function GuideQuoteLink({ locale }: { locale: GuideLocale }) {
+  const quote = quoteCopy[locale];
+  return (
+    <div data-cta-location="guide_top" className="mt-6 rounded-lg bg-mist p-4 sm:p-5">
+      <a href={quoteUrl} target="_blank" rel="noopener noreferrer" data-cta="guide_quote_online" data-product-line="health" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-cyan px-6 py-3 text-center text-sm font-semibold text-navy hover:underline sm:w-auto">
+        {quote.label} <ArrowUpRight aria-hidden="true" size={16} /><span className="sr-only"> {quote.newTab}</span>
+      </a>
+      <p className="mt-2 text-sm leading-relaxed text-navy/75">{quote.note}</p>
+    </div>
+  );
+}
 
 export function GuideActions({ locale, index = false }: { locale: GuideLocale; index?: boolean }) {
   const copy = guideCopy[locale];

@@ -1,6 +1,6 @@
 # Measurement plan — alleanzainsurance.org
 
-Status: **live.** GTM `GTM-PP5RBPJH` Version 2 is published; GA4 key events are active; Vercel Web Analytics and Speed Insights are enabled; Search Console is linked to GA4. Whop removed (§10). No custom dimensions, no advertising features. Internal lead ID added, ledger not yet connected (§14). Last updated 29 Oct 2026.
+Status: **live.** GTM `GTM-PP5RBPJH` Version 3 is published; GA4 key events are active; Vercel Web Analytics and Speed Insights are enabled; Search Console is linked to GA4. Whop removed (§10). No custom dimensions, no advertising features. Internal lead ID added, ledger not yet connected (§14). Last updated 29 Oct 2026.
 
 ## 1. Goal
 
@@ -22,7 +22,7 @@ session → generate_lead → working_lead → qualify_lead → quote_start/quot
 | Item | Value | Status |
 |---|---|---|
 | GA4 Measurement ID | `G-GKHH8TDY77` | Configured inside GTM only (not in code) |
-| GTM container | `GTM-PP5RBPJH` (account: Alleanza Insurance Corp) | Loaded by code in production after analytics consent; **Version 2 published** |
+| GTM container | `GTM-PP5RBPJH` (account: Alleanza Insurance Corp) | Loaded by code in production after analytics consent; **Version 3 published** (adds `healthsherpa_click`) |
 | Search Console | Domain property `alleanzainsurance.org`; sitemap `https://alleanzainsurance.org/sitemap.xml` accepted | **Linked to GA4** |
 | Internal lead ID / ledger | `LD-XXXXX-XXXXX`; `LEAD_ID_SECRET`, `LEAD_LEDGER_ENDPOINT`, `LEAD_LEDGER_WEBHOOK_SECRET`, `LEAD_LEDGER_CAMPAIGN_IDS`, `LEAD_LEDGER_SOURCE_IDS` | ID in lead emails; **connected in production** (Phase 1A passed 2026-11-01) ([lead-ledger.md](lead-ledger.md)) |
 | Vercel Web Analytics / Speed Insights | `@vercel/analytics`, `@vercel/speed-insights` | Installed in code; **enabled** in the Vercel project |
@@ -80,6 +80,7 @@ Other Enhanced measurement events that would duplicate the site's own events are
 | `form_error` | failed submit | `form_type`, `error_category` | live |
 | `phone_click` | any `tel:` link | `cta_location` | live |
 | `whatsapp_click` | any `wa.me` link | `cta_location` | live |
+| `healthsherpa_click` | the agreed HealthSherpa quote link only (`lib/config/quote.ts`); replaces `cta_click` there. Never sends the destination URL; `page_location` has no query string. Keep GA4 Outbound clicks off or it counts twice | `cta_name`, `cta_location`, `product_line` | GTM tag published in Version 3 ("HealthSherpa click"); fires once the site code is deployed |
 | `quote_start` / `quote_complete` / `agent_handoff` | — | `product_line` | defined, not wired (no quote tool / hand-off exists) |
 | `qualify_lead`, `working_lead`, `disqualify_lead`, `close_convert_lead`, `close_unconvert_lead` | — | — | future, server/offline only; never from the browser |
 
@@ -111,7 +112,8 @@ Name, email, phone, SSN/ITIN, date of birth, address, ZIP tied to a person, inco
 | Page | `cta_name` (location) |
 |---|---|
 | Home gallery | `home_health`, `home_life`, `home_employers`, `home_academy`, `home_work` (`home_gallery_card`, `home_gallery_cta`). P&C ("Próximamente") not tracked. Rotating/selecting cards is not tracked. |
-| /health, /en/health | `health_oe_advisor` (Open Enrollment notice above the hero; its phone and WhatsApp links report `cta_location=oe_notice`), `health_header_compare`, `health_hero_compare`, `health_compare_options`, `health_talk_advisor`, `health_path_explore`, `health_path_advisor`, `health_factor_compare`, `health_compare_advisor` + form, phone, WhatsApp |
+| /health, /en/health | `health_oe_advisor` (Open Enrollment notice above the hero; its phone and WhatsApp links report `cta_location=oe_notice`), `health_quote_online` (HealthSherpa quote link, `section_compare`), `health_header_compare`, `health_hero_compare`, `health_compare_options`, `health_talk_advisor`, `health_path_explore`, `health_path_advisor`, `health_factor_compare`, `health_compare_advisor` + form, phone, WhatsApp |
+| Guides | `guide_quote_online` (HealthSherpa quote link under the title, `guide_top`) |
 | /contacto | form, phone, WhatsApp, `header_cta` |
 | /life | `life_talk_advisor`, `header_cta`, form |
 | /employers | `employers_explore_benefits`, `header_cta`, form (`form_type=contact`, `product_line=employer`) |
