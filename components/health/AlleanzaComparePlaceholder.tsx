@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, ArrowUpRight, BadgePercent, Check, ChevronRight, Eye, Heart, MessageCircle, Plus, ShieldCheck, Sun } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgePercent, Check, CircleDollarSign, Eye, Heart, MessageCircle, Pill, Plus, ShieldCheck, Stethoscope, Wallet } from "lucide-react";
 import { healthServices, healthServicesEn, type HealthServiceId } from "@/lib/content/health";
 import c from "./compare.module.css";
 import { responsiveImg } from "@/lib/responsive-image";
@@ -14,12 +14,13 @@ const options = [
   { id: "discount", es: "Plan de Descuento", en: "Discount Plan", icon: BadgePercent },
 ] as const;
 
-const illustrativePlans = [
-  { name: "ambetter.", tierEs: "Plata", tierEn: "Silver", price: 30, brand: "ambetter" },
-  { name: "Oscar", tierEs: "Bronce", tierEn: "Bronze", price: 42, brand: "oscar" },
-  { name: "Community Health Choice", tierEs: "Plata", tierEn: "Silver", price: 68, brand: "community" },
-  { name: "UnitedHealthcare", tierEs: "Plata", tierEn: "Silver", price: 85, brand: "united" },
-  { name: "cigna", tierEs: "Oro", tierEn: "Gold", price: 129, brand: "cigna" },
+/** What an advisor compares. No prices, plans or insurer names: real ones depend on the ZIP and household. */
+const comparisonPoints = [
+  { es: "Tu pago mensual", en: "Your monthly payment", detailEs: "Con la ayuda que te corresponda", detailEn: "With any savings you qualify for", icon: Wallet },
+  { es: "Tus médicos", en: "Your doctors", detailEs: "Si están en la red del plan", detailEn: "Whether they are in network", icon: Stethoscope },
+  { es: "Tus medicamentos", en: "Your prescriptions", detailEs: "Cómo los cubre cada plan", detailEn: "How each plan covers them", icon: Pill },
+  { es: "Tu deducible", en: "Your deductible", detailEs: "Lo que pagas antes del plan", detailEn: "What you pay before the plan does", icon: ShieldCheck },
+  { es: "Tu gasto máximo", en: "Your yearly maximum", detailEs: "El tope por servicios cubiertos", detailEn: "The cap for covered care", icon: CircleDollarSign },
 ] as const;
 
 // Local coverage-guide navigation. Replace this boundary when the live quoter is ready.
@@ -55,7 +56,7 @@ export function AlleanzaComparePlaceholder({ locale = "es" }: { locale?: "es" | 
           <li><Check size={14} aria-hidden="true" />{en ? "English & Spanish" : "En español"}</li>
         </ul>
         <a className={c.advisor} href="#contacto" data-cta="health_compare_advisor" data-product-line="health"><MessageCircle size={17} aria-hidden="true" />{en ? "Not sure where to start? Talk to an advisor." : "¿No sabes por dónde empezar? Habla con un asesor."}<ArrowUpRight size={15} aria-hidden="true" /></a>
-        <p className={c.note}>{en ? "Explore our coverage guide. Personalized online quotes are coming soon." : "Explora nuestra guía de coberturas. Las cotizaciones personalizadas en línea estarán disponibles próximamente."}</p>
+        <p className={c.note}>{en ? "Want prices for your household? An advisor can review them with you." : "¿Quieres ver precios para tu hogar? Un asesor puede revisarlos contigo."}</p>
       </div>
       <div className={c.visual}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -67,15 +68,12 @@ export function AlleanzaComparePlaceholder({ locale = "es" }: { locale?: "es" | 
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/alleanza/logo-primary-horizontal.svg" alt="Alleanza Health & Life Insurance" width="160" height="26" />
             </div>
-            <div className={c.deviceHeading}><span className={c.sampleBadge}>{en ? "ILLUSTRATIVE PRICES · NOT REAL QUOTES" : "PRECIOS ILUSTRATIVOS · NO SON COTIZACIONES REALES"}</span><strong>{en ? "Health plans for you" : "Planes de salud para ti"}</strong><span>{en ? "5 visual examples" : "5 ejemplos visuales"}</span></div>
-            <div className={c.planOptions}>{illustrativePlans.map(plan => <div key={plan.brand} className={c.planOption}>
-              {plan.brand === "community" && <Sun className={c.communityMark} size={22} strokeWidth={2.6} aria-hidden="true" />}
-              <span className={`${c.planWordmark} ${c[plan.brand]}`}>{plan.name}</span>
-              <span className={c.planPrice}><strong>${plan.price}</strong><span>{en ? "/mo" : "/mes"}</span></span>
-              <ChevronRight size={13} aria-hidden="true" />
-              <small>{en ? plan.tierEn : plan.tierEs}</small>
-            </div>)}</div>
-            <p className={c.deviceLegal}>{en ? "Design examples only. These are not available offers or actual quotes. Rates and eligibility vary by location and situation." : "Ejemplos de diseño. No son ofertas disponibles ni cotizaciones reales. Los precios y la elegibilidad varían según ubicación y situación."}</p>
+            <div className={c.deviceHeading}><strong>{en ? "What we compare with you" : "Lo que comparamos contigo"}</strong></div>
+            <ul className={c.points}>{comparisonPoints.map(({ es, en: labelEn, detailEs, detailEn, icon: Icon }) => <li key={es}>
+              <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
+              <span><strong>{en ? labelEn : es}</strong><small>{en ? detailEn : detailEs}</small></span>
+            </li>)}</ul>
+            <p className={c.deviceLegal}>{en ? "Prices and eligibility depend on your ZIP code, household and income." : "Los precios y la elegibilidad dependen de tu código postal, hogar e ingresos."}</p>
           </div>
         </div>
         <div className={c.guide}>

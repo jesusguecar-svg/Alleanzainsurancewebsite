@@ -352,3 +352,24 @@ test("/en/contact records English language in the ledger and returns English val
   assert.equal(ledger[0].body.language, "en");
   assert.equal(ledger[0].body.product_line, "health");
 });
+
+test("health: name, phone and ZIP are enough; the ZIP sets the state and stays out of the ledger", async () => {
+  const short: Record<string, unknown> = healthBody({ zip: "75006" });
+  delete short.email;
+  delete short.state;
+  assert.equal((await health.POST(post("/api/health/contact", short))).status, 200);
+  await settle();
+  assert.match(emails[0].text, /Correo: No indicado\nTeléfono: .*\nCódigo postal: 75006\nEstado: Texas/);
+  assert.equal((emails[0] as unknown as { reply_to?: string }).reply_to, undefined);
+  assert.equal(ledger[0].body.state, "TX");
+  assert.ok(!JSON.stringify(ledger[0].body).includes("75006"));
+});
+
+test("health: a bad email or an unknown ZIP is rejected; the ZIP wins over a sent state", async () => {
+  for (const extra of [{ email: "bad" }, { zip: "7500" }, { zip: "00000" }, { zip: "20001" }]) {
+    assert.equal((await health.POST(post("/api/health/contact", healthBody(extra)))).status, 422, JSON.stringify(extra));
+  }
+  assert.equal(emails.length, 0);
+  assert.equal((await health.POST(post("/api/health/contact", healthBody({ state: "48", zip: "33101" })))).status, 200);
+  assert.match(emails[0].text, /Estado: Florida/);
+});

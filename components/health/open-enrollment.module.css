@@ -20,3 +20,4 @@
   .direct{padding:10px 12px;gap:8px;font-size:12px}
 }
 @media(max-width:374px){.message{font-size:18px}}
+.home{scroll-snap-align:start}

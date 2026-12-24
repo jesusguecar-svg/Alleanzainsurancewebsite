@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import { HomeDirectory } from "@/components/home/HomeDirectory";
 import PortalHub from "@/components/PortalHub";
+import { OpenEnrollmentNotice } from "@/components/health/OpenEnrollmentNotice";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { serverOpenEnrollmentPhase } from "@/lib/content/open-enrollment";
 import { defaultOgImage, organizationSchema, websiteSchema } from "@/lib/seo/schema";
+
+/** Keeps the enrollment notice current without a deploy; the browser corrects the reader's own date. */
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Alleanza Insurance Corp. | Salud, vida, academia y carrera",
@@ -26,7 +31,7 @@ export default function Page() {
     <>
       <JsonLd data={organizationSchema()} />
       <JsonLd data={websiteSchema()} />
-      <PortalHub><HomeDirectory /></PortalHub>
+      <PortalHub notice={<OpenEnrollmentNotice locale="es" serverPhase={serverOpenEnrollmentPhase()} placement="home" />}><HomeDirectory /></PortalHub>
     </>
   );
 }

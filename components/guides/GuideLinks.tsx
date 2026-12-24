@@ -1,5 +1,5 @@
-import { ArrowRight, MessageCircle } from "lucide-react";
-import { whatsappUrl } from "@/lib/config/contact";
+import { ArrowRight, MessageCircle, Phone } from "lucide-react";
+import { primaryPhone, whatsappUrl } from "@/lib/config/contact";
 import { formatGuideDate, guidePath, type Guide, type GuideLocale } from "@/lib/content/guides";
 import { guideCopy } from "./copy";
 
@@ -16,6 +16,28 @@ export function GuideActions({ locale, index = false }: { locale: GuideLocale; i
         <span className="sr-only"> {copy.newTab}</span>
       </a>
     </div>
+  );
+}
+
+/** Contact options right under the title: most readers leave before the first in-article CTA. */
+export function GuideQuickContact({ locale }: { locale: GuideLocale }) {
+  const copy = guideCopy[locale];
+  const button = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-4 py-3 text-center text-sm font-semibold hover:underline";
+  return (
+    <aside data-cta-location="guide_top" aria-label={copy.quickContact} className="mt-6 rounded-lg bg-mist p-4 sm:p-5">
+      <p className="font-semibold">{copy.quickContact}</p>
+      <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3">
+        <a href={whatsappUrl(copy.whatsappMessage)} target="_blank" rel="noopener noreferrer" className={`${button} bg-[#15803d] text-white`}>
+          <MessageCircle aria-hidden="true" size={16} /> WhatsApp<span className="sr-only"> {copy.newTab}</span>
+        </a>
+        <a href={`tel:${primaryPhone.href}`} aria-label={`${copy.call} ${primaryPhone.label}`} className={`${button} border border-navy/25 bg-white text-navy`}>
+          <Phone aria-hidden="true" size={16} /> {copy.call}<span className="hidden sm:inline">{primaryPhone.label}</span>
+        </a>
+        <a href="#contacto" data-cta="guide_top_callback" data-product-line="health" className={`${button} col-span-2 bg-cyan text-navy`}>
+          {copy.callback} <ArrowRight aria-hidden="true" size={16} />
+        </a>
+      </div>
+    </aside>
   );
 }
 

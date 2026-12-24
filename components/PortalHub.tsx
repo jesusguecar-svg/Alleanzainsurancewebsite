@@ -64,7 +64,7 @@ function MagneticLink({ href, label, external, track }: { href: string; label: s
   return <span className="gallery-magnetic-zone" onPointerMove={(event) => { const box = event.currentTarget.getBoundingClientRect(); x.set(Math.max(-13, Math.min(13, (event.clientX - box.left - box.width / 2) * .22))); y.set(Math.max(-9, Math.min(9, (event.clientY - box.top - box.height / 2) * .22))); }} onPointerLeave={() => { x.set(0); y.set(0); }}><motion.a href={href} data-cta={track?.cta} data-product-line={track?.line} data-cta-location="home_gallery_cta" style={{ x: springX, y: springY }} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{label}</motion.a></span>;
 }
 
-export default function PortalHub({ children }: { children?: ReactNode }) {
+export default function PortalHub({ children, notice }: { children?: ReactNode; notice?: ReactNode }) {
   const [active, setActive] = useState(0);
   const dragging = useRef(false);
   const [intro, setIntro] = useState(true);
@@ -136,6 +136,8 @@ export default function PortalHub({ children }: { children?: ReactNode }) {
   return (
     <main className={`gallery-home ${intro ? "is-loading" : ""}`}>
       <AnimatePresence>{intro && <motion.div className="gallery-intro" role="status" aria-label="Cargando sitio de Alleanza" initial={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.12 }} transition={{ duration: .75, ease: [.76,0,.24,1] }}><motion.div className="gallery-intro-ring" initial={{ rotate: -110, scale: .72 }} animate={{ rotate: 250, scale: 1 }} transition={{ duration: 1.65, ease: [.16,1,.3,1] }}><i/><i/><i/><i/><i/></motion.div><motion.div initial={{ opacity: 0, filter: "blur(8px)" }} animate={{ opacity: 1, filter: "blur(0px)" }} transition={{ delay: .25 }}><Logo width={190}/><span>PROTECCIÓN EN MOVIMIENTO</span></motion.div></motion.div>}</AnimatePresence>
+      {notice}
+      <div className="gallery-shell">
       <header className="gallery-header">
         <a href="/" aria-label="Alleanza — inicio"><Logo width={160} /></a>
         <h1><a href="#galeria">Alleanza Insurance Corp.</a> te ayuda a proteger lo que estás construyendo.</h1>
@@ -199,6 +201,7 @@ export default function PortalHub({ children }: { children?: ReactNode }) {
         </nav>
       </section>
       {children}
+      </div>
     </main>
   );
 }

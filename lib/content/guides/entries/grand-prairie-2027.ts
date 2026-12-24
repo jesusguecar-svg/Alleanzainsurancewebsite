@@ -11,7 +11,7 @@ const guide: Guide = {
   "es": {
     "slug": "seguro-medico-grand-prairie-2027",
     "title": "Seguro médico Obamacare en Grand Prairie 2027: tres condados",
-    "description": "Grand Prairie abarca los condados de Dallas, Tarrant y Ellis. Los planes del Marketplace 2027 cambian según tu código postal y condado.",
+    "description": "Grand Prairie abarca tres condados y tus planes 2027 cambian según tu dirección. Revisa los tuyos e inscríbete a más tardar el 31 de enero.",
     "h1": "Seguro médico Obamacare en Grand Prairie para 2027",
     "breadcrumbLabel": "Grand Prairie",
     "summary": "Grand Prairie abarca los condados de Dallas, Tarrant y Ellis, y las opciones del Marketplace (Obamacare) para 2027 dependen del condado de tu domicilio. Las aseguradoras, los planes y los precios cambian según tu código postal y tu condado, así que revísalos en la vista previa oficial de CuidadoDeSalud.gov o HealthCare.gov. Si eliges plan a más tardar el 31 de enero y pagas la primera prima, la cobertura empieza el 1 de febrero de 2027.",
@@ -217,7 +217,7 @@ const guide: Guide = {
   "en": {
     "slug": "grand-prairie-health-insurance-2027",
     "title": "Grand Prairie Obamacare 2027: Plans in Three Counties",
-    "description": "Grand Prairie spans Dallas, Tarrant and Ellis counties. 2027 Marketplace plans vary by ZIP code and county; here is how to check yours.",
+    "description": "Grand Prairie spans three counties, and 2027 plans change with your address. See how to check yours and enroll by January 31.",
     "h1": "Obamacare health insurance in Grand Prairie for 2027",
     "breadcrumbLabel": "Grand Prairie",
     "summary": "Grand Prairie spans Dallas, Tarrant and Ellis counties, and 2027 Marketplace (Obamacare) options depend on which county your address is in. Insurers, plans and prices vary by ZIP code and county, so check them in the official HealthCare.gov preview. If you choose a plan by January 31 and pay the first premium, coverage starts February 1, 2027.",

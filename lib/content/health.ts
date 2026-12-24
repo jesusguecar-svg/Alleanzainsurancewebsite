@@ -1,4 +1,5 @@
 import { leadInbox, officeAddressLines } from "@/lib/config/contact";
+import { stateForZip } from "./zip-state";
 
 export const healthEmail = leadInbox;
 
@@ -72,21 +73,26 @@ export const hiddenMedicareService = {
 } as const;
 
 export type HealthServiceId = typeof healthServices[number]["id"];
-export type HealthLead = { name: string; email: string; phone: string; state: string; service: string; consent: boolean; locale: "es" | "en"; company_fax_hp?: string };
+/** `email` is empty when the visitor leaves it out. `zip` is empty only for pages cached before the form asked for it. */
+export type HealthLead = { name: string; email: string; phone: string; zip: string; state: string; service: string; consent: boolean; locale: "es" | "en"; company_fax_hp?: string };
 
 export function validateHealthLead(value: unknown): { lead?: HealthLead; error?: string } {
   if (!value || typeof value !== "object" || Array.isArray(value)) return { error: "Revisa los datos de tu solicitud." };
   const v = value as Record<string, unknown>;
   const locale: "es" | "en" = v.locale === "en" ? "en" : "es";
   const message = (es: string, en: string) => locale === "en" ? en : es;
-  for (const key of ["name", "email", "phone", "state", "service"]) {
-    if (typeof v[key] !== "string" || (v[key] as string).length > 180) return { error: message("Revisa los datos de tu solicitud.", "Please review your request details.") };
+  const text = { email: "", zip: "", state: "", ...v } as Record<string, unknown>;
+  for (const key of ["name", "email", "phone", "zip", "state", "service"]) {
+    if (typeof text[key] !== "string" || (text[key] as string).length > 180) return { error: message("Revisa los datos de tu solicitud.", "Please review your request details.") };
   }
-  const lead = { name: (v.name as string).trim(), email: (v.email as string).trim(), phone: (v.phone as string).trim(), state: v.state as string, service: v.service as string, consent: v.consent === true, locale };
+  const zip = (text.zip as string).trim();
+  // The ZIP decides the state. Pages cached before the ZIP field still send the state itself.
+  const state = zip ? stateForZip(zip) : (text.state as string);
+  const lead = { name: (v.name as string).trim(), email: (text.email as string).trim(), phone: (v.phone as string).trim(), zip, state: state ?? "", service: v.service as string, consent: v.consent === true, locale };
   if (lead.name.length < 2) return { error: message("Escribe tu nombre completo.", "Enter your full name.") };
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) return { error: message("Revisa tu correo electrónico.", "Check your email address.") };
+  if (lead.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) return { error: message("Revisa tu correo electrónico.", "Check your email address.") };
   if (!/^[\d\s()+.-]{7,30}$/.test(lead.phone) || lead.phone.replace(/\D/g, "").length < 7) return { error: message("Revisa tu teléfono.", "Check your phone number.") };
-  if (!/^\d{2}$/.test(lead.state)) return { error: message("Selecciona tu estado.", "Select your state.") };
+  if (!/^\d{2}$/.test(lead.state)) return { error: message("Revisa tu código postal de 5 dígitos.", "Check your 5-digit ZIP code.") };
   if (!["guidance", "review"].includes(lead.service) && !healthServices.some(s => s.id === lead.service)) return { error: message("Selecciona una cobertura.", "Select a coverage option.") };
   if (!lead.consent) return { error: message("Necesitamos tu autorización para contactarte.", "We need your permission to contact you.") };
   if (v.company_fax_hp) return { error: message("No pudimos procesar esta solicitud.", "We could not process this request.") };

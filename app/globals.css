@@ -25,6 +25,7 @@ body { margin: 0; color: var(--navy); background: #FFFFFF; overflow-x: hidden; f
 
 .gallery-home { position: relative; min-height: 100svh; overflow: hidden; background: #f8f8f6; color: #050505; isolation: isolate; touch-action: pan-y; }
 .gallery-filters { position: absolute; width: 0; height: 0; overflow: hidden; }
+.gallery-shell { position: relative; }
 .gallery-intro { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; overflow: hidden; background: #f8f8f6; }
 .gallery-intro > div:last-child { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .gallery-intro > div:last-child span { font-size: 8px; font-weight: 700; letter-spacing: .26em; }
@@ -187,7 +188,7 @@ body { margin: 0; color: var(--navy); background: #FFFFFF; overflow-x: hidden; f
 .gallery-options button.is-active{background:transparent;color:var(--navy);box-shadow:none;}
 .gallery-options button.is-active::before{width:20px;background:var(--alleanza-blue);}
 .gallery-options button:hover{transform:scale(1.08);color:var(--navy);background:transparent;}
-.gallery-edge-nav{position:absolute;z-index:65;top:calc(var(--gallery-stage-top) + var(--gallery-face-height)/2);left:50%;display:flex;width:min(100%,1680px);justify-content:space-between;translate:-50% -50%;pointer-events:none;}
+.gallery-edge-nav{position:absolute;z-index:65;top:calc(var(--gallery-stage-top) + min(25vw, 360px)/2);left:50%;display:flex;width:min(100%,1680px);justify-content:space-between;translate:-50% -50%;pointer-events:none;}
 .gallery-edge-nav button{display:grid;place-items:center;width:48px;height:48px;border:1px solid #06163324;border-radius:50%;background:#f7f8f67d;color:var(--navy);backdrop-filter:blur(8px);pointer-events:auto;transition:background .25s,border-color .25s,transform .25s;}
 .gallery-edge-nav button:hover{transform:scale(1.04);background:#f7f8f6;color:var(--navy);border-color:var(--alleanza-blue-soft);}
 .gallery-header h1{max-width:570px;text-align:center;font-family:var(--alleanza-serif);font-size:17px;font-weight:400;line-height:1.35;}
@@ -206,6 +207,8 @@ body { margin: 0; color: var(--navy); background: #FFFFFF; overflow-x: hidden; f
 .gallery-edge-nav button{width:44px;height:44px;background:#f7f8f67d;}
 .gallery-float-nav{display:none;}
 .gallery-header > p{position:fixed;z-index:70;top:20px;right:20px;display:block;}
+/* The fixed counter would sit on top of the enrollment notice. */
+section + .gallery-shell .gallery-header > p{display:none;}
 /* The page H1: visually hidden on phones, still exposed to crawlers and screen readers. */
 .gallery-header h1{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 .gallery-header h1:focus-within{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:normal;}

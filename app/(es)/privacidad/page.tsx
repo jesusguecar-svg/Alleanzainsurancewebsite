@@ -48,7 +48,7 @@ export default function Page() {
       <p>Cuando usas nuestros formularios de salud, contacto, empleadores o empleo, podemos recibir:</p>
       <ul>
         <li>Nombre, teléfono y correo electrónico. El correo es obligatorio en algunos formularios y opcional en otros.</li>
-        <li>En el formulario de salud: estado, interés de cobertura e idioma.</li>
+        <li>En el formulario de salud: código postal (con él determinamos tu estado), interés de cobertura e idioma.</li>
         <li>En los demás formularios: mensaje e interés de cobertura y, en el caso de empleadores, organización y tamaño del equipo.</li>
         <li>Tu autorización para que un agente con licencia te contacte por teléfono, mensaje de texto o correo.</li>
         <li>Datos técnicos del envío: fecha y hora, la página desde la que escribes y el origen de tu visita. También podemos procesar tu dirección IP para proteger los formularios contra abusos.</li>

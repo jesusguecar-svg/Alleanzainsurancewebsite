@@ -34,8 +34,8 @@ export async function POST(request: Request) {
   const service = lead.service === "review" ? (english ? "Existing coverage review" : "Revisión de cobertura existente") : services.find(s => s.id === lead.service)?.title ?? (english ? "General guidance" : "Orientación general");
   const attribution = (input as { attribution?: unknown }).attribution;
   const send = (record: Lead) => sendEmail({
-    from: senderFor("health")!, to: [healthEmail], replyTo: lead.email, subject: `Nueva solicitud de salud: ${service} · ${record.id}`,
-    text: `ID de lead: ${record.id}\n\nSolicitud desde Alleanza ${english ? "/en/health" : "/health"}\n\nNombre: ${lead.name}\nCorreo: ${lead.email}\nTeléfono: ${lead.phone}\nEstado: ${state.name}\nInterés: ${service}\nIdioma: ${english ? "English" : "Español"}\n\nConsentimiento: ${english ? consentTextEn : consentText}\nFecha: ${record.createdAt}\n\n${attributionEmailLines(attribution).join("\n")}`,
+    from: senderFor("health")!, to: [healthEmail], replyTo: lead.email || undefined, subject: `Nueva solicitud de salud: ${service} · ${record.id}`,
+    text: `ID de lead: ${record.id}\n\nSolicitud desde Alleanza ${english ? "/en/health" : "/health"}\n\nNombre: ${lead.name}\nCorreo: ${lead.email || "No indicado"}\nTeléfono: ${lead.phone}\nCódigo postal: ${lead.zip || "No indicado"}\nEstado: ${state.name}\nInterés: ${service}\nIdioma: ${english ? "English" : "Español"}\n\nConsentimiento: ${english ? consentTextEn : consentText}\nFecha: ${record.createdAt}\n\n${attributionEmailLines(attribution).join("\n")}`,
   });
   const { lead: record, delivered, replayed } = await deliverLeadOnce(key, send);
   if (!delivered) return NextResponse.json({ error: english ? "We could not send your request. Try again or contact us directly." : "No pudimos enviar tu solicitud. Inténtalo otra vez o contáctanos directamente." }, { status: 502 });

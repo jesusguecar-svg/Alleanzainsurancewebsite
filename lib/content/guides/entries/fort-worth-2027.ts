@@ -11,7 +11,7 @@ const guide: Guide = {
   "es": {
     "slug": "seguro-medico-fort-worth-2027",
     "title": "Seguro médico Obamacare en Fort Worth 2027: cinco condados",
-    "description": "Fort Worth abarca los condados de Tarrant, Denton, Johnson, Parker y Wise. Los planes del Marketplace 2027 cambian según tu código postal y condado.",
+    "description": "Fort Worth abarca cinco condados y tus planes 2027 cambian según tu dirección. Revisa los tuyos e inscríbete a más tardar el 31 de enero.",
     "h1": "Seguro médico Obamacare en Fort Worth para 2027",
     "breadcrumbLabel": "Fort Worth",
     "summary": "Fort Worth abarca los condados de Tarrant, Denton, Johnson, Parker y Wise, y las opciones del Marketplace (Obamacare) para 2027 dependen del condado de tu domicilio. Las aseguradoras, los planes y los precios cambian según tu código postal y tu condado, así que revísalos en la vista previa oficial de CuidadoDeSalud.gov o HealthCare.gov. Si eliges plan a más tardar el 31 de enero y pagas la primera prima, la cobertura empieza el 1 de febrero de 2027.",
@@ -232,7 +232,7 @@ const guide: Guide = {
   "en": {
     "slug": "fort-worth-health-insurance-2027",
     "title": "Fort Worth Obamacare 2027: Plans in Five Counties",
-    "description": "Fort Worth spans Tarrant, Denton, Johnson, Parker and Wise counties. 2027 Marketplace plans vary by ZIP code and county; here is how to check yours.",
+    "description": "Fort Worth spans five counties, and 2027 plans change with your address. See how to check yours and enroll by January 31.",
     "h1": "Obamacare health insurance in Fort Worth for 2027",
     "breadcrumbLabel": "Fort Worth",
     "summary": "Fort Worth spans Tarrant, Denton, Johnson, Parker and Wise counties, and 2027 Marketplace (Obamacare) options depend on which county your address is in. Insurers, plans and prices vary by ZIP code and county, so check them in the official HealthCare.gov preview. If you choose a plan by January 31 and pay the first premium, coverage starts February 1, 2027.",

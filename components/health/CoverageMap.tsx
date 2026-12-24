@@ -27,7 +27,7 @@ const offices = healthOffices.map(o => ({
 }));
 const officeStates = new Set<string>(offices.map(o => o.stateId));
 
-export function CoverageMap({ onChoose, locale = "es" }: { onChoose: (state: string) => void; locale?: "es" | "en" }) {
+export function CoverageMap({ onChoose, locale = "es" }: { onChoose: () => void; locale?: "es" | "en" }) {
   const root = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const [selected, setSelected] = useState("48");
@@ -94,7 +94,7 @@ export function CoverageMap({ onChoose, locale = "es" }: { onChoose: (state: str
           <div aria-live="polite" aria-atomic="true"><span className={s.stateNumber}>{activeState.id}</span><h3>{activeStateName}</h3><p>{activeOffices.length ? (locale === "en" ? "Real people. Close to you." : "Personas reales. Cerca de ti.") : (locale === "en" ? "Distance does not separate us." : "La distancia no nos separa.")}</p>
           <div className={s.officeList}>{activeOffices.length ? activeOffices.map(office => <button key={office.city} type="button" data-selected={selectedCity === office.city && active === selected} onClick={() => choose(office.stateId, office.city)}><span><i />{office.city}</span><ArrowUpRight size={15} /></button>) : <div className={s.remoteOffice}><span className={s.statusDot} /> {locale === "en" ? "Guidance by phone or video call" : "Asesoría por teléfono o videollamada"}</div>}</div></div>
           {selectedCity && active === selected ? <AgentSearch city={selectedCity} locale={locale} addressLine={selectedOffice?.addressLine} localityLine={selectedOffice?.localityLine} mapUrl={selectedOffice?.mapUrl} /> : <p className={s.officeNote}>{active === "49" ? (locale === "en" ? "Service in Utah. Ask our team for location details." : "Presencia en Utah. Consulta la ubicación con nuestro equipo.") : activeOffices.length ? (locale === "en" ? "Choose a city to meet its agents." : "Elige una ciudad para conocer a sus agentes.") : (locale === "en" ? "We can guide you in English or Spanish, wherever you are." : "Te orientamos en español, estés donde estés.")}</p>}
-          <button type="button" className={s.mapCta} onClick={() => onChoose(active)}>{locale === "en" ? "Talk to an agent" : "Hablar con un asesor"} <ArrowUpRight size={17} /></button>
+          <button type="button" className={s.mapCta} onClick={() => onChoose()}>{locale === "en" ? "Talk to an agent" : "Hablar con un asesor"} <ArrowUpRight size={17} /></button>
         </aside>
       </div>
       <div className={s.mapBottom}><div className={s.legend}><span><i /> {locale === "en" ? "Agent network in all 50 states" : "Red de agentes en los 50 estados"}</span><span><i /> {locale === "en" ? "Service areas" : "Áreas de atención"}</span></div><label className={s.stateSelect}>{locale === "en" ? "Go to a state" : "Ir a un estado"} <select value={selected} onChange={event => choose(event.target.value)}>{states.map(state => <option key={state.id} value={state.id}>{locale === "en" ? stateNamesEn[state.id] : state.name}</option>)}</select></label></div>

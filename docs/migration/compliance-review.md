@@ -50,7 +50,7 @@ Priority: **P1** = resolve before cutover, **P2** = resolve soon after.
 | 7 | P1 | **RESOLVED** | P&C surfaces listed above | P&C is not offered and is shown only as "Próximamente". Before relaunching it: P&C lines of authority, carrier appointments, and a compliance pass on `components/PropertyLanding.tsx`. |
 | 8 | P1 | **RESOLVED** (hidden) | Medicare surfaces listed above | Medicare is hidden. Restoring it needs the dedicated compliance review: CMS TPMO disclaimer, agent Medicare certification for the plan year, and marketing review. |
 | 9 | P2 | **OPEN** | `lib/content/health.ts`, `AlleanzaComparePlaceholder.tsx` | "Plan de Descuento": Texas regulates discount health care programs. Confirm the program operator and its required disclosure text. |
-| 10 | P2 | **OPEN** | `lib/content/health-carriers.ts`, `AlleanzaComparePlaceholder.tsx` | Carrier logos on /health and the illustrative plan cards (Ambetter, Oscar, UnitedHealthcare, Community Health Choice, Cigna and others). Confirm current appointments and permission to show each logo. |
+| 10 | P2 | **OPEN** | `lib/content/health-carriers.ts`, `AlleanzaComparePlaceholder.tsx` | Carrier logos on /health. (The illustrative plan cards with carrier names and prices were removed on 2026-12-24.) Confirm current appointments and permission to show each logo. |
 
 ## ACA / Marketplace enrollment
 

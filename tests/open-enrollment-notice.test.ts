@@ -73,9 +73,10 @@ test("the notice promises no savings, prices or approval", () => {
 test("the notice links only to the existing form, phone line and WhatsApp, with tracked CTAs", () => {
   const source = readFileSync("components/health/OpenEnrollmentNotice.tsx", "utf8");
   const hrefs = [...source.matchAll(/href=([^\s>]+)/g)].map((match) => match[1]);
-  assert.deepEqual(hrefs, ['"#contacto"', "{`tel:${primaryPhone.href}`}", "{getHealthWhatsapp(locale)}"]);
+  assert.deepEqual(hrefs, ["{advisorHref}", "{`tel:${primaryPhone.href}`}", "{getHealthWhatsapp(locale)}"]);
   assert.match(source, /data-cta="health_oe_advisor"/);
-  assert.match(source, /data-cta-location="oe_notice"/);
+  assert.match(source, /home \? "\/health#contacto" : "#contacto"/);
+  assert.match(source, /home \? "home_oe_notice" : "oe_notice"/);
   // No new form, field, script or tracking call.
   assert.doesNotMatch(source, /<form|<input|<script|dataLayer|gtag|fetch\(/);
   const page = readFileSync("components/health/HealthExperience.tsx", "utf8");

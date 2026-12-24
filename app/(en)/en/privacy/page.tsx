@@ -48,7 +48,7 @@ export default function Page() {
       <p>When you use our health, contact, employer, or careers forms, we may receive:</p>
       <ul>
         <li>Your name, phone number, and email address. Email is required on some forms and optional on others.</li>
-        <li>On the health form: state, coverage interest, and language.</li>
+        <li>On the health form: ZIP code (we use it to determine your state), coverage interest, and language.</li>
         <li>On the other forms: message and coverage interest and, for employers, organization and team size.</li>
         <li>Your authorization for a licensed agent to contact you by phone, text message, or email.</li>
         <li>Technical details of the submission: date and time, the page you are writing from, and the origin of your visit. We may also process your IP address to protect the forms against abuse.</li>
