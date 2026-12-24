@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import { LegalDocument } from "@/components/LegalDocument";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { organizationSchema } from "@/lib/seo/schema";
+import { defaultOgImage, organizationSchema } from "@/lib/seo/schema";
 import { officeAddressLines, officeHoursEn, phones } from "@/lib/config/contact";
 import { activePortalRoutes } from "@/lib/config/routes";
 
 const title = "About Us | Alleanza Insurance Corp.";
 const description =
-  "Alleanza Insurance Corp. is an independent insurance agency in Carrollton, Texas, guiding individuals, families, and employers across health, life, and voluntary benefits.";
+  "Independent insurance agency in Carrollton, Texas, guiding individuals, families, and employers across health, ACA, life, and voluntary benefits.";
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/en/about", languages: { "es-US": "/nosotros", "en-US": "/en/about", "x-default": "/nosotros" } },
-  openGraph: { type: "website", locale: "en_US", url: "/en/about", siteName: "Alleanza Insurance Corp.", title, description },
+  openGraph: { type: "website", locale: "en_US", url: "/en/about", siteName: "Alleanza Insurance Corp.", title, description, images: [defaultOgImage] },
 };
 
 const lineCopyEn: Record<string, { href: string; title: string; description: string }> = {

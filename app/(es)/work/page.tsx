@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import WorkPage from "@/components/WorkPage";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { companyFacts } from "@/lib/config/company";
+import { breadcrumbSchema, defaultOgImage, webPageSchema } from "@/lib/seo/schema";
 
+const careerTitle = "Trabaja con nosotros | Carrera en seguros | Alleanza";
 const careerDescription = companyFacts.carrierRelationships.verified
-  ? "Construye una carrera como agente de seguros acompañando a familias hispanas. Acceso a varias compañías, respaldo del equipo, herramientas de venta y formación continua con Alleanza Academy."
-  : "Construye una carrera como agente de seguros acompañando a familias hispanas. Respaldo del equipo, herramientas de venta y formación continua con Alleanza Academy.";
+  ? "Carrera como agente de seguros acompañando a familias hispanas: respaldo del equipo, herramientas y formación continua con Alleanza Academy."
+  : "Carrera como agente de seguros acompañando a familias hispanas: respaldo del equipo, herramientas y formación continua con Alleanza Academy.";
 
 export const metadata: Metadata = {
-  title: "Trabaja con nosotros | Carrera como agente de seguros | Alleanza Insurance Corp.",
+  title: careerTitle,
   description: careerDescription,
   alternates: { canonical: "/work" },
   openGraph: {
@@ -18,9 +21,16 @@ export const metadata: Metadata = {
     title: "Construye una carrera ayudando a familias",
     description:
       "Una carrera en seguros con acompañamiento, formación y oportunidad de crecimiento.",
+    images: [defaultOgImage],
   },
 };
 
 export default function Page() {
-  return <WorkPage />;
+  return (
+    <>
+      <JsonLd data={webPageSchema({ path: "/work", name: careerTitle, description: careerDescription, locale: "es" })} />
+      <JsonLd data={breadcrumbSchema([{ name: "Inicio", path: "/" }, { name: "Trabajo", path: "/work" }])} />
+      <WorkPage />
+    </>
+  );
 }

@@ -5,7 +5,9 @@ import { ArrowLeft, ArrowUpRight, Languages, MapPin, ShieldCheck } from "lucide-
 import { Logo } from "@/components/Logo";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { EnglishSiteFooter } from "@/components/layout/EnglishSiteFooter";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { agents } from "@/lib/content/agents";
+import { agentsCollectionSchema, breadcrumbSchema, defaultOgImage } from "@/lib/seo/schema";
 import a from "@/app/(es)/agentes/agents.module.css";
 
 export const metadata: Metadata = {
@@ -19,11 +21,14 @@ export const metadata: Metadata = {
     description: "Professional profiles, contact information, and credentials for Alleanza insurance agents.",
     url: "/en/agents",
     locale: "en_US",
+    images: [defaultOgImage],
   },
 };
 
 export default function EnglishAgentsPage() {
   return <div className={a.page} lang="en">
+    <JsonLd data={agentsCollectionSchema("en", agents)} />
+    <JsonLd data={breadcrumbSchema([{ name: "Health", path: "/en/health" }, { name: "Agents", path: "/en/agents" }])} />
     <header className={a.header}><Link href="/"><Logo width={174} /></Link><nav><LanguageSwitch locale="en" spanishHref="/agentes" englishHref="/en/agents" className={a.languageSwitch} /><Link href="/en/health#presencia" className={a.back}><ArrowLeft size={15} /> Back to map</Link></nav></header>
     <main>
       <section className={a.directoryHero}>

@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import { LegalDocument } from "@/components/LegalDocument";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { organizationSchema } from "@/lib/seo/schema";
+import { defaultOgImage, organizationSchema } from "@/lib/seo/schema";
 import { officeAddressLines, officeHours, phones } from "@/lib/config/contact";
 import { activePortalRoutes } from "@/lib/config/routes";
 
 const title = "Nosotros | Alleanza Insurance Corp.";
 const description =
-  "Alleanza Insurance Corp. es una agencia de seguros independiente en Carrollton, Texas, que orienta a familias hispanas en salud, vida y beneficios para empresas.";
+  "Agencia de seguros independiente en Carrollton, Texas: orientación en salud, Obamacare (ACA), vida y beneficios para empresas.";
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/nosotros", languages: { "es-US": "/nosotros", "en-US": "/en/about", "x-default": "/nosotros" } },
-  openGraph: { type: "website", locale: "es_US", url: "/nosotros", siteName: "Alleanza Insurance Corp.", title, description },
+  openGraph: { type: "website", locale: "es_US", url: "/nosotros", siteName: "Alleanza Insurance Corp.", title, description, images: [defaultOgImage] },
 };
 
 /*

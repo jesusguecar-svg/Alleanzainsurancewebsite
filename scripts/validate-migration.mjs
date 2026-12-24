@@ -158,7 +158,7 @@ for (const path of pages) {
   const og = head.match(/<meta property="og:url" content="([^"]+)"/)?.[1];
   if (og) check(og === expected || og === expected + "/", `${path}: og:url ${og}`);
   const ogImage = head.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
-  if (ogImage) check(ogImage.startsWith(CANONICAL + "/"), `${path}: og:image on canonical host (${ogImage})`);
+  check(Boolean(ogImage) && ogImage.startsWith(CANONICAL + "/"), `${path}: og:image present on canonical host (${ogImage})`);
   check(/<meta name="description" content="[^"]{50,}"/.test(head), `${path}: meta description in <head>`);
   check(/<title>[^<]{10,}<\/title>/.test(head), `${path}: <title> in <head>`);
   for (const alt of head.matchAll(/<link rel="alternate" hrefLang="([^"]+)" href="([^"]+)"/g)) {
@@ -338,6 +338,33 @@ for (const [path, html] of htmlCache) {
     check([...hreflangs(other).values()].includes(self), `${path}: hreflang ${lang} -> ${target} links back`);
   }
 }
+
+// AEO: /llms.txt gives answer engines verified agency facts, contact channels and published guides.
+const llmsRes = await get("/llms.txt");
+const llmsText = await llmsRes.text();
+check(llmsRes.status === 200 && (llmsRes.headers.get("content-type") ?? "").includes("text/markdown"), "/llms.txt returns 200 text/markdown");
+check(llmsText.includes(CANONICAL) && llmsText.includes("https://wa.me/12149974650"), "/llms.txt lists canonical URL and WhatsApp contact");
+for (const guide of publicGuides) {
+  for (const path of Object.values(guidePathsOf(guide))) check(llmsText.includes(CANONICAL + path), `/llms.txt lists published guide ${path}`);
+}
+for (const guide of allGuides.filter((candidate) => !publicGuides.includes(candidate))) {
+  for (const path of Object.values(guidePathsOf(guide))) check(!llmsText.includes(path), `/llms.txt excludes unpublished guide ${path}`);
+}
+
+// CollectionPage + ItemList structured data on hub indexes.
+for (const hub of ["/aprende", "/en/learn", "/agentes", "/en/agents"]) {
+  const nodes = jsonLd(htmlCache.get(hub) ?? "");
+  const collection = nodes.find((node) => node["@type"] === "CollectionPage");
+  check(collection?.mainEntity?.["@type"] === "ItemList" && (collection.mainEntity.itemListElement?.length ?? 0) > 0, `${hub}: CollectionPage with non-empty ItemList`);
+  check(nodes.some((node) => node["@type"] === "BreadcrumbList"), `${hub}: BreadcrumbList JSON-LD`);
+}
+
+// Floating WhatsApp button on live routes (and omitted on coming-soon /property-casualty).
+for (const path of ["/", "/health", "/en/health", "/life", "/aprende", "/en/learn", "/contacto", "/en/contact"]) {
+  const html = htmlCache.get(path) ?? "";
+  check(html.includes('data-cta-location="floating_whatsapp"') && html.includes("https://wa.me/12149974650"), `${path}: floating WhatsApp button present`);
+}
+check(!noindexPage.includes('data-cta-location="floating_whatsapp"'), "/property-casualty: omits floating WhatsApp button");
 
 // The consent banner is in the server HTML (it used to wait for JavaScript), with the same text,
 // hidden before first paint only for visitors who already chose, and never shown without JavaScript.
