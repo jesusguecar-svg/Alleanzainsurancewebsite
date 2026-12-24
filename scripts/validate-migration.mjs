@@ -134,9 +134,10 @@ const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 check(locs.length > 0, `sitemap lists ${locs.length} URLs`);
 check(locs.every((l) => l === CANONICAL || l.startsWith(CANONICAL + "/")), "every sitemap URL uses the canonical host");
 check(!sitemap.includes("vercel.app"), "sitemap has no vercel.app reference");
-for (const required of ["/contacto", "/en/contact", "/nosotros", "/en/about", "/terminos", "/en/terms", "/licencias", "/en/licenses", "/privacidad", "/en/privacy", "/health", "/en/health", "/life", "/work", "/employers"]) {
+for (const required of ["/contacto", "/en/contact", "/nosotros", "/en/about", "/terminos", "/en/terms", "/licencias", "/en/licenses", "/privacidad", "/en/privacy", "/health", "/en/health", "/life", "/academy", "/work", "/employers"]) {
   check(locs.includes(CANONICAL + required), `sitemap includes ${required}`);
 }
+check(!locs.includes(CANONICAL + "/property-casualty"), "sitemap excludes deactivated /property-casualty");
 check(!/<changefreq>|<priority>/.test(sitemap), "sitemap has no changefreq or priority");
 
 // ---------------------------------------------------------------- pages: metadata, links
@@ -197,8 +198,12 @@ const organizationId = `${CANONICAL}/#organization`;
 const fullOrganizationPages = new Set(["/", "/contacto", "/en/contact", "/nosotros", "/en/about"]);
 const fullOrganizations = [];
 
-const noindexPage = await (await get("/property-casualty")).text();
-for (const [path, html] of [...htmlCache, ["/property-casualty", noindexPage]]) {
+const retiredProperty = await get("/property-casualty");
+check(retiredProperty.status === 404, `/property-casualty returns 404 (got ${retiredProperty.status})`);
+const academyPage = await chain("/academy");
+check(!academyPage.loop && academyPage.final?.status === 200 && academyPage.hops.length === 1,
+  `/academy is an internal 200 page (hops ${academyPage.hops.length - 1}, status ${academyPage.final?.status})`);
+for (const [path, html] of htmlCache) {
   const h1s = html.match(/<h1[\s>]/g)?.length ?? 0;
   check(h1s === 1, `${path}: exactly one <h1> (got ${h1s})`);
   const expectedLang = path === "/employers" || path === "/en" || path.startsWith("/en/") ? "en" : "es";
@@ -225,7 +230,7 @@ check(fullOrganizations.length === fullOrganizationPages.size && new Set(fullOrg
 check(jsonLd(htmlCache.get("/") ?? "").some((node) => node["@type"] === "WebSite"), "/: has a WebSite node");
 check(!/(seis|cinco) formas de orientarte/i.test(htmlCache.get("/") ?? ""), "/: no count in the service-category wording");
 const homeDirectory = (htmlCache.get("/") ?? "").split('class="home-directory"')[1]?.split("</section>")[0] ?? "";
-check(homeDirectory.includes('href="/health"') && !homeDirectory.includes('href="/property-casualty"'), "/: home directory lists live lines and not Property & Casualty");
+check(homeDirectory.includes('href="/health"') && homeDirectory.includes('href="/academy"') && !homeDirectory.includes('href="/property-casualty"'), "/: home directory lists live lines including Academy and not Property & Casualty");
 
 // ---------------------------------------------------------------- guides
 // Node runs these TypeScript files directly through the resolve hooks registered above.
@@ -344,6 +349,8 @@ const llmsRes = await get("/llms.txt");
 const llmsText = await llmsRes.text();
 check(llmsRes.status === 200 && (llmsRes.headers.get("content-type") ?? "").includes("text/markdown"), "/llms.txt returns 200 text/markdown");
 check(llmsText.includes(CANONICAL) && llmsText.includes("https://wa.me/12149974650"), "/llms.txt lists canonical URL and WhatsApp contact");
+check(llmsText.includes(CANONICAL + "/academy"), "/llms.txt lists /academy");
+check(!llmsText.includes("/property-casualty"), "/llms.txt excludes deactivated /property-casualty");
 for (const guide of publicGuides) {
   for (const path of Object.values(guidePathsOf(guide))) check(llmsText.includes(CANONICAL + path), `/llms.txt lists published guide ${path}`);
 }
@@ -359,12 +366,11 @@ for (const hub of ["/aprende", "/en/learn", "/agentes", "/en/agents"]) {
   check(nodes.some((node) => node["@type"] === "BreadcrumbList"), `${hub}: BreadcrumbList JSON-LD`);
 }
 
-// Floating WhatsApp button on live routes (and omitted on coming-soon /property-casualty).
-for (const path of ["/", "/health", "/en/health", "/life", "/aprende", "/en/learn", "/contacto", "/en/contact"]) {
+// Floating WhatsApp button on live routes, including the redesigned spokes.
+for (const path of ["/", "/health", "/en/health", "/life", "/academy", "/work", "/employers", "/aprende", "/en/learn", "/contacto", "/en/contact"]) {
   const html = htmlCache.get(path) ?? "";
   check(html.includes('data-cta-location="floating_whatsapp"') && html.includes("https://wa.me/12149974650"), `${path}: floating WhatsApp button present`);
 }
-check(!noindexPage.includes('data-cta-location="floating_whatsapp"'), "/property-casualty: omits floating WhatsApp button");
 
 // The consent banner is in the server HTML (it used to wait for JavaScript), with the same text,
 // hidden before first paint only for visitors who already chose, and never shown without JavaScript.

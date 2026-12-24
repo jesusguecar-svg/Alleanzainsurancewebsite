@@ -20,11 +20,14 @@ function messageFor(pathname: string, english: boolean) {
   if (pathname.startsWith("/life")) {
     return "Hola, me gustaría recibir orientación sobre opciones de seguro de vida.";
   }
+  if (pathname.startsWith("/academy")) {
+    return "Hola, me gustaría recibir información sobre Alleanza Academy.";
+  }
   if (pathname.startsWith("/employers")) {
     return "Hi, I’d like information about voluntary supplemental benefits for our team.";
   }
   if (pathname.startsWith("/work")) {
-    return "Hola, me interesa conocer la oportunidad de carrera en Alleanza Insurance.";
+    return "Hola, me interesa conocer la oportunidad de carrera en Agencia Villard.";
   }
   return english
     ? "Hi, I’d like to speak with an advisor at Alleanza Insurance."
@@ -38,9 +41,6 @@ function messageFor(pathname: string, english: boolean) {
  */
 export function WhatsAppFloat({ locale }: { locale: "es" | "en" }) {
   const pathname = usePathname() || "/";
-  // Property & Casualty is currently "Próximamente" (not offered).
-  if (pathname.startsWith("/property-casualty")) return null;
-
   const english = locale === "en" || pathname.startsWith("/en/") || pathname.startsWith("/employers");
   const href = whatsappUrl(messageFor(pathname, english));
 

@@ -17,11 +17,7 @@ export type PortalRoute = {
   external?: boolean;
   /** False while the route is still a branded shell rather than a full page. */
   complete: boolean;
-  /**
-   * Not currently offered. Kept out of navigation, footers, the sitemap and lead forms; the
-   * route only shows a "Próximamente" notice. Property & Casualty: Alleanza is not licensed
-   * for P&C yet (management decision, 2026-10-28).
-   */
+  /** Reserved for future lines, excluded from navigation and the sitemap. */
   comingSoon?: boolean;
 };
 
@@ -43,21 +39,12 @@ export const portalRoutes: PortalRoute[] = [
     complete: true,
   },
   {
-    id: "property-casualty",
-    href: "/property-casualty",
-    label: "Property & Casualty",
-    title: "Property & Casualty — Próximamente",
-    description: "En desarrollo. Sujeto a los requisitos de licencia y disponibilidad correspondientes.",
-    complete: false,
-    comingSoon: true,
-  },
-  {
     id: "academy",
-    href: academyUrl,
+    href: "/academy",
     label: "Academia",
     title: "Academia",
     description: "Formación y recursos para crecer.",
-    external: true,
+    external: false,
     complete: true,
   },
   {

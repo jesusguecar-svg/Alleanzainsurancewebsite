@@ -1,7 +1,7 @@
 {
   "_comment": "Permanent (308) redirects from the legacy WordPress site (alleanzainsurance.org, Yoast sitemap as of 2026-10-27) to the page on this site with the same intent. /contacto and /nosotros exist as pages, so they need no redirect. /woodmart_slider/corporate-slider was an empty theme archive ('Nothing Found') and intentionally returns 404. Checked by scripts/validate-migration.mjs.",
   "redirects": [
-    { "source": "/productos", "destination": "/", "reason": "Product catalogue hub -> portal hub listing every product line (Salud, Vida, Propiedad, Empresas)" },
+    { "source": "/productos", "destination": "/", "reason": "Product catalogue hub -> portal hub listing every live line (Salud, Vida, Academia, Trabajo, Empresas)" },
     { "source": "/productos/obamacare", "destination": "/health#coverage-aca", "reason": "ACA / Obamacare" },
     { "source": "/productos/seguro-medico", "destination": "/health", "reason": "General health insurance" },
     { "source": "/productos/seguro-privado", "destination": "/health#coverage-private", "reason": "Private health insurance" },
