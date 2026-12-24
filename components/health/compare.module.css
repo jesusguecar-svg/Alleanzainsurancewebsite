@@ -37,7 +37,7 @@
 .section :is(a,input):focus-visible { outline-color:#04c0fe; }
 .visual { position:relative; min-width:0; height:565px; margin-bottom:8px; isolation:isolate; }
 .visual:before { position:absolute; content:""; width:128%; aspect-ratio:1; left:-3%; top:5%; z-index:-1; border-radius:50%; background:radial-gradient(circle at 55% 40%,#7fc0ff,#45a0f3 61%,#367fc9 100%); }
-.photo { position:absolute; right:-12%; bottom:0; width:91%; height:94%; object-fit:cover; object-position:77% center; border-radius:48% 48% 8px 8px; mix-blend-mode:normal; }
+.photo { position:absolute; right:-12%; bottom:0; width:91%; height:94%; object-fit:cover; object-position:55% 22%; border-radius:48% 48% 8px 8px; mix-blend-mode:normal; }
 .device { position:absolute; z-index:2; top:6px; left:-9%; width:min(65%,290px); height:535px; padding:8px; border-radius:43px; background:linear-gradient(125deg,#282b32,#080b10 28%,#16191e 75%,#44474d); border:1px solid #a8b9c9; box-shadow:0 22px 55px #00173569,0 2px 4px #fff7 inset,0 0 0 2px #03070e; transform:rotate(5deg); }
 .device:before { content:""; position:absolute; z-index:3; top:12px; left:50%; transform:translateX(-50%); width:82px; height:20px; border-radius:20px; background:#050608; }
 .deviceScreen { position:relative; height:100%; overflow:hidden; padding:29px 10px 11px; border-radius:36px; color:#102b4e; background:linear-gradient(168deg,#fff,#f8fbff 70%,#edf4fa); }

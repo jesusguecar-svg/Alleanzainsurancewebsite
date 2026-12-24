@@ -59,7 +59,7 @@ export function AlleanzaComparePlaceholder({ locale = "es" }: { locale?: "es" | 
       </div>
       <div className={c.visual}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={c.photo} {...responsiveImg({ src: "/cinematic/people/salud.jpg", width: 1536, height: 1024, alt: en ? "A mother and daughter sharing a hug" : "Una madre y su hija comparten un abrazo", sizes: "(max-width: 767px) 100vw, 50vw" })} />
+        <img className={c.photo} {...responsiveImg({ src: "/media/spokes/health-family.jpg", width: 1600, height: 1200, alt: en ? "A mother and daughter sharing a hug" : "Una madre y su hija comparten un abrazo", sizes: "(max-width: 767px) 100vw, 50vw" })} />
         <div className={c.device}>
           <div className={c.deviceScreen}>
             <div className={c.deviceStatus} aria-hidden="true"><span>9:41</span><span>●●●　◉</span></div>

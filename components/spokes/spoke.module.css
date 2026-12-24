@@ -225,13 +225,13 @@
 }
 .photo {
   width: 100%;
-  aspect-ratio: 1.12;
+  aspect-ratio: 1.18;
   object-fit: cover;
   border-radius: var(--radius);
-  object-position: 55% 40%;
+  object-position: center 22%;
 }
 .villard .hero .photo {
-  object-position: 80% center;
+  object-position: center 18%;
 }
 .checks {
   display: grid;

@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Check, Menu, X, MessageCircle } from "lucide-react";
 import { Logo } from "../Logo";
 import { SiteFooter } from "../layout/SiteFooter";
@@ -18,26 +18,83 @@ import s from "./spoke.module.css";
 
 type Page = SpokePage<string> & { leadership?: SpokeLeadership; crossLink?: SpokeCrossLink };
 const visuals = {
-  life: { theme: "alleanza", label: "Vida", hero: "/cinematic/people/vida.jpg", process: "/health/paths/guidance.jpg" },
+  life: {
+    theme: "alleanza",
+    label: "Vida",
+    hero: "/media/spokes/life-hero.jpg",
+    heroVideo: "/media/spokes/life-hero.mp4",
+    process: "/media/spokes/life-process.jpg",
+  },
   academy: {
     theme: "academy",
     label: "Academia",
     hero: "/cinematic/people/academia.jpg",
+    heroVideo: undefined as string | undefined,
     process: "/health/journey/situation.jpg",
   },
   work: {
     theme: "villard",
     label: "Agencia Villard",
-    hero: "/cinematic/people/trabajo.jpg",
-    process: "/health/journey/advisor.jpg",
+    hero: "/media/spokes/work-hero.jpg",
+    heroVideo: "/media/spokes/work-hero.mp4",
+    process: "/media/spokes/work-process.jpg",
   },
   employers: {
     theme: "alleanza",
     label: "Employers",
-    hero: "/health/journey/advisor.jpg",
-    process: "/health/journey/compare.jpg",
+    hero: "/media/spokes/employers-hero.jpg",
+    heroVideo: "/media/spokes/employers-hero.mp4",
+    process: "/media/spokes/employers-process.jpg",
   },
 };
+
+function HeroVisual({ poster, videoSrc }: { poster: string; videoSrc?: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => {
+      if (reduce.matches) {
+        video.pause();
+      } else {
+        void video.play().catch(() => undefined);
+      }
+    };
+    sync();
+    reduce.addEventListener("change", sync);
+    return () => reduce.removeEventListener("change", sync);
+  }, []);
+
+  if (videoSrc) {
+    return (
+      <video
+        ref={videoRef}
+        className={s.photo}
+        src={videoSrc}
+        poster={poster}
+        width={1080}
+        height={810}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+      />
+    );
+  }
+  return (
+    <Image
+      priority
+      className={s.photo}
+      alt=""
+      src={poster}
+      width={1080}
+      height={810}
+      sizes="(max-width: 800px) 100vw, (max-width: 1300px) 44vw, 540px"
+    />
+  );
+}
 
 function Header({ page }: { page: Page }) {
   const [open, setOpen] = useState(false);
@@ -251,15 +308,7 @@ export default function SpokeExperience({ page }: { page: Page }) {
               {actions(heroActions)}
               <Checks items={hero.trust} />
             </div>
-            <Image
-              priority
-              className={s.photo}
-              alt=""
-              src={visual.hero}
-              width={1080}
-              height={720}
-              sizes="(max-width: 800px) 100vw, (max-width: 1300px) 44vw, 540px"
-            />
+            <HeroVisual poster={visual.hero} videoSrc={visual.heroVideo} />
           </div>
           <small>{hero.disclaimer}</small>
         </section>
