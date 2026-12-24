@@ -8,8 +8,8 @@ const guide: Guide = {
   "id": "dallas-county-2027",
   "es": {
     "slug": "seguro-medico-condado-dallas-2027",
-    "title": "Seguro médico Obamacare en el condado de Dallas 2027",
-    "description": "Planes del Marketplace 2027 en el condado de Dallas: 8 marcas y 137 planes según CMS, qué cambió desde 2026 y notas para Irving, Garland y Mesquite.",
+    "title": "Seguro médico en el condado de Dallas 2027 | 137 planes ACA",
+    "description": "Según CMS, hay 8 marcas y 137 planes. Inscripción hasta el 31 de enero. Revisa opciones por código postal con ayuda gratis de un agente con licencia.",
     "h1": "Aseguranza del Marketplace (Obamacare) en el condado de Dallas para 2027",
     "breadcrumbLabel": "Condado de Dallas",
     "summary": "Los archivos de CMS para 2027 muestran 8 marcas de aseguradoras y 137 planes del Marketplace (Obamacare) en el condado de Dallas, la mayor selección de los cuatro condados principales de DFW. Todos los códigos postales del condado tienen la misma lista de aseguradoras. La inscripción abierta va del 1 de noviembre de 2026 al 31 de enero de 2027, y los planes elegidos a partir del 23 de diciembre empiezan el 1 de febrero, una vez pagada la primera prima.",
@@ -252,8 +252,8 @@ const guide: Guide = {
   },
   "en": {
     "slug": "dallas-county-health-insurance-2027",
-    "title": "Dallas County Obamacare & Health Insurance 2027",
-    "description": "2027 Marketplace plans in Dallas County, TX: 8 brands and 137 plans in CMS data, what changed from 2026, and notes for Irving, Garland and Mesquite.",
+    "title": "Dallas County Health Insurance 2027 | 137 ACA Plans",
+    "description": "CMS lists 8 insurance brands and 137 plans in Dallas County. Check options by ZIP code with free help from a licensed agent. Open enrollment ends Jan 31.",
     "h1": "Dallas County Marketplace (Obamacare) health insurance for 2027",
     "breadcrumbLabel": "Dallas County",
     "summary": "CMS's 2027 plan files list 8 insurance brands and 137 Marketplace (Obamacare) plans for Dallas County, the most of the four core DFW counties. Every ZIP code in the county has the same insurer list. Open enrollment runs from November 1, 2026 to January 31, 2027, and plans chosen from December 23 on start February 1, once the first premium is paid.",
