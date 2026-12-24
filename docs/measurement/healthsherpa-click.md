@@ -1,8 +1,7 @@
 # `healthsherpa_click`: GTM change and how to verify it in GA4
 
-Status (24 Dec 2026): **code ready in PR #60; GTM tag imported by management into the workspace
-"HealthSherpa click - revisión" (8 added, 0 modified, 0 deleted), not published.** Do not import it again.
-GA4 receives nothing for this event until both the site and the GTM tag are live.
+Status (24 Dec 2026): **live.** The site code shipped in PR #61 and the GTM tag is published in container
+Version 3 ("HealthSherpa click": 8 added, 0 modified, 0 deleted). Do not import it again.
 
 ## What it records
 
@@ -21,7 +20,7 @@ analytics consent, never delays the link, and no other outbound link is captured
 measurement → **Outbound clicks off**; turning it on would count these clicks twice.
 A click is interest, not a lead or an enrollment: do not mark it as `generate_lead`.
 
-## GTM change (imported, do not publish yet)
+## GTM change (published in Version 3)
 
 The 8 items are 1 tag, 1 trigger and 6 `DLV …` variables. The variables were added because the container's existing ones
 have other names; they read the same dataLayer keys, so the duplicates are harmless and nothing existing changed.
@@ -44,13 +43,13 @@ By hand instead:
 
 ## Verify
 
-After PR #60 is deployed, **before** publishing the GTM workspace:
+On the live site:
 
-1. GTM → that workspace → Preview → open `https://alleanzainsurance.org/health` and accept analytics.
+1. GTM → Preview → open `https://alleanzainsurance.org/health` and accept analytics.
 2. Click "Ver planes y precios". HealthSherpa opens in a new tab.
 3. Tag Assistant: one `healthsherpa_click`; tag `GA4 – healthsherpa_click` fired once; `GA4 – cta_click` did not fire.
 4. GA4 → Admin → DebugView: one `healthsherpa_click`, `page_location` without `?`.
 5. Decline analytics (/privacidad → "Cambiar mis preferencias de medición") and click again: no event.
 
-After publishing: GA4 → Reports → Realtime shows it within minutes; Reports → Engagement → Events within 24–48 hours.
+GA4 → Reports → Realtime shows it within minutes; Reports → Engagement → Events within 24–48 hours.
 To break it down by button, register `cta_name` and `cta_location` as event-scoped custom dimensions (optional).
