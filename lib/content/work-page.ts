@@ -1,4 +1,4 @@
-import { consentText } from "./contact";
+import { workConsentText } from "./contact";
 import type { SpokeCrossLink, SpokeLeadership, SpokePage } from "./spoke-types";
 
 export type WorkProfileId = "sin-licencia" | "con-licencia" | "liderazgo";
@@ -68,6 +68,10 @@ export const workPage: SpokePage<WorkProfileId> & { leadership: SpokeLeadership;
   leadership: {
     id: "liderazgo",
     heading: "Quién crece en este equipo",
+    portrait: {
+      src: "/agents/cynthia-villard.jpg",
+      alt: "Cynthia Villard, Directora de Agencia Villard",
+    },
     paragraphs: [
       "Desde 2019, Guillermo y yo acompañamos a familias desde Carrollton, Texas. Para mí, este trabajo consiste en escuchar antes de hablar y explicar una póliza hasta que se entienda.",
       "Por eso no busco discursos perfectos. Busco personas que cumplan su palabra, que se preparen antes de cada cita y que traten a cada familia con respeto, compre o no compre.",
@@ -276,7 +280,7 @@ export const workPage: SpokePage<WorkProfileId> & { leadership: SpokeLeadership;
         { value: "liderazgo", label: "Líder o profesional comercial", productId: "", leadNote: "Carrera en Agencia Villard: líder o profesional comercial" },
       ],
     },
-    consent: consentText,
+    consent: workConsentText,
     submitLabel: "Enviar mi solicitud",
     submittingLabel: "Enviando…",
     footnote: "Usamos tus datos para atender esta solicitud. No incluyas tu número de Seguro Social ni información médica. Enviar el formulario no garantiza una entrevista ni un puesto.",

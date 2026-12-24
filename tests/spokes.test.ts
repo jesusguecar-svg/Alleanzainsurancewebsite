@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { academyConsentText, consentForContact, workConsentText } from "@/lib/content/contact";
 import { academyPage } from "@/lib/content/academy-page";
 import { employersPage } from "@/lib/content/employers-page";
 import { lifePage } from "@/lib/content/life-page";
@@ -81,4 +82,23 @@ test("spoke forms report the expected form type and product line", () => {
   assert.equal(workPage.contact.productLine, "work");
   assert.equal(employersPage.contact.formType, "contact");
   assert.equal(employersPage.contact.productLine, "employer");
+});
+
+test("spoke consent matches the server text and omits coverage wording on /work and /academy", () => {
+  for (const page of pages) {
+    assert.equal(
+      page.contact.consent,
+      consentForContact({
+        locale: page.locale,
+        page: page.meta.path,
+        formType: page.contact.formType,
+        productLine: page.contact.productLine,
+      }),
+    );
+  }
+  assert.equal(workPage.contact.consent, workConsentText);
+  assert.equal(academyPage.contact.consent, academyConsentText);
+  assert.equal(/estas coberturas/i.test(workPage.contact.consent), false);
+  assert.equal(/estas coberturas/i.test(academyPage.contact.consent), false);
+  assert.equal(workPage.leadership.portrait?.src, "/agents/cynthia-villard.jpg");
 });

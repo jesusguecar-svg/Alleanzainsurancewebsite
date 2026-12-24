@@ -1,5 +1,5 @@
 import { academyUrl } from "@/lib/config/contact";
-import { consentText } from "./contact";
+import { academyConsentText } from "./contact";
 import type { SpokeCrossLink, SpokePage } from "./spoke-types";
 
 export type AcademyTrackId = "licencia" | "formacion-tecnica" | "practica";
@@ -260,7 +260,7 @@ export const academyPage: SpokePage<AcademyTrackId> & { crossLink: SpokeCrossLin
         { value: "practica", label: "Desarrollo de práctica y cumplimiento", productId: "", leadNote: "Alleanza Academy: desarrollo de práctica y cumplimiento" },
       ],
     },
-    consent: consentText,
+    consent: academyConsentText,
     submitLabel: "Solicitar información",
     submittingLabel: "Enviando…",
     footnote: "Tus datos se usan para atender esta solicitud. Enviar este formulario no constituye una inscripción ni una solicitud de licencia.",

@@ -144,14 +144,25 @@ function Checks({ items }: { items: readonly string[] }) {
   );
 }
 function Leadership({ content }: { content: SpokeLeadership }) {
-  const { signature, qualities, paragraphs } = content;
+  const { portrait, signature, qualities, paragraphs } = content;
   return (
     <section className={s.frame} id={content.id}>
       <div className={s.letter}>
         <div>
-          <span aria-hidden="true" className={s.monogram}>
-            CV
-          </span>
+          {portrait ? (
+            <Image
+              src={portrait.src}
+              alt={portrait.alt}
+              width={220}
+              height={220}
+              className={s.portrait}
+              sizes="168px"
+            />
+          ) : (
+            <span aria-hidden="true" className={s.monogram}>
+              CV
+            </span>
+          )}
           <Heading section={content} />
         </div>
         <div>

@@ -200,7 +200,7 @@ export interface SpokeContact<Value extends string> extends SpokeSectionHeading 
   service: SpokeSelectField<Value | GuidanceValue>;
   /** Employers only. Goes into `message`, since the API has no field for it. */
   workforceSize?: { label: string; required: boolean; placeholder: string; options: readonly string[] };
-  /** Shared consent text. The API records this same text in the lead email, so do not reword it per page. */
+  /** Exact consent text shown in the form and recorded by /api/contacto for this route. */
   consent: string;
   submitLabel: string;
   submittingLabel: string;
@@ -218,6 +218,7 @@ export interface SpokeFinalCta {
 
 /** Signed note from a named leader. */
 export interface SpokeLeadership extends SpokeSectionHeading {
+  portrait?: { src: string; alt: string };
   paragraphs: readonly string[];
   qualities: readonly SpokeStep[];
   signature: { name: string; role: string };

@@ -313,11 +313,22 @@ test("/work recruiting applications get no lead ID and no ledger record", async 
   assert.equal(emails.length, 1);
   assert.doesNotMatch(emails[0].text, /ID de lead|LD-\w{5}-\w{5}/);
   assert.doesNotMatch(emails[0].subject, /LD-\w{5}-\w{5}/);
+  assert.match(emails[0].text, /oportunidad de carrera/);
+  assert.doesNotMatch(emails[0].text, /estas coberturas/);
   assert.equal(ledger.length, 0);
   // Even an older /work page that does not send form_type.
   await contact.POST(post("/api/contacto", contactBody({ source: "/work", form_type: undefined })));
   await settle();
   assert.equal(ledger.length, 0);
+});
+
+test("/academy submissions record Academy consent wording in the email", async () => {
+  const response = await contact.POST(post("/api/contacto", contactBody({ source: "/academy", product_line: "academy", productId: "" })));
+  assert.equal(response.status, 200);
+  await settle();
+  assert.equal(emails.length, 1);
+  assert.match(emails[0].text, /Alleanza Academy/);
+  assert.doesNotMatch(emails[0].text, /estas coberturas/);
 });
 
 test("invalid submissions get no lead ID", async () => {

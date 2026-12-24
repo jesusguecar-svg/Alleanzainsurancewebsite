@@ -361,6 +361,17 @@
 .faq {
   grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
 }
+.portrait {
+  display: block;
+  width: 168px;
+  height: 168px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--wash);
+  margin-bottom: 24px;
+}
 .monogram {
   display: grid;
   place-items: center;
