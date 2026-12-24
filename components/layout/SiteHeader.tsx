@@ -1,7 +1,8 @@
 "use client";
 
-import { ArrowRight, Instagram, Menu } from "lucide-react";
+import { ArrowRight, Instagram, Menu, MessageCircle } from "lucide-react";
 import { useState } from "react";
+import { whatsappUrl } from "@/lib/config/contact";
 import { instagramProfileUrl } from "@/lib/config/site";
 import { Logo } from "../Logo";
 
@@ -22,6 +23,11 @@ export function SiteHeader({
   locale?: "es" | "en";
 }) {
   const [open, setOpen] = useState(false);
+  const whatsappHref = whatsappUrl(
+    locale === "en"
+      ? "Hi, I’d like to speak with an advisor at Alleanza Insurance."
+      : "Hola, me gustaría hablar con un asesor de Alleanza Insurance.",
+  );
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 md:px-8">
@@ -47,6 +53,15 @@ export function SiteHeader({
         </nav>
 
         <div className="flex items-center gap-3">
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={locale === "en" ? "WhatsApp" : "WhatsApp"}
+            className="grid h-10 w-10 place-items-center rounded-full border border-[#15803d]/25 bg-[#15803d]/10 text-[#15803d] transition hover:border-[#15803d] hover:bg-[#15803d] hover:text-white"
+          >
+            <MessageCircle size={18} aria-hidden="true" />
+          </a>
           <a href={instagramProfileUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="grid h-10 w-10 place-items-center rounded-full border border-navy/15 text-navy transition hover:border-cyan hover:text-cyan">
             <Instagram size={18} aria-hidden="true" />
           </a>
@@ -85,6 +100,9 @@ export function SiteHeader({
             );
           })}
           {cta && <a href={cta.href} data-cta="header_cta" onClick={() => setOpen(false)} className="font-semibold text-cyan">{cta.label}</a>}
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="inline-flex items-center gap-2 font-semibold text-[#15803d]">
+            <MessageCircle size={16} aria-hidden="true" /> {locale === "en" ? "Message us on WhatsApp" : "Escribir por WhatsApp"}
+          </a>
         </nav>
       )}
     </header>

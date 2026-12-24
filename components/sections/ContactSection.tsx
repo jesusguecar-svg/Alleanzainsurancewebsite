@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Check, Clock, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Check, Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import { StabilizationSequence } from "../cinematic";
 import { consentText, consentTextEn, honeypotFieldName, optionsForLines, productOptions, productOptionsEn, validateContact, type FieldErrors } from "@/lib/content/contact";
@@ -9,7 +9,7 @@ import { products, type Product } from "@/lib/content/products";
 import { attributionForLead, type ProductLine } from "@/lib/analytics";
 import { useSubmissionId } from "@/lib/forms/useSubmissionId";
 import { useLeadFormTracking } from "@/lib/analytics/useLeadFormTracking";
-import { officeAddressLines, officeHours, officeHoursEn, publicContactLines } from "@/lib/config/contact";
+import { officeAddressLines, officeHours, officeHoursEn, publicContactLines, whatsappUrl } from "@/lib/config/contact";
 import { useReveal } from "@/lib/motion";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -113,6 +113,15 @@ export function ContactSection({ lines, productLine, locale = "es" }: { lines?: 
           <p className="text-xs font-bold uppercase tracking-[.24em]">{en ? "Your family. Your story. Your protection." : "Tu familia. Tu historia. Tu protección."}</p>
           <h2 className="mt-6 text-balance font-display text-5xl leading-none tracking-tight md:text-7xl font-bold">{en ? "Today is a good day to care for tomorrow." : "Hoy es un buen día para cuidar el mañana."}</h2>
           <p className="mt-7 max-w-md text-base font-medium text-navy/65">{en ? "Leave your details and a licensed insurance agent will contact you in your language, with no obligation. You can also call or visit us." : "Déjanos tus datos y un agente de seguros con licencia te contactará, en tu idioma y sin compromiso. También puedes llamarnos o visitarnos."}</p>
+
+          <a
+            href={whatsappUrl(en ? "Hi, I’d like to speak with a licensed Alleanza advisor." : "Hola, me gustaría hablar con un asesor con licencia de Alleanza.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[#15803d] px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#166534] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+          >
+            <MessageCircle aria-hidden="true" size={18} /> {en ? "Message us on WhatsApp" : "Escribir por WhatsApp"} <ArrowRight aria-hidden="true" size={16} />
+          </a>
 
           <div className="mt-10 grid gap-7 sm:grid-cols-2">
             <div>

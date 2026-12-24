@@ -10,8 +10,8 @@ import { organizationRef } from "@/lib/seo/schema";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Health Insurance and Obamacare (ACA) Guidance | Alleanza Insurance Corp.",
-  description: "Explore ACA / Obamacare, private health, dental, vision, and supplemental coverage with Alleanza. Understand your options with licensed, bilingual advisor guidance.",
+  title: "Health Insurance & Obamacare (ACA) | Alleanza Insurance",
+  description: "Explore ACA / Obamacare, private health, dental, vision, and supplemental coverage with clear, bilingual guidance from licensed agents.",
   keywords: ["health insurance", "Obamacare", "ACA", "bilingual insurance agent", "private health insurance", "supplemental insurance", "Health Insurance Marketplace", "Texas health insurance"],
   alternates: { canonical: "/en/health", languages: { "es-US": "/health", "en-US": "/en/health", "x-default": "/health" } },
   openGraph: {

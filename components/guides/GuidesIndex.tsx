@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { formatGuideDate, guideIndexPath, guidePath, guides, type GuideLocale } from "@/lib/content/guides";
+import { guideIndexBreadcrumbSchema, guideIndexCollectionSchema } from "@/lib/seo/guides";
 import { guideCopy } from "./copy";
 import { GuideShell } from "./GuideShell";
 
@@ -9,6 +11,8 @@ export function GuidesIndex({ locale }: { locale: GuideLocale }) {
   const copy = guideCopy[locale];
   return (
     <GuideShell locale={locale} spanishHref={guideIndexPath.es} englishHref={guideIndexPath.en}>
+      <JsonLd data={guideIndexCollectionSchema(locale, guides)} />
+      <JsonLd data={guideIndexBreadcrumbSchema(locale)} />
       <p className="text-xs font-semibold uppercase tracking-[.22em] text-[#0b7fa8]">{copy.index.eyebrow}</p>
       <h1 className="mt-4 font-display text-4xl font-bold tracking-tight md:text-5xl">{copy.index.h1}</h1>
       <ul className="mt-12 divide-y divide-navy/15 border-y border-navy/15">

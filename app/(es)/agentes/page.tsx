@@ -5,7 +5,9 @@ import { ArrowLeft, ArrowUpRight, Languages, MapPin, ShieldCheck } from "lucide-
 import { Logo } from "@/components/Logo";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { agents } from "@/lib/content/agents";
+import { agentsCollectionSchema, breadcrumbSchema, defaultOgImage } from "@/lib/seo/schema";
 import a from "./agents.module.css";
 
 export const metadata: Metadata = {
@@ -19,11 +21,14 @@ export const metadata: Metadata = {
     title: "Conoce a tu agente | Alleanza Insurance Corp.",
     description: "Perfiles profesionales, información de contacto y credenciales de los agentes de Alleanza.",
     url: "/agentes",
+    images: [defaultOgImage],
   },
 };
 
 export default function AgentsPage() {
   return <div className={a.page}>
+    <JsonLd data={agentsCollectionSchema("es", agents)} />
+    <JsonLd data={breadcrumbSchema([{ name: "Inicio", path: "/" }, { name: "Agentes", path: "/agentes" }])} />
     <header className={a.header}><Link href="/"><Logo width={174} /></Link><nav><LanguageSwitch locale="es" spanishHref="/agentes" englishHref="/en/agents" className={a.languageSwitch} /><Link href="/health#presencia" className={a.back}><ArrowLeft size={15} /> Volver al mapa</Link></nav></header>
     <main>
       <section className={a.directoryHero}>

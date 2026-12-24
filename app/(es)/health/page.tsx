@@ -10,9 +10,9 @@ import { organizationRef } from "@/lib/seo/schema";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Seguro médico y Obamacare (ACA) en español | Alleanza Insurance Corp.",
+  title: "Seguro médico y Obamacare (ACA) | Alleanza Insurance",
   description:
-    "Explora ACA / Obamacare, seguro privado, dental, visión y protección complementaria. Alleanza te ayuda a entender tus opciones con orientación de asesores autorizados.",
+    "Compara Obamacare (ACA), seguro privado, dental, visión y cobertura complementaria en español con orientación de agentes con licencia.",
   keywords: [
     "seguro médico",
     "Obamacare",

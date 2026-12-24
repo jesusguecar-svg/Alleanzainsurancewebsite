@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import EmployerLanding from "@/components/EmployerLanding";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, webPageSchema } from "@/lib/seo/schema";
+
+const employersTitle = "Supplemental Employee Benefits | Alleanza Insurance";
+const employersDescription =
+  "Explore voluntary supplemental employee benefits with clear, licensed guidance and hands-on enrollment support from Alleanza Insurance Corp.";
 
 export const metadata: Metadata = {
-  title: "Supplemental Employee Benefits for Employers | Alleanza Insurance Corp.",
-  description:
-    "Explore voluntary supplemental insurance benefits for your workforce with clear, licensed guidance and hands-on enrollment support from Alleanza Insurance Corp.",
+  title: employersTitle,
+  description: employersDescription,
   keywords: [
     "supplemental insurance for employees",
     "voluntary employee benefits",
@@ -25,5 +30,11 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <EmployerLanding />;
+  return (
+    <>
+      <JsonLd data={webPageSchema({ path: "/employers", name: employersTitle, description: employersDescription, locale: "en" })} />
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Employers", path: "/employers" }])} />
+      <EmployerLanding />
+    </>
+  );
 }

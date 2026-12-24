@@ -1,5 +1,6 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { whatsappUrl } from "@/lib/config/contact";
 import { breadcrumbLabel, formatGuideDate, getParentGuide, guideIndexPath, guidePath, guides, type Guide, type GuideBlock, type GuideLocale } from "@/lib/content/guides";
 import { shownRelatedOf } from "@/lib/content/guides/validate";
 import { guideArticleSchema, guideBreadcrumbSchema } from "@/lib/seo/guides";
@@ -128,9 +129,20 @@ export function GuidePage({ guide, locale }: { guide: Guide; locale: GuideLocale
           <p>{copy.notGovernment}</p>
         </div>
 
-        <a href="#contacto" {...ctaProps} className="mt-8 inline-flex items-center gap-2 rounded-full bg-cyan px-6 py-4 text-sm font-semibold text-navy">
-          {copy.cta} <ArrowRight aria-hidden="true" size={16} />
-        </a>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#contacto" {...ctaProps} className="inline-flex items-center gap-2 rounded-full bg-cyan px-6 py-4 text-sm font-semibold text-navy transition hover:-translate-y-0.5">
+            {copy.cta} <ArrowRight aria-hidden="true" size={16} />
+          </a>
+          <a
+            href={whatsappUrl(copy.whatsappMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-[#15803d] px-6 py-4 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#166534]"
+          >
+            <MessageCircle aria-hidden="true" size={16} /> {copy.whatsappCta}
+            <span className="sr-only"> {copy.newTab}</span>
+          </a>
+        </div>
       </article>
     </GuideShell>
   );

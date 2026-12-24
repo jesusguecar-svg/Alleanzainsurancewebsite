@@ -6,6 +6,14 @@ export const websiteId = `${siteUrl}/#website`;
 
 export const organizationLogoUrl = `${siteUrl}/brand/alleanza/png/logo-primary-horizontal.png`;
 
+/** Default 1200 × 630 Open Graph card served by app/opengraph-image.tsx. */
+export const defaultOgImage = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: "Alleanza Insurance Corp.",
+} as const;
+
 /**
  * Points at the one agency node. Pages other than /, /contacto and /nosotros use this rather than
  * repeating the agency's details.
@@ -46,6 +54,14 @@ export function organizationSchema() {
       addressCountry: officeCountry,
     },
     telephone: primaryPhone.href,
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        telephone: primaryPhone.href,
+        contactType: "customer service",
+        availableLanguage: ["Spanish", "English"],
+      },
+    ],
     openingHoursSpecification: officeSchedule.map(({ dayOfWeek, opens, closes }) => ({
       "@type": "OpeningHoursSpecification",
       dayOfWeek,
@@ -53,6 +69,12 @@ export function organizationSchema() {
       closes,
     })),
     knowsLanguage: ["es", "en"],
+    knowsAbout: [
+      "ACA Marketplace Health Insurance",
+      "Health Insurance",
+      "Life Insurance",
+      "Supplemental Employee Benefits",
+    ],
     sameAs: [instagramProfileUrl],
   };
 }
@@ -64,7 +86,69 @@ export function websiteSchema() {
     "@id": websiteId,
     url: siteUrl,
     name: legalName,
-    inLanguage: "es",
+    inLanguage: ["es-US", "en-US"],
     publisher: { "@id": organizationId },
+  };
+}
+
+export function webPageSchema({
+  path,
+  name,
+  description,
+  locale,
+}: {
+  path: string;
+  name: string;
+  description: string;
+  locale: "es" | "en";
+}) {
+  const url = `${siteUrl}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name,
+    description,
+    inLanguage: locale === "en" ? "en-US" : "es-US",
+    isPartOf: { "@id": websiteId },
+    about: organizationRef,
+  };
+}
+
+export function breadcrumbSchema(items: readonly { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.path === "/" ? siteUrl : `${siteUrl}${item.path}`,
+    })),
+  };
+}
+
+export function agentsCollectionSchema(locale: "es" | "en", list: readonly { slug: string; fullName: string }[]) {
+  const path = locale === "en" ? "/en/agents" : "/agentes";
+  const url = `${siteUrl}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${url}#collection`,
+    url,
+    name: locale === "en" ? "Insurance Agent Directory" : "Directorio de agentes de seguros",
+    inLanguage: locale === "en" ? "en-US" : "es-US",
+    isPartOf: { "@id": websiteId },
+    about: organizationRef,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: list.map((agent, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: `${siteUrl}${path}/${agent.slug}`,
+        name: agent.fullName,
+      })),
+    },
   };
 }

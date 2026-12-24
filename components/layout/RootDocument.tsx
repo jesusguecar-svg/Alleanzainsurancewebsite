@@ -4,8 +4,10 @@ import localFont from "next/font/local";
 import { AnalyticsRuntime } from "@/components/analytics/AnalyticsRuntime";
 import { VercelObservability } from "@/components/analytics/VercelObservability";
 import { HealthTransition } from "@/components/transitions/HealthTransition";
+import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
 import { consentStorageKey, consentVersion } from "@/lib/analytics/config";
 import { isProductionDeploy, siteUrl } from "@/lib/config/site";
+import { defaultOgImage } from "@/lib/seo/schema";
 
 /**
  * The <html> document shared by the Spanish and English root layouts (app/(es)/layout.tsx and
@@ -52,7 +54,7 @@ export function rootMetadata(locale: SiteLocale): Metadata {
     title,
     description,
     // No `url` here: pages without their own openGraph would otherwise announce the homepage.
-    openGraph: { type: "website", locale: ogLocale, siteName: "Alleanza Insurance Corp.", title, description },
+    openGraph: { type: "website", locale: ogLocale, siteName: "Alleanza Insurance Corp.", title, description, images: [defaultOgImage] },
     // No title or description here: each page falls back to its own Open Graph text.
     twitter: { card: "summary_large_image" },
     robots: isProductionDeploy ? { index: true, follow: true } : { index: false, follow: false },
@@ -89,6 +91,7 @@ export function RootDocument({ locale, children }: { locale: SiteLocale; childre
       </head>
       <body>
         {children}
+        <WhatsAppFloat locale={locale} />
         <HealthTransition />
         <AnalyticsRuntime googleTags={isProductionDeploy} />
         <VercelObservability />

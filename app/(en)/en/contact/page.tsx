@@ -5,7 +5,7 @@ import { EnglishSiteFooter } from "@/components/layout/EnglishSiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { englishPortalNavLinks } from "@/lib/config/routes";
-import { organizationSchema } from "@/lib/seo/schema";
+import { defaultOgImage, organizationSchema } from "@/lib/seo/schema";
 
 const title = "Contact Us | Alleanza Insurance Corp.";
 const description =
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/en/contact", languages: { "es-US": "/contacto", "en-US": "/en/contact", "x-default": "/contacto" } },
-  openGraph: { type: "website", locale: "en_US", url: "/en/contact", siteName: "Alleanza Insurance Corp.", title, description },
+  openGraph: { type: "website", locale: "en_US", url: "/en/contact", siteName: "Alleanza Insurance Corp.", title, description, images: [defaultOgImage] },
 };
 
 export default function Page() {

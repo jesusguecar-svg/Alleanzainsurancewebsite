@@ -3,7 +3,7 @@ import { breadcrumbLabel, getParentGuide, guideIndexPath, guidePath, type Guide,
 import { guideCopy } from "@/components/guides/copy";
 import { siteUrl } from "@/lib/config/site";
 import { agents } from "@/lib/content/agents";
-import { organizationRef, publisherRef } from "./schema";
+import { defaultOgImage, organizationRef, publisherRef, websiteId } from "./schema";
 
 const inLanguage = { es: "es-US", en: "en-US" } as const;
 
@@ -56,7 +56,52 @@ export function guideIndexMetadata(locale: GuideLocale): Metadata {
     title: index.title,
     description: index.description,
     alternates: { canonical: guideIndexPath[locale], languages: { "es-US": guideIndexPath.es, "en-US": guideIndexPath.en, "x-default": guideIndexPath.es } },
-    openGraph: { type: "website", locale: locale === "es" ? "es_US" : "en_US", url: guideIndexPath[locale], siteName: organizationRef.name, title: index.title, description: index.description },
+    openGraph: {
+      type: "website",
+      locale: locale === "es" ? "es_US" : "en_US",
+      url: guideIndexPath[locale],
+      siteName: organizationRef.name,
+      title: index.title,
+      description: index.description,
+      images: [defaultOgImage],
+    },
+  };
+}
+
+export function guideIndexCollectionSchema(locale: GuideLocale, list: readonly Guide[]) {
+  const { index } = guideCopy[locale];
+  const url = `${siteUrl}${guideIndexPath[locale]}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${url}#collection`,
+    url,
+    name: index.h1,
+    description: index.description,
+    inLanguage: inLanguage[locale],
+    isPartOf: { "@id": websiteId },
+    about: organizationRef,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: list.map((guide, position) => ({
+        "@type": "ListItem",
+        position: position + 1,
+        url: `${siteUrl}${guidePath(guide, locale)}`,
+        name: guide[locale].h1,
+      })),
+    },
+  };
+}
+
+export function guideIndexBreadcrumbSchema(locale: GuideLocale) {
+  const { health, index } = guideCopy[locale];
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: health.label, item: `${siteUrl}${health.href}` },
+      { "@type": "ListItem", position: 2, name: index.label, item: `${siteUrl}${guideIndexPath[locale]}` },
+    ],
   };
 }
 

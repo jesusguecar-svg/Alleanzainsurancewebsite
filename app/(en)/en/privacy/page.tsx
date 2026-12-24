@@ -3,6 +3,7 @@ import { LegalDocument } from "@/components/LegalDocument";
 import { ConsentPreferencesButton } from "@/components/analytics/ConsentPreferencesButton";
 import { contentDates, formatContentDate } from "@/lib/config/content-dates";
 import { officeAddressLines, phones } from "@/lib/config/contact";
+import { defaultOgImage } from "@/lib/seo/schema";
 
 const title = "Privacy Policy | Alleanza Insurance Corp.";
 const description =
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
     siteName: "Alleanza Insurance Corp.",
     title,
     description,
+    images: [defaultOgImage],
   },
 };
 

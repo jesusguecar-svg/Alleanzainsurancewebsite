@@ -4,10 +4,11 @@ import { contentDates, formatContentDate } from "@/lib/config/content-dates";
 import { companyFacts } from "@/lib/config/company";
 import { officeAddressLines, phones } from "@/lib/config/contact";
 import { acaAgentCertification, licensingStatement } from "@/lib/content/health";
+import { defaultOgImage } from "@/lib/seo/schema";
 
 const title = "Licenses | Alleanza Insurance Corp.";
 const description =
-  "Licensing information for Alleanza Insurance Corp. We work with appropriately licensed agents based on the state and product, assigned by applicable licensing and availability.";
+  "Alleanza Insurance Corp. licensing: requests are assigned to appropriately licensed agents based on your state, product, and availability.";
 
 export const metadata: Metadata = {
   title,
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     siteName: "Alleanza Insurance Corp.",
     title,
     description,
+    images: [defaultOgImage],
   },
 };
 

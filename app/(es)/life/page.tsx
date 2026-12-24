@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import LifeLanding from "@/components/LifeLanding";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { resolveMedia } from "@/lib/media";
+import { breadcrumbSchema, webPageSchema } from "@/lib/seo/schema";
+
+const lifeTitle = "Seguro de vida en español | Alleanza Insurance Corp.";
+const lifeDescription =
+  "Seguro de vida temporal, permanente y gastos finales explicados en español: beneficiarios, vigencia y puntos clave con un agente con licencia.";
 
 export const metadata: Metadata = {
-  title: "Seguro de vida en español | Alleanza Insurance Corp.",
-  description:
-    "Seguro de vida explicado en español: temporal, permanente y gastos finales. Qué puede dejar cada modalidad, a quién designas como beneficiario y qué conviene confirmar con la compañía antes de solicitar.",
+  title: lifeTitle,
+  description: lifeDescription,
   keywords: [
     "seguro de vida",
     "seguro de vida temporal",
@@ -34,5 +39,11 @@ export default function Page() {
     process: resolveMedia("life-process"),
   };
 
-  return <LifeLanding media={media} />;
+  return (
+    <>
+      <JsonLd data={webPageSchema({ path: "/life", name: lifeTitle, description: lifeDescription, locale: "es" })} />
+      <JsonLd data={breadcrumbSchema([{ name: "Inicio", path: "/" }, { name: "Vida", path: "/life" }])} />
+      <LifeLanding media={media} />
+    </>
+  );
 }
