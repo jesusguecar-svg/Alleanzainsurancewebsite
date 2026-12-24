@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { leadInbox } from "@/lib/config/contact";
-import { consentText, consentTextEn, honeypotFieldName, validateContact, type ContactRequest } from "@/lib/content/contact";
+import { consentForContact, honeypotFieldName, validateContact, type ContactRequest } from "@/lib/content/contact";
 import { products } from "@/lib/content/products";
 import { attributionEmailLines } from "@/lib/server/attribution";
 import { emailConfigured, sendEmail, senderFor } from "@/lib/server/email";
@@ -108,7 +108,7 @@ export async function POST(request: Request) {
         "Mensaje:",
         payload.message?.trim() || "(sin mensaje)",
         "",
-        `Consentimiento: ${locale === "en" ? consentTextEn : consentText}`,
+        `Consentimiento: ${consentForContact({ locale, page, formType: payload.form_type, productLine: payload.product_line })}`,
         "",
         ...attributionEmailLines(payload.attribution),
       ].join("\n"),

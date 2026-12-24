@@ -46,7 +46,7 @@ body { margin: 0; color: var(--navy); background: #FFFFFF; overflow-x: hidden; f
 .gallery-display-word span { display: inline-block; transform-origin: 50% 80%; }
 .gallery-aura { position: absolute; z-index: 4; top: calc(var(--gallery-stage-top) - 6%); left: 50%; width: min(78vw, 1120px); height: min(54vw, 730px); translate: -50% 0; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(255,255,255,.96) 0 12%, rgba(127,225,255,.42) 25%, rgba(4,192,254,.16) 43%, transparent 68%); filter: blur(22px); opacity: .78; pointer-events: none; }
 .gallery-orbit-tilt { position: absolute; z-index: 20; top: var(--gallery-stage-top); left: 50%; width: min(48vw, 680px); height: min(25vw, 360px); translate: -50% 0; transform-style: preserve-3d; }
-.gallery-orbit { --ring-radius: min(37vw, 500px); position: absolute; inset: 0; transform-style: preserve-3d; cursor: grab; user-select: none; }
+.gallery-orbit { position: absolute; inset: 0; transform-style: preserve-3d; cursor: grab; user-select: none; }
 .gallery-orbit:active { cursor: grabbing; }
 .gallery-card { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: 48% 48% 12% 12% / 8% 8% 8% 8%; background: #dfe8eb; box-shadow: 0 18px 38px rgba(7, 21, 34, .18), inset 0 0 0 1px rgba(255,255,255,.7); transform: rotateY(var(--panel-angle)) translateZ(var(--ring-radius)); transform-style: preserve-3d; backface-visibility: hidden; }
 .gallery-card-surface { position: absolute; inset: -2%; display: block; pointer-events: none; -webkit-user-drag: none; }
@@ -130,7 +130,6 @@ body { margin: 0; color: var(--navy); background: #FFFFFF; overflow-x: hidden; f
   .gallery-display-word { top: 20%; font-size: clamp(4.8rem, 26vw, 7.5rem); }
   .gallery-aura { display: none; }
   .gallery-orbit-tilt { width: 62vw; height: 68vw; transform: rotateX(-5deg); }
-  .gallery-orbit { --ring-radius: 42vw; }
   .gallery-card { border-radius: 44% 44% 16% 16% / 8% 8% 10% 10%; box-shadow: 0 24px 46px rgba(0,0,0,.18), inset 0 0 0 1px rgba(255,255,255,.84); }
   .gallery-card::after { box-shadow: inset 35px 0 42px rgba(0,0,0,.2), inset -35px 0 42px rgba(0,0,0,.2), inset 0 2px 1px rgba(255,255,255,.8), inset 0 -18px 28px rgba(0,0,0,.06); }
   .gallery-card[data-active="true"] { box-shadow: 0 26px 50px rgba(0,0,0,.2), inset 0 0 0 1px rgba(255,255,255,.84); }
@@ -167,9 +166,9 @@ body { margin: 0; color: var(--navy); background: #FFFFFF; overflow-x: hidden; f
 @media(prefers-reduced-motion:reduce){.health-route-bridge{display:none}}
 
 /* Keep the original compact gallery faces; set the apothem to each face's
-   half-width / tan(30deg), so neighboring panels meet cleanly as a cube-like ring. */
+   half-width / tan(36deg), so the five panels meet cleanly. */
 .gallery-orbit-tilt{left:50%;width:min(48vw,680px);height:min(25vw,360px);translate:-50% 0;transform-style:preserve-3d;}
-.gallery-orbit{--ring-radius:min(41.57vw,588px);inset:0;transform-style:preserve-3d;will-change:transform;}
+.gallery-orbit{--ring-radius:min(33.03vw, 468px);inset:0;transform-style:preserve-3d;will-change:transform;}
 .gallery-card{inset:-1px;overflow:hidden;border-radius:4px;transform:rotateY(var(--panel-angle)) translateZ(var(--ring-radius));transform-style:preserve-3d;backface-visibility:hidden;}
 .gallery-card[data-depth="1"]{filter:brightness(.9) saturate(.92);}
 .gallery-card[data-depth="2"]{filter:brightness(.8) saturate(.82);}
@@ -194,7 +193,7 @@ body { margin: 0; color: var(--navy); background: #FFFFFF; overflow-x: hidden; f
 .gallery-header h1{max-width:570px;text-align:center;font-family:var(--alleanza-serif);font-size:17px;font-weight:400;line-height:1.35;}
 @media(max-width:767px){
 .gallery-orbit-tilt{left:50%;width:62vw;height:68vw;translate:-50% 0;transform:rotateX(-5deg);}
-.gallery-orbit{--ring-radius:53.7vw;}
+.gallery-orbit{--ring-radius:42.67vw;}
 .gallery-card::after{box-shadow:inset 12px 0 20px #05101c18,inset -12px 0 20px #05101c18,inset 0 1px #ffffff55;}
 .gallery-plinth{top:calc(var(--gallery-stage-top) + 57vw);width:132vw;height:auto;object-fit:contain;object-position:center;opacity:.68;filter:none;}
 .gallery-reflection{top:calc(var(--gallery-stage-top) + 63vw);width:84vw;height:39vw;border-radius:12% 12% 50% 50% / 8%;}

@@ -48,6 +48,32 @@ export const consentText =
 export const consentTextEn =
   "I authorize a licensed insurance agent to contact me by phone, text message, or email about these coverage options. I may ask to stop being contacted at any time.";
 
+export const workConsentText =
+  "Autorizo que el equipo de Agencia Villard me contacte por teléfono, mensaje de texto o correo electrónico sobre esta oportunidad de carrera. Puedo pedir que dejen de contactarme en cualquier momento.";
+
+export const academyConsentText =
+  "Autorizo que el equipo de Alleanza Academy me contacte por teléfono, mensaje de texto o correo electrónico sobre formación y requisitos de licencia. Puedo pedir que dejen de contactarme en cualquier momento.";
+
+export function consentForContact({
+  locale,
+  page,
+  formType,
+  productLine,
+}: {
+  locale: "es" | "en";
+  page: string;
+  formType?: unknown;
+  productLine?: unknown;
+}) {
+  if (formType === "work" || productLine === "work" || page === "/work" || page.startsWith("/work/")) {
+    return workConsentText;
+  }
+  if (productLine === "academy" || page === "/academy" || page.startsWith("/academy/")) {
+    return academyConsentText;
+  }
+  return locale === "en" ? consentTextEn : consentText;
+}
+
 /**
  * Hidden bot field. Do not name this `website`, `url`, or `email` — browsers
  * autofill those and would drop a real lead when the server treats a filled
